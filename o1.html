@@ -1,0 +1,2277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumit &amp; Anjali — A Sacred Union in Magadha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* ==================== DESIGN TOKENS ==================== */
+:root {
+  --obsidian: #110907;
+  --mahogany: #22110c;
+  --terracotta: #8e341d;
+  --vermilion: #b84225;
+  --parchment: #f6efe2;
+  --parchment-deep: #eadec9;
+  --ivory-sheet: #fcf9f2;
+  --gold: #d49a45;
+  --gold-light: #f4d38a;
+  --emerald-accent: #1d4d44;
+  --crimson-valentine: #9e2236;
+  --ink: #21120d;
+  --ink-soft: #5f4438;
+  --ease-dramatic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--obsidian);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--parchment);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.hindi {
+  font-family: 'Rozha One', Georgia, serif;
+  font-weight: 400;
+}
+
+/* ==================== PERSISTENT FLOATING HUD ==================== */
+.hud-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  pointer-events: none;
+}
+
+.hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 154, 69, 0.5);
+  background: rgba(17, 9, 7, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold-light);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s var(--ease-snap), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.hud-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-light);
+  background: rgba(34, 17, 12, 0.94);
+}
+
+.hud-pill:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==================== ACT 0: INTERACTIVE GATEFOLD STAGE ==================== */
+.gatefold-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--obsidian);
+  transition: visibility 0s linear 1.35s, opacity 0.6s ease 0.85s;
+}
+
+.gatefold-stage.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Full-Bleed Nalanda Twilight Backdrop visible behind & through arch cutouts */
+.gate-backdrop {
+  position: absolute;
+  inset: -4%;
+  background-image: url('watermarked_img_10948375975399695708.png');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.72) contrast(1.06);
+  transform: scale(1.04);
+  transition: transform 1.4s var(--ease-dramatic);
+}
+
+.gatefold-stage.opened .gate-backdrop {
+  transform: scale(1.16);
+}
+
+/* Left & Right Carved Sandstone Gatefold Doors */
+.gate-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(142, 52, 30, 0.22) 0%, rgba(17, 9, 7, 0.94) 75%),
+    repeating-linear-gradient(45deg, rgba(212, 154, 69, 0.03) 0px, rgba(212, 154, 69, 0.03) 2px, transparent 2px, transparent 10px),
+    var(--obsidian);
+  border-color: rgba(212, 154, 69, 0.45);
+  transition: transform 1.25s var(--ease-dramatic);
+  will-change: transform;
+  display: flex;
+  align-items: center;
+}
+
+.gate-door-left {
+  left: 0;
+  border-right: 2px solid var(--gold);
+  justify-content: flex-end;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
+}
+
+.gate-door-right {
+  right: 0;
+  border-left: 2px solid var(--gold);
+  justify-content: flex-start;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.75);
+}
+
+.gatefold-stage.opened .gate-door-left {
+  transform: translateX(-102%);
+}
+
+.gatefold-stage.opened .gate-door-right {
+  transform: translateX(102%);
+}
+
+/* Carved Arch Filigree inside each gate door */
+.gate-arch-panel {
+  width: min(340px, 42vw);
+  height: 76vh;
+  border: 1px solid rgba(212, 154, 69, 0.32);
+  margin: 0 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 18px;
+  color: rgba(244, 211, 138, 0.65);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.gate-door-left .gate-arch-panel {
+  border-radius: 220px 0 0 16px;
+  border-right: none;
+  text-align: right;
+}
+
+.gate-door-right .gate-arch-panel {
+  border-radius: 0 220px 16px 0;
+  border-left: none;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .gate-arch-panel {
+    display: none;
+  }
+}
+
+/* Center Interactive Astrolabe / Mandala Seal */
+.gate-centerpiece {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  max-width: 440px;
+  transition: transform 0.85s var(--ease-dramatic), opacity 0.6s ease;
+}
+
+.gatefold-stage.opened .gate-centerpiece {
+  transform: scale(1.18);
+  opacity: 0;
+}
+
+.gate-invocation {
+  color: var(--gold-light);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.gate-title {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: clamp(1.75rem, 5vw, 2.55rem);
+  font-weight: 700;
+  color: var(--parchment);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+  margin-bottom: 22px;
+}
+
+.seal-trigger {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  background: radial-gradient(circle at 35% 30%, #a83c20 0%, #4b170b 75%, #240904 100%);
+  box-shadow:
+    0 0 0 8px rgba(17, 9, 7, 0.85),
+    0 0 0 10px rgba(212, 154, 69, 0.55),
+    0 22px 50px rgba(0, 0, 0, 0.85),
+    0 0 36px rgba(212, 154, 69, 0.38);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.3s var(--ease-snap), box-shadow 0.3s ease;
+}
+
+.seal-trigger:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 8px rgba(17, 9, 7, 0.85),
+    0 0 0 10px var(--gold-light),
+    0 26px 58px rgba(0, 0, 0, 0.9),
+    0 0 52px rgba(244, 211, 138, 0.65);
+}
+
+.seal-trigger:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.seal-ring-svg {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  animation: slowSpin 38s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.seal-monogram {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.seal-action-text {
+  margin-top: 2px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--parchment);
+}
+
+.gate-hint {
+  margin-top: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 211, 138, 0.85);
+}
+
+/* ==================== AMBIENT LANTERN CANVAS ==================== */
+#lanternCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ==================== ACT I: EDITORIAL COVER SPREAD (ASYMMETRIC) ==================== */
+.cover-spread {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--obsidian);
+  color: var(--parchment);
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .cover-spread {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+/* Left Artwork Folio */
+.cover-art-pane {
+  position: relative;
+  min-height: 54svh;
+  overflow: hidden;
+}
+
+.cover-art-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  transform: scale(1.03);
+  transition: transform 0.2s linear;
+}
+
+.cover-art-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(17, 9, 7, 0.55) 0%, transparent 32%, rgba(17, 9, 7, 0.92) 100%),
+    linear-gradient(90deg, transparent 60%, var(--obsidian) 100%);
+}
+
+@media (max-width: 959px) {
+  .cover-art-overlay {
+    background: linear-gradient(180deg, rgba(17, 9, 7, 0.52) 0%, transparent 35%, var(--obsidian) 98%);
+  }
+}
+
+.art-caption-badge {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 3;
+  padding: 8px 16px;
+  border-left: 2px solid var(--gold);
+  background: rgba(17, 9, 7, 0.68);
+  backdrop-filter: blur(8px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* Right Typography & Precision Countdown Folio */
+.cover-story-pane {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px clamp(24px, 5vw, 64px) 64px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(142, 52, 30, 0.24) 0%, transparent 55%),
+    var(--obsidian);
+}
+
+.issue-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.issue-tag::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.shubh-header {
+  font-size: 1.65rem;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.editorial-prelude {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(246, 239, 226, 0.84);
+  max-width: 440px;
+  margin-bottom: 22px;
+}
+
+.monumental-names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 24px;
+}
+
+#groom, #bride {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 4.85rem);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff9eb 0%, #f4d38a 55%, #c88735 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:lang(hi) #groom,
+:lang(hi) #bride {
+  font-family: 'Rozha One', Georgia, serif;
+  line-height: 1.25;
+}
+
+.monumental-amp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Cormorant Garamond', 'Rozha One', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--gold);
+}
+
+.monumental-amp::after {
+  content: "";
+  width: 72px;
+  height: 1px;
+  background: rgba(212, 154, 69, 0.5);
+}
+
+.date-venue-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  padding: 16px 0;
+  border-block: 1px solid rgba(212, 154, 69, 0.35);
+  margin-bottom: 26px;
+}
+
+.date-venue-strip .dv-day {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.date-venue-strip .dv-meta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  line-height: 1.45;
+}
+
+/* Integrated Precision Countdown Bar */
+.precision-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+.pc-unit {
+  padding: 12px 6px;
+  border: 1px solid rgba(212, 154, 69, 0.32);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.pc-unit b {
+  display: block;
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.55rem;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+.pc-unit span {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 239, 226, 0.72);
+}
+
+.cover-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e5b35c 0%, #b87828 100%);
+  color: var(--obsidian);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(212, 154, 69, 0.28);
+  transition: transform 0.25s var(--ease-snap), box-shadow 0.25s ease;
+}
+
+.btn-gold-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(212, 154, 69, 0.42);
+}
+
+/* ==================== ACT II: LINEAGE & BLESSINGS SPREAD ==================== */
+.editorial-paper {
+  position: relative;
+  z-index: 6;
+  background:
+    radial-gradient(rgba(142, 52, 30, 0.04) 1px, transparent 1px),
+    var(--parchment);
+  background-size: 24px 24px;
+}
+
+.spread-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 108px) clamp(20px, 4vw, 44px);
+}
+
+.spread-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 42px;
+  border-bottom: 1px solid rgba(142, 52, 30, 0.22);
+  padding-bottom: 22px;
+}
+
+@media (min-width: 768px) {
+  .spread-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.spread-kicker {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.spread-title {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.spread-subtitle {
+  max-width: 380px;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Asymmetric Two-House Editorial Layout */
+.lineage-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (min-width: 820px) {
+  .lineage-spread {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 32px;
+  }
+}
+
+.house-folio {
+  position: relative;
+  background: var(--ivory-sheet);
+  border: 1px solid rgba(212, 154, 69, 0.5);
+  border-radius: 18px;
+  padding: 36px 30px;
+  box-shadow: 0 20px 44px rgba(33, 18, 13, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.house-folio::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(142, 52, 30, 0.14);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.house-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.house-folio h3 {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.55rem;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.house-folio p {
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.lineage-crest-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.crest-medallion {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--mahogany);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.35rem;
+  box-shadow: 0 12px 26px rgba(33, 18, 13, 0.18);
+}
+
+/* ==================== ACT III: 5-DAY ROYAL CHRONICLE (INTERACTIVE SPLIT-SCREEN SPREAD) ==================== */
+.chronicle-section {
+  position: relative;
+  z-index: 6;
+  background: linear-gradient(180deg, var(--parchment-deep) 0%, var(--parchment) 100%);
+  border-top: 1px solid rgba(212, 154, 69, 0.45);
+}
+
+/* Day Selector Chapter Rail */
+.chapter-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+  scrollbar-width: thin;
+}
+
+.chapter-tab {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 158px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(142, 52, 30, 0.25);
+  background: var(--ivory-sheet);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.25s var(--ease-snap), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chapter-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--terracotta);
+}
+
+.chapter-tab.active {
+  background: var(--mahogany);
+  border-color: var(--gold);
+  color: var(--parchment);
+  box-shadow: 0 14px 30px rgba(34, 17, 12, 0.24);
+}
+
+.chapter-tab-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.chapter-tab.active .chapter-tab-num {
+  color: var(--gold-light);
+}
+
+.chapter-tab-date {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.chapter-tab-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.chapter-tab.active .chapter-tab-sub {
+  color: rgba(246, 239, 226, 0.78);
+}
+
+/* Split-Screen Book Spread */
+.book-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--ivory-sheet);
+  border: 1px solid rgba(212, 154, 69, 0.55);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(33, 18, 13, 0.12);
+}
+
+@media (min-width: 920px) {
+  .book-spread {
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 580px;
+  }
+}
+
+/* Left Page: Custom Watercolor Vignette & Interactive Ritual Bell */
+.spread-left-art {
+  position: relative;
+  background: var(--mahogany);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.spread-left-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.75s var(--ease-dramatic);
+}
+
+.spread-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 9, 7, 0.45) 0%, rgba(17, 9, 7, 0.12) 48%, rgba(17, 9, 7, 0.88) 100%);
+}
+
+.spread-art-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+}
+
+.day-folio-stamp {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(17, 9, 7, 0.76);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 154, 69, 0.55);
+  color: var(--gold-light);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ritual-bell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-light);
+  background: rgba(142, 52, 30, 0.88);
+  color: #fffaf0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease-snap), background-color 0.25s ease;
+}
+
+.ritual-bell-btn:hover {
+  transform: scale(1.06);
+  background: var(--vermilion);
+}
+
+.ritual-bell-btn.ringing .bell-icon {
+  animation: bellSwing 0.65s ease-in-out;
+}
+
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-16deg); }
+  60% { transform: rotate(12deg); }
+  80% { transform: rotate(-8deg); }
+}
+
+.spread-art-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 24px 26px;
+  color: var(--parchment);
+}
+
+.dress-code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(17, 9, 7, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 154, 69, 0.4);
+}
+
+.dress-code-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.dress-code-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--parchment);
+}
+
+.swatch-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Right Page: Ceremonies, Lore & Etiquette */
+.spread-right-folio {
+  padding: clamp(26px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.folio-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(142, 52, 30, 0.18);
+  margin-bottom: 20px;
+}
+
+.folio-weekday {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.55rem;
+  color: var(--terracotta);
+}
+
+.valentine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(158, 34, 54, 0.1);
+  border: 1px solid rgba(158, 34, 54, 0.35);
+  color: var(--crimson-valentine);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ritual-lore-box {
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  background: rgba(246, 239, 226, 0.75);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 22px;
+}
+
+.ritual-lore-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 3px;
+}
+
+.ritual-lore-text {
+  font-size: 1.04rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.ceremony-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ceremony-row {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 154, 69, 0.42);
+  background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.25s var(--ease-snap), border-color 0.25s ease;
+}
+
+.ceremony-row:hover {
+  transform: translateX(4px);
+  border-color: var(--terracotta);
+}
+
+.ceremony-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ceremony-row h4 {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.38rem;
+  color: var(--ink);
+}
+
+.ceremony-time-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  background: rgba(142, 52, 30, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.ceremony-venue {
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+
+.ceremony-note {
+  font-size: 0.96rem;
+  font-style: italic;
+  color: var(--emerald-accent);
+}
+
+.venue-map-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.venue-map-btn:hover {
+  background: var(--terracotta);
+  color: var(--parchment);
+}
+
+.spread-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(142, 52, 30, 0.18);
+}
+
+.page-turn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 52, 30, 0.35);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-turn-btn:hover {
+  background: var(--mahogany);
+  color: var(--gold-light);
+  border-color: var(--mahogany);
+}
+
+/* ==================== ACT IV: GUEST CONCIERGE & MAGADHA TRAVELOGUE BENTO GRID ==================== */
+.concierge-section {
+  position: relative;
+  z-index: 6;
+  background: var(--mahogany);
+  color: var(--parchment);
+  border-top: 2px solid var(--gold);
+}
+
+.concierge-section .spread-title {
+  color: var(--gold-light);
+}
+
+.concierge-section .spread-kicker {
+  color: var(--gold);
+}
+
+.concierge-section .spread-subtitle {
+  color: rgba(246, 239, 226, 0.78);
+}
+
+.concierge-section .spread-header {
+  border-bottom-color: rgba(212, 154, 69, 0.25);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .bento-travel { grid-column: span 7; }
+  .bento-weather { grid-column: span 5; }
+  .bento-heritage { grid-column: span 5; }
+  .bento-venue { grid-column: span 7; }
+}
+
+.bento-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 154, 69, 0.35);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(17, 9, 7, 0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.3s var(--ease-snap), border-color 0.3s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-light);
+}
+
+.bento-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(212, 154, 69, 0.16);
+  border: 1px solid rgba(212, 154, 69, 0.4);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.bento-card h3 {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.45rem;
+  color: var(--parchment);
+  margin-bottom: 6px;
+}
+
+.bento-card p {
+  font-size: 1.06rem;
+  color: rgba(246, 239, 226, 0.84);
+}
+
+.concierge-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.c-tab {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 154, 69, 0.4);
+  background: transparent;
+  color: var(--parchment);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.c-tab.active {
+  background: var(--gold);
+  color: var(--obsidian);
+  border-color: var(--gold);
+}
+
+.weather-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.weather-stat b {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.5rem;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.weather-stat span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.venue-placeholder-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px dashed rgba(212, 154, 69, 0.55);
+  background: rgba(17, 9, 7, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==================== FOOTER ==================== */
+.magadha-footer {
+  position: relative;
+  z-index: 6;
+  background: var(--obsidian);
+  color: var(--parchment);
+  text-align: center;
+  padding: 64px 20px 84px;
+  border-top: 1px solid rgba(212, 154, 69, 0.35);
+}
+
+.magadha-footer .hindi {
+  font-size: 1.85rem;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.magadha-footer p {
+  color: rgba(246, 239, 226, 0.8);
+}
+
+/* ==================== PRINTABLE / DOWNLOADABLE ITINERARY PASS MODAL ==================== */
+dialog {
+  margin: auto;
+  width: min(94vw, 560px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 0;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  background: var(--ivory-sheet);
+  color: var(--ink);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78);
+}
+
+dialog::backdrop {
+  background: rgba(17, 9, 7, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.pass-header {
+  background: var(--mahogany);
+  color: var(--parchment);
+  padding: 24px 24px 20px;
+  text-align: center;
+  border-bottom: 2px dashed var(--gold);
+}
+
+.pass-kicker {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.pass-header h2 {
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 1.7rem;
+  color: var(--gold-light);
+  margin: 4px 0;
+}
+
+.pass-header p {
+  font-size: 0.98rem;
+  color: rgba(246, 239, 226, 0.85);
+}
+
+.pass-body {
+  padding: 20px 24px 24px;
+}
+
+.pass-list {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.pass-list li {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(142, 52, 30, 0.24);
+}
+
+.pass-list li:last-child {
+  border-bottom: none;
+}
+
+.pass-list li > b {
+  white-space: pre-line;
+  font-family: 'Cinzel Decorative', 'Rozha One', serif;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--mahogany);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.pass-list li div p {
+  font-size: 1.02rem;
+  line-height: 1.42;
+}
+
+.pass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.pass-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--mahogany);
+}
+
+.pass-btn-primary {
+  background: var(--mahogany);
+  color: var(--gold-light);
+}
+
+.pass-btn-secondary {
+  background: transparent;
+  color: var(--mahogany);
+}
+
+/* ==================== PETAL / BLESSING SHOWER ==================== */
+.petal-drop {
+  position: fixed;
+  top: -50px;
+  z-index: 120;
+  pointer-events: none;
+  animation: petalFall linear both;
+}
+
+@keyframes petalFall {
+  to {
+    transform: translateY(112vh) rotate(420deg);
+  }
+}
+
+/* Print Styling for Itinerary Pass */
+@media print {
+  body > *:not(dialog) {
+    display: none !important;
+  }
+  dialog {
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+    border: 2px solid #000;
+  }
+  .pass-actions {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body class="locked">
+
+  <!-- Persistent Floating HUD -->
+  <nav class="hud-bar" aria-label="Invitation Controls">
+    <button type="button" id="reopenGateBtn" class="hud-pill" title="Replay Gatefold Opening">
+      <span>✦</span>
+      <span data-hi="द्वार">Gatefold</span>
+    </button>
+    <div class="hud-actions">
+      <button type="button" id="sumBtn" class="hud-pill" aria-haspopup="dialog"></button>
+      <button type="button" id="lang" class="hud-pill"></button>
+    </div>
+  </nav>
+
+  <!-- Printable / Downloadable Itinerary Pass Modal -->
+  <dialog id="summary" aria-labelledby="sumTitle"></dialog>
+
+  <!-- Ambient Ascending Sky Lanterns Canvas -->
+  <canvas id="lanternCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== ACT 0: INTERACTIVE GATEFOLD STAGE ==================== -->
+  <section class="gatefold-stage" id="gatefoldStage" aria-label="Royal Gatefold Entrance">
+    <div class="gate-backdrop" aria-hidden="true"></div>
+
+    <div class="gate-door gate-door-left" aria-hidden="true">
+      <div class="gate-arch-panel">
+        <span>Magadha • Est. Ancient Era</span>
+        <span>Biharsharif, Bihar</span>
+      </div>
+    </div>
+
+    <div class="gate-door gate-door-right" aria-hidden="true">
+      <div class="gate-arch-panel">
+        <span>XIV • II • MMXXVII</span>
+        <span>Sacred Union</span>
+      </div>
+    </div>
+
+    <div class="gate-centerpiece">
+      <p class="hindi gate-invocation">॥ श्री गणेशाय नमः ॥</p>
+      <h2 class="gate-title" data-hi="सुमित संग अंजलि">Sumit &amp; Anjali</h2>
+
+      <button type="button" class="seal-trigger" id="astrolabeSeal" aria-label="Unseal and open the wedding invitation">
+        <svg class="seal-ring-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <circle cx="70" cy="70" r="64" stroke="#f4d38a" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="70" cy="70" r="54" stroke="#d49a45" stroke-width="1"/>
+          <polygon points="70,4 74,14 66,14" fill="#f4d38a"/>
+          <polygon points="70,136 74,126 66,126" fill="#f4d38a"/>
+          <polygon points="4,70 14,74 14,66" fill="#f4d38a"/>
+          <polygon points="136,70 126,74 126,66" fill="#f4d38a"/>
+        </svg>
+        <span class="seal-monogram">S &amp; A</span>
+        <span class="seal-action-text" data-hi="स्पर्श करें">Unseal</span>
+      </button>
+
+      <p class="gate-hint" data-hi="मगध के राजद्वार खोलने के लिए मुहर दबाएँ या खींचें">
+        Tap or drag the golden astrolabe seal to part the gates
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== ACT I: ASYMMETRIC MAGAZINE COVER SPREAD ==================== -->
+  <header class="cover-spread" id="coverSpread">
+    <div class="cover-art-pane">
+      <img src="watermarked_img_10948375975399695708.png" id="coverHeroImg" alt="Ancient Nalanda terracotta arches illuminated by golden sky lanterns at twilight">
+      <div class="cover-art-overlay" aria-hidden="true"></div>
+      <div class="art-caption-badge" data-hi="नालंदा की पावन विरासत • बिहारशरीफ़">
+        Heritage of Nalanda • Biharsharif
+      </div>
+    </div>
+
+    <div class="cover-story-pane">
+      <span class="issue-tag" data-hi="शुभ विवाह आमंत्रण • १४ फ़रवरी २०२७">ROYAL EDITION • 14 FEB 2027</span>
+      <p class="hindi shubh-header">शुभ विवाह</p>
+      <p class="editorial-prelude" data-hi="बड़ों के आशीर्वाद से, हम आपको दो परिवारों के इस पावन मिलन में सादर आमंत्रित करते हैं">
+        With the blessings of our elders, we joyfully invite you to celebrate the union of
+      </p>
+
+      <h1 class="monumental-names">
+        <span id="groom"></span>
+        <span class="monumental-amp" data-hi="संग">weds</span>
+        <span id="bride"></span>
+      </h1>
+
+      <div class="date-venue-strip" id="dateText"></div>
+
+      <!-- Precision Countdown -->
+      <div class="precision-countdown" id="count"></div>
+
+      <div class="cover-cta-row">
+        <a href="#chronicle" class="btn-gold-solid" data-hi="५-दिवसीय उत्सव देखें →">
+          Explore the 5-Day Chronicle →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ACT II: ASYMMETRIC LINEAGE & BLESSINGS SPREAD ==================== -->
+  <main>
+    <section class="editorial-paper" id="familiesSection">
+      <div class="spread-container">
+        <div class="spread-header">
+          <div>
+            <span class="spread-kicker" data-hi="कुल एवं आशीर्वाद">THE TWO HOUSES</span>
+            <h2 class="spread-title" data-hi="हमारा परिवार">With Elder Blessings</h2>
+          </div>
+          <p class="spread-subtitle" data-hi="दो परिवारों का स्नेह, परंपरा और मंगलकामनाएँ">
+            United in tradition, warmth, and the timeless grace of Biharsharif.
+          </p>
+        </div>
+
+        <div class="lineage-spread" id="families"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT III: 5-DAY ROYAL CHRONICLE (INTERACTIVE SPLIT-SCREEN) ==================== -->
+    <section class="chronicle-section" id="chronicle">
+      <div class="spread-container">
+        <div class="spread-header">
+          <div>
+            <span class="spread-kicker" data-hi="पंच-दिवसीय मांगलिक कथा">INTERACTIVE STORYBOOK</span>
+            <h2 class="spread-title" data-hi="विवाह समारोह">The 5-Day Royal Chronicle</h2>
+          </div>
+          <p class="spread-subtitle" data-hi="प्रत्येक दिन की रस्में, परिधान रंग और शुभ मुहूर्त देखने के लिए अध्याय चुनें">
+            Turn through each illustrated day to explore rituals, attire palettes, and blessings.
+          </p>
+        </div>
+
+        <!-- Chapter Tabs Rail -->
+        <div class="chapter-rail" id="chapterRail" role="tablist" aria-label="Wedding Celebration Days"></div>
+
+        <!-- Split-Screen Illustrated Folio Spread -->
+        <article class="book-spread" id="bookSpread" aria-live="polite">
+          <!-- Left Watercolor Vignette Page -->
+          <div class="spread-left-art">
+            <img id="spreadArtImg" src="watermarked_img_943565263549986561.png" alt="Sacred wedding ceremony watercolor illustration">
+            <div class="spread-art-scrim" aria-hidden="true"></div>
+
+            <div class="spread-art-top">
+              <span class="day-folio-stamp" id="spreadDateBadge"></span>
+              <button type="button" class="ritual-bell-btn" id="ritualBellBtn">
+                <span class="bell-icon" aria-hidden="true">🔔</span>
+                <span data-hi="पुष्प वर्षा">Ring &amp; Shower</span>
+              </button>
+            </div>
+
+            <div class="spread-art-bottom">
+              <div class="dress-code-bar">
+                <div>
+                  <div class="dress-code-label" data-hi="सुझावित परिधान रंग">Attire Palette</div>
+                  <div class="dress-code-name" id="dressCodeName"></div>
+                </div>
+                <div class="swatch-group" id="swatchGroup" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Ritual Lore & Schedule Page -->
+          <div class="spread-right-folio">
+            <div>
+              <div class="folio-top-meta">
+                <h3 class="folio-weekday" id="spreadWeekday"></h3>
+                <span class="valentine-pill" id="valentinePill" hidden>♥ <span data-hi="वैलेंटाइन डे विशेष">Valentine's Day Union</span></span>
+              </div>
+
+              <div class="ritual-lore-box">
+                <div class="ritual-lore-title" data-hi="संस्कार एवं महत्व">Ritual Lore &amp; Etiquette</div>
+                <p class="ritual-lore-text" id="ritualLoreText"></p>
+              </div>
+
+              <div class="ceremony-cards" id="ceremonyCards"></div>
+            </div>
+
+            <div class="spread-footer-nav">
+              <button type="button" class="page-turn-btn" id="prevDayBtn">← Previous Folio</button>
+              <span id="pageIndicator" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;color:var(--ink-soft);"></span>
+              <button type="button" class="page-turn-btn" id="nextDayBtn">Next Folio →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== ACT IV: GUEST CONCIERGE & MAGADHA TRAVELOGUE BENTO GRID ==================== -->
+    <section class="concierge-section" id="concierge">
+      <div class="spread-container">
+        <div class="spread-header">
+          <div>
+            <span class="spread-kicker" data-hi="अतिथि मार्गदर्शिका">GUEST CONCIERGE</span>
+            <h2 class="spread-title" data-hi="मगध एवं बिहारशरीफ़ यात्रा">Journey to Biharsharif</h2>
+          </div>
+          <p class="spread-subtitle" data-hi="आपकी सुखद यात्रा और प्रवास के लिए आवश्यक जानकारी">
+            Everything you need for a seamless, memorable stay in the heart of ancient Magadha.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Travel Modes Card -->
+          <div class="bento-card bento-travel">
+            <div>
+              <span class="bento-badge" data-hi="कैसे पहुँचें">GETTING HERE</span>
+              <h3 data-hi="यात्रा मार्ग">Arriving in Biharsharif</h3>
+              <div class="concierge-tabs" role="tablist">
+                <button type="button" class="c-tab active" data-mode="air" data-hi="हवाई मार्ग">✈ By Air</button>
+                <button type="button" class="c-tab" data-mode="rail" data-hi="रेल मार्ग">🚆 By Rail</button>
+                <button type="button" class="c-tab" data-mode="road" data-hi="सड़क मार्ग">🚗 By Road</button>
+              </div>
+            </div>
+            <p id="travelModeCopy">
+              Jay Prakash Narayan International Airport, Patna (PAT) is the nearest airport (~75 km / 1.5 hrs via NH-20). Rajgir and Gaya airports also offer regional connectivity.
+            </p>
+          </div>
+
+          <!-- Mid-February Weather Card -->
+          <div class="bento-card bento-weather">
+            <div>
+              <span class="bento-badge" data-hi="मौसम का मिज़ाज">MID-FEBRUARY CLIMATE</span>
+              <h3 data-hi="बसंत ऋतु की सुबह और शाम">Pleasant Spring Breeze</h3>
+              <div class="weather-stat">
+                <b>14°–25°C</b>
+                <span data-hi="सुहावना बसंत">Crisp &amp; Sunny</span>
+              </div>
+            </div>
+            <p data-hi="फ़रवरी के मध्य में बिहारशरीफ़ का मौसम बेहद सुहावना रहता है। दिन में हल्की धूप और रात के समारोहों के लिए एक हल्का शॉल या जैकेट साथ रखें।">
+              Mid-February brings golden sunny afternoons and crisp, starry evenings. A light shawl or bandhgala jacket is ideal for late-night pheras and reception celebrations.
+            </p>
+          </div>
+
+          <!-- Nalanda Heritage Excursion Card -->
+          <div class="bento-card bento-heritage">
+            <div>
+              <span class="bento-badge" data-hi="दर्शनीय स्थल">NEARBY HERITAGE</span>
+              <h3 data-hi="नालंदा और राजगीर">While You Are in Magadha</h3>
+            </div>
+            <p data-hi="बिहारशरीफ़ से मात्र १५ किमी दूर प्राचीन नालंदा महाविहार के भव्य अवशेष, पावापुरी जल मंदिर और राजगीर की पहाड़ियाँ स्थित हैं—अतिरिक्त समय हो तो अवश्य दर्शन करें।">
+              Just 15 km away lie the UNESCO World Heritage ruins of ancient Nalanda University, the serene Pawapuri Jal Mandir, and the scenic hills of Rajgir.
+            </p>
+          </div>
+
+          <!-- Venue & Map Placeholder Card -->
+          <div class="bento-card bento-venue">
+            <div>
+              <span class="bento-badge" data-hi="समारोह स्थल">ROYAL VENUES</span>
+              <h3 data-hi="स्थान एवं मानचित्र">Biharsharif, Bihar</h3>
+              <p data-hi="मुख्य विवाह समारोह और प्रीतिभोज के सटीक स्थान नीचे दिए गए हैं। स्थान अपडेट होते ही सीधा गूगल मैप लिंक सक्रिय हो जाएगा।">
+                All ceremonies take place across Biharsharif. Exact venue addresses and direct Google Maps navigation pins will appear here as finalized.
+              </p>
+            </div>
+            <div class="venue-placeholder-box">
+              <div>
+                <strong style="color:var(--gold-light);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.84rem;letter-spacing:0.06em;text-transform:uppercase;" data-hi="मुख्य विवाह स्थल • १४ फ़रवरी २०२७">
+                  Shaadi Venue • 14 Feb 2027
+                </strong>
+                <div id="conciergeVenueStatus" style="font-size:0.98rem;color:var(--parchment);">
+                  Biharsharif, Bihar (Exact address to be announced)
+                </div>
+              </div>
+              <a id="conciergeMapLink" class="btn-gold-solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Biharsharif%2C%20Bihar" data-hi="बिहारशरीफ़ नक्शा ↗">
+                Explore City Map ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="magadha-footer">
+    <p class="hindi">आपकी उपस्थिति प्रार्थनीय है</p>
+    <p data-hi="हम आपके साथ खुशियाँ मनाने को उत्सुक हैं">We look forward to celebrating with you in Biharsharif</p>
+  </footer>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const W = {
+  groom: "Sumit",
+  bride: "Anjali",
+  date: "2027-02-14T19:00:00+05:30",   // wedding date and time (IST)
+  city: "Biharsharif, Bihar",
+  families: [
+    ["Groom's Family", "Son of Shrawan Prasad & Anju Sinha"],
+    ["Bride's Family", "Daughter of TBD & TBD"]
+  ],
+  // each function: name, time, venue, note (leave "" if not decided)
+  events: [
+    ["2027-02-10", [
+      {name: "Tilak", time: "", venue: "", note: ""},
+      {name: "Cheka", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-12", [
+      {name: "Marwa Dalhoi", time: "", venue: "", note: ""},
+      {name: "Haldi Kalash", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-13", [
+      {name: "Haldi", time: "", venue: "", note: ""},
+      {name: "Mehendi", time: "", venue: "", note: ""},
+      {name: "Sangeet", time: "", venue: "", note: ""},
+      {name: "Engagement", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-14", [
+      {name: "Dahpuji", time: "", venue: "", note: ""},
+      {name: "Grihyari", time: "", venue: "", note: ""},
+      {name: "Shaadi", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-16", [
+      {name: "Reception", time: "", venue: "", note: ""}
+    ]]
+  ]
+};
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, parent) => {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.appendChild(e);
+  return e;
+};
+const when = new Date(W.date);
+
+/* Hindi Dictionary */
+const HI = {
+  "Sumit": "सुमित", "Anjali": "अंजलि", "Biharsharif, Bihar": "बिहारशरीफ़, बिहार",
+  "Groom's Family": "वर पक्ष", "Bride's Family": "वधू पक्ष",
+  "Son of Shrawan Prasad & Anju Sinha": "सुपुत्र श्री श्रवण प्रसाद एवं श्रीमती अंजू सिन्हा",
+  "Daughter of TBD & TBD": "सुपुत्री (नाम शीघ्र घोषित होंगे)",
+  "Tilak": "तिलक", "Cheka": "छेका", "Marwa Dalhoi": "मड़वा दालधोई", "Haldi Kalash": "हल्दी कलश",
+  "Haldi": "हल्दी", "Mehendi": "मेहंदी", "Sangeet": "संगीत", "Engagement": "सगाई",
+  "Dahpuji": "दहपूजी", "Grihyari": "गृहयारी", "Shaadi": "शादी", "Reception": "प्रीतिभोज",
+  "Time": "समय", "Venue": "स्थान", "To be announced": "शीघ्र घोषित होगा", "Open map": "नक्शा देखें",
+  "Valentine's Day": "वैलेंटाइन डे", "Summary": "यात्रा पास", "Close": "बंद करें", "celebrate": "जश्न मनाएँ",
+  "Days": "दिन", "Hours": "घंटे", "Mins": "मिनट", "Secs": "सेकंड"
+};
+
+/* Bespoke Watercolor Art, Ritual Lore & Dress Swatches per Celebration Day */
+const CHAPTER_META = {
+  "2027-02-10": {
+    img: "watermarked_img_943565263549986561.png",
+    subtitleEn: "Sacred Betrothal",
+    subtitleHi: "शुभ तिलक एवं छेका",
+    attireEn: "Saffron Silk & Ivory",
+    attireHi: "केसरिया रेशम एवं क्रीम",
+    swatches: ["#d97724", "#f5e6c8", "#8e341d"],
+    loreEn: "The formal blessing and betrothal where both families exchange sacred kumkum, coconuts, and ceremonial gifts to seal the alliance.",
+    loreHi: "दोनों परिवारों के मिलन का प्रथम मांगलिक संस्कार, जहाँ कुमकुम, नारियल और उपहारों के साथ विवाह का शुभ संकल्प लिया जाता है।"
+  },
+  "2027-02-12": {
+    img: "watermarked_img_15185633844299359646.png",
+    subtitleEn: "Mandap & Kalash",
+    subtitleHi: "मड़वा एवं कलश स्थापना",
+    attireEn: "Terracotta & Mustard",
+    attireHi: "टेराकोटा एवं सरसों पीला",
+    swatches: ["#e09f24", "#b5492b", "#2d6a4f"],
+    loreEn: "Bamboo canopies adorned with fresh mango leaves and decorated earthen Kalash pots invoke prosperity and ancestral blessings at the courtyard.",
+    loreHi: "बाँस के मड़वे, आम के पत्तों और मंगल कलश की स्थापना के साथ घर-आँगन में कुलदेवताओं का आह्वान किया जाता है।"
+  },
+  "2027-02-13": {
+    img: "watermarked_img_7138217772764297808.png",
+    subtitleEn: "Turmeric, Henna & Music",
+    subtitleHi: "हल्दी, मेहंदी और संगीत",
+    attireEn: "Marigold, Emerald & Royal Indigo",
+    attireHi: "गेंदा पीला, पन्ना हरा एवं नीला",
+    swatches: ["#f2b705", "#1d6f5c", "#1f2a5c"],
+    loreEn: "From sunlit turmeric blessings in the morning to intricate henna and twilight music, a full day of laughter, folk songs, and ring exchange.",
+    loreHi: "सुबह की सुनहरी हल्दी से लेकर मेहंदी की रौनक, सगाई की अंगूठी और रात के संगीत तक—उमंग और नृत्य से भरा उत्सव।"
+  },
+  "2027-02-14": {
+    img: "watermarked_img_12716199958250759224.png",
+    subtitleEn: "The Sacred Shaadi",
+    subtitleHi: "शुभ विवाह एवं फेरे",
+    attireEn: "Crimson, Vermilion & Zari Gold",
+    attireHi: "सुर्ख लाल, सिंदूरी एवं ज़री सुनहरा",
+    swatches: ["#9e2236", "#d49a45", "#f6efe2"],
+    loreEn: "On Valentine's evening under the Magadha stars, Dahpuji and Grihyari lead into the sacred Vedic fire vows uniting Sumit & Anjali forever.",
+    loreHi: "वैलेंटाइन डे की पावन संध्या पर दहपूजी और गृहयारी के पश्चात अग्नि को साक्षी मानकर सुमित और अंजलि सात फेरों में बंधेंगे।"
+  },
+  "2027-02-16": {
+    img: "watermarked_img_317905022646426395.png",
+    subtitleEn: "Grand Royal Reception",
+    subtitleHi: "भव्य प्रीतिभोज",
+    attireEn: "Midnight Velvet & Champagne",
+    attireHi: "मिडनाइट मखमली एवं शैम्पेन गोल्ड",
+    swatches: ["#1a1423", "#d49a45", "#8e341d"],
+    loreEn: "A celebratory evening of fine dining, candlelit toasts, and warm wishes as the newlyweds step into their new chapter together.",
+    loreHi: "नवदंपति के नए जीवन की शुरुआत के उपलक्ष्य में स्नेहिल प्रीतिभोज, संगीत और शुभकामनाओं की भव्य संध्या।"
+  }
+};
+
+const TRAVEL_COPY = {
+  air: {
+    en: "Jay Prakash Narayan International Airport, Patna (PAT) is the nearest airport (~75 km / 1.5 hrs via NH-20). Rajgir and Gaya airports also offer regional connectivity.",
+    hi: "जयप्रकाश नारायण अंतर्राष्ट्रीय हवाई अड्डा, पटना (PAT) निकटतम हवाई अड्डा है (NH-20 से लगभग ७५ किमी / १.५ घंटे)। गया और राजगीर से भी संपर्क उपलब्ध है।"
+  },
+  rail: {
+    en: "Biharsharif Junction (BEHS) and nearby Bakhtiyarpur / Rajgir stations connect directly with Patna, New Delhi, Kolkata, and major Indian cities.",
+    hi: "बिहारशरीफ़ जंक्शन (BEHS) तथा निकटवर्ती बख्तियारपुर और राजगीर स्टेशन पटना, नई दिल्ली, कोलकाता और प्रमुख शहरों से सीधे जुड़े हुए हैं।"
+  },
+  road: {
+    en: "Smooth four-lane highway access via NH-20 connects Patna, Bakhtiyarpur, Nalanda, and Rajgir directly into Biharsharif.",
+    hi: "NH-20 के सुगम चार-लेन राजमार्ग द्वारा पटना, बख्तियारपुर, नालंदा और राजगीर से सीधे बिहारशरीफ़ पहुँचा जा सकता है।"
+  }
+};
+
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+const asked = new URLSearchParams(location.search).get("lang");
+if (asked) lang = asked;
+if (lang !== "hi") lang = "en";
+
+const t = x => (lang === "hi" && HI[x]) ? HI[x] : x;
+const locale = () => lang === "hi" ? "hi-IN" : "en-IN";
+const english = new Map([...document.querySelectorAll("[data-hi]")].map(e => [e, e.innerHTML]));
+
+let activeDayIdx = 0;
+let activeTravelMode = "air";
+let lanternBoost = 1;
+
+function render() {
+  document.documentElement.lang = lang;
+  english.forEach((html, e) => {
+    e.innerHTML = lang === "hi" ? e.dataset.hi : html;
+  });
+
+  $("lang").textContent = lang === "hi" ? "English" : "हिन्दी";
+  $("lang").lang = lang === "hi" ? "en" : "hi";
+  document.title = `${t(W.groom)} ${lang === "hi" ? "संग" : "&"} ${t(W.bride)} — A Sacred Union in Magadha`;
+
+  $("groom").textContent = t(W.groom);
+  $("bride").textContent = t(W.bride);
+
+  // Date & City Strip in Cover Spread
+  $("dateText").innerHTML = "";
+  const part = o => when.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+  el("div", part({day: "numeric", month: "short", year: "numeric"}), $("dateText")).className = "dv-day";
+  el("div", `${part({weekday: "long"})} • ${t(W.city)}`, $("dateText")).className = "dv-meta";
+
+  // Two Houses Lineage Spread
+  $("families").innerHTML = "";
+  W.families.forEach(([title, text], idx) => {
+    if (idx === 1) {
+      const crest = el("div", "", $("families"));
+      crest.className = "lineage-crest-divider";
+      el("div", "॥", crest).className = "crest-medallion";
+    }
+    const card = el("div", "", $("families"));
+    card.className = "house-folio";
+    const top = el("div", "", card);
+    el("div", lang === "hi" ? `कुल ०${idx + 1}` : `House 0${idx + 1}`, top).className = "house-tag";
+    el("h3", t(title), top);
+    el("p", t(text), card);
+  });
+
+  // Render Chapter Rail Tabs
+  $("chapterRail").innerHTML = "";
+  W.events.forEach(([date], idx) => {
+    const d = new Date(date + "T12:00:00+05:30");
+    const fmt = o => d.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+    const meta = CHAPTER_META[date] || {};
+
+    const tab = el("button", "", $("chapterRail"));
+    tab.type = "button";
+    tab.role = "tab";
+    tab.setAttribute("aria-selected", idx === activeDayIdx ? "true" : "false");
+    tab.className = "chapter-tab" + (idx === activeDayIdx ? " active" : "");
+    tab.onclick = () => {
+      activeDayIdx = idx;
+      renderChronicleSpread();
+      render();
+    };
+
+    el("span", lang === "hi" ? `अध्याय ०${idx + 1}` : `Chapter 0${idx + 1}`, tab).className = "chapter-tab-num";
+    el("span", fmt({day: "numeric", month: "short"}), tab).className = "chapter-tab-date";
+    el("span", lang === "hi" ? (meta.subtitleHi || "") : (meta.subtitleEn || ""), tab).className = "chapter-tab-sub";
+  });
+
+  renderChronicleSpread();
+  updateConcierge();
+  summary();
+  tick();
+}
+
+function renderChronicleSpread() {
+  const [date, list] = W.events[activeDayIdx];
+  const d = new Date(date + "T12:00:00+05:30");
+  const fmt = o => d.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+  const meta = CHAPTER_META[date] || CHAPTER_META["2027-02-14"];
+
+  const imgEl = $("spreadArtImg");
+  imgEl.style.opacity = "0.35";
+  setTimeout(() => {
+    imgEl.src = meta.img;
+    imgEl.alt = `${lang === "hi" ? meta.subtitleHi : meta.subtitleEn} illustration`;
+    imgEl.style.opacity = "1";
+  }, 110);
+
+  $("spreadDateBadge").textContent = fmt({day: "numeric", month: "long", year: "numeric"});
+  $("spreadWeekday").textContent = fmt({weekday: "long"});
+  $("valentinePill").hidden = !date.endsWith("-02-14");
+
+  $("dressCodeName").textContent = lang === "hi" ? meta.attireHi : meta.attireEn;
+  $("swatchGroup").innerHTML = "";
+  (meta.swatches || []).forEach(hex => {
+    const dot = el("span", "", $("swatchGroup"));
+    dot.className = "swatch-dot";
+    dot.style.backgroundColor = hex;
+  });
+
+  $("ritualLoreText").textContent = lang === "hi" ? meta.loreHi : meta.loreEn;
+
+  $("ceremonyCards").innerHTML = "";
+  list.forEach(f => {
+    const row = el("div", "", $("ceremonyCards"));
+    row.className = "ceremony-row";
+
+    const head = el("div", "", row);
+    head.className = "ceremony-row-head";
+    el("h4", t(f.name), head);
+    el("span", `${t("Time")}: ${t(f.time || "To be announced")}`, head).className = "ceremony-time-tag";
+
+    el("p", `${t("Venue")}: ${t(f.venue || "To be announced")}`, row).className = "ceremony-venue";
+    if (f.note) el("p", t(f.note), row).className = "ceremony-note";
+
+    if (f.venue) {
+      const a = el("a", `${t("Open map")} ↗`, row);
+      a.className = "venue-map-btn";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(f.venue);
+    }
+  });
+
+  $("prevDayBtn").textContent = lang === "hi" ? "← पिछला अध्याय" : "← Previous Folio";
+  $("nextDayBtn").textContent = lang === "hi" ? "अगला अध्याय →" : "Next Folio →";
+  $("pageIndicator").textContent = `${activeDayIdx + 1} / ${W.events.length}`;
+}
+
+$("prevDayBtn").onclick = () => {
+  activeDayIdx = (activeDayIdx - 1 + W.events.length) % W.events.length;
+  render();
+};
+
+$("nextDayBtn").onclick = () => {
+  activeDayIdx = (activeDayIdx + 1) % W.events.length;
+  render();
+};
+
+/* Concierge Travel Tabs & Live Venue Sync */
+function updateConcierge() {
+  document.querySelectorAll(".c-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === activeTravelMode);
+  });
+  $("travelModeCopy").textContent = TRAVEL_COPY[activeTravelMode][lang];
+
+  const shaadiDay = W.events.find(([d]) => d === "2027-02-14");
+  const shaadiFn = shaadiDay && shaadiDay[1].find(x => x.name === "Shaadi" && x.venue);
+  if (shaadiFn) {
+    $("conciergeVenueStatus").textContent = shaadiFn.venue;
+    $("conciergeMapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(shaadiFn.venue);
+  } else {
+    $("conciergeVenueStatus").textContent = `${t(W.city)} (${t("To be announced")})`;
+  }
+}
+
+document.querySelectorAll(".c-tab").forEach(btn => {
+  btn.onclick = () => {
+    activeTravelMode = btn.dataset.mode;
+    updateConcierge();
+  };
+});
+
+/* ==================== PRINTABLE / DOWNLOADABLE ITINERARY PASS MODAL ==================== */
+function summary() {
+  const box = $("summary");
+  box.innerHTML = "";
+  $("sumBtn").textContent = "✦ " + t("Summary");
+
+  const header = el("div", "", box);
+  header.className = "pass-header";
+  el("div", lang === "hi" ? "आमंत्रण पत्रिका • बिहारशरीफ़" : "ROYAL GUEST PASS • BIHARSHARIF", header).className = "pass-kicker";
+  el("h2", `${t(W.groom)} ${lang === "hi" ? "संग" : "&"} ${t(W.bride)}`, header).id = "sumTitle";
+  const f = (d, o) => d.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+  el("p", f(when, {weekday: "long", day: "numeric", month: "long", year: "numeric"}) + " • " + t(W.city), header);
+
+  const body = el("div", "", box);
+  body.className = "pass-body";
+
+  const ul = el("ul", "", body);
+  ul.className = "pass-list";
+  W.events.forEach(([date, list]) => {
+    const d = new Date(date + "T12:00:00+05:30");
+    const li = el("li", "", ul);
+    el("b", f(d, {day: "numeric", month: "short"}) + "\n" + f(d, {weekday: "short"}), li);
+    const info = el("div", "", li);
+    if (list.some(x => x.time || x.venue)) {
+      list.forEach(x => el("p", [t(x.name), x.time && t(x.time), x.venue && t(x.venue)].filter(Boolean).join(" • "), info));
+    } else {
+      el("p", list.map(x => t(x.name)).join(", "), info);
+    }
+  });
+
+  const actions = el("div", "", body);
+  actions.className = "pass-actions";
+
+  const printBtn = el("button", lang === "hi" ? "प्रिंट / पीडीएफ़ सहेजें" : "Print / Save PDF", actions);
+  printBtn.type = "button";
+  printBtn.className = "pass-btn pass-btn-primary";
+  printBtn.onclick = () => window.print();
+
+  const closeBtn = el("button", t("Close"), actions);
+  closeBtn.type = "button";
+  closeBtn.className = "pass-btn pass-btn-secondary";
+  closeBtn.onclick = () => box.close();
+}
+
+$("sumBtn").onclick = () => $("summary").showModal();
+$("summary").onclick = e => { if (e.target === $("summary")) $("summary").close(); };
+
+$("lang").onclick = () => {
+  lang = lang === "hi" ? "en" : "hi";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+};
+
+/* ==================== GATEFOLD UNSEALING INTERACTION & TEMPLE CHIME ==================== */
+function playTempleBell(baseFreq = 528) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [baseFreq, baseFreq * 1.5, baseFreq * 2.02].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = i === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.05);
+      gain.gain.setValueAtTime(0.001, now + i * 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.07 / (i + 1), now + i * 0.05 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.05 + 2.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.05);
+      osc.stop(now + i * 0.05 + 2.4);
+    });
+  } catch (e) {}
+}
+
+function openGatefold() {
+  const stage = $("gatefoldStage");
+  if (stage.classList.contains("opened")) return;
+  stage.classList.add("opened");
+  document.body.classList.remove("locked");
+  lanternBoost = 3.4;
+  playTempleBell(528);
+  shower("2027-02-14");
+  setTimeout(() => { lanternBoost = 1; }, 1900);
+}
+
+$("reopenGateBtn").onclick = () => {
+  window.scrollTo({ top: 0, behavior: "instant" });
+  $("gatefoldStage").classList.remove("opened");
+  document.body.classList.add("locked");
+};
+
+// Support both Click and Dragging/Rotating the Astrolabe Seal
+const seal = $("astrolabeSeal");
+let dragStartX = null;
+
+seal.addEventListener("pointerdown", e => {
+  dragStartX = e.clientX;
+  seal.setPointerCapture(e.pointerId);
+});
+
+seal.addEventListener("pointermove", e => {
+  if (dragStartX === null) return;
+  const dx = e.clientX - dragStartX;
+  seal.style.transform = `scale(1.06) rotate(${dx * 0.35}deg)`;
+  if (Math.abs(dx) > 42) {
+    dragStartX = null;
+    seal.style.transform = "";
+    openGatefold();
+  }
+});
+
+seal.addEventListener("pointerup", () => {
+  if (dragStartX !== null) {
+    dragStartX = null;
+    seal.style.transform = "";
+    openGatefold();
+  }
+});
+
+/* Ritual Bell & Petal Shower Trigger inside Chronicle Spread */
+$("ritualBellBtn").onclick = () => {
+  const btn = $("ritualBellBtn");
+  btn.classList.remove("ringing");
+  void btn.offsetWidth;
+  btn.classList.add("ringing");
+  playTempleBell(660);
+  shower(W.events[activeDayIdx][0]);
+};
+
+/* ==================== ASCENDING LANTERNS CANVAS ==================== */
+(function initLanterns() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = $("lanternCanvas");
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const items = Array.from({ length: 24 }, (_, i) => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: i < 10 ? 8 + Math.random() * 7 : 2 + Math.random() * 2,
+    vy: 0.25 + Math.random() * 0.5,
+    phase: Math.random() * Math.PI * 2,
+    lantern: i < 10
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    const scrollDim = Math.max(0.14, 1 - window.scrollY / (window.innerHeight * 1.4));
+
+    items.forEach(p => {
+      p.phase += 0.014;
+      p.y -= p.vy * lanternBoost;
+      p.x += Math.sin(p.phase) * 0.35;
+
+      if (p.y < -35) {
+        p.y = h + 25;
+        p.x = Math.random() * w;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = scrollDim * (p.lantern ? 0.85 : 0.65);
+      if (p.lantern) {
+        const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.r * 2.6);
+        g.addColorStop(0, "rgba(255, 226, 150, 0.9)");
+        g.addColorStop(0.5, "rgba(212, 154, 69, 0.25)");
+        g.addColorStop(1, "rgba(212, 154, 69, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f4d38a";
+        ctx.beginPath();
+        ctx.roundRect(p.x - p.r * 0.5, p.y - p.r * 0.7, p.r, p.r * 1.35, 3);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#f4d38a";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ==================== COUNTDOWN & PETAL SHOWER ==================== */
+function tick() {
+  const s = Math.max(0, Math.floor((when - Date.now()) / 1000));
+  const parts = [
+    ["Days", s / 86400],
+    ["Hours", (s % 86400) / 3600],
+    ["Mins", (s % 3600) / 60],
+    ["Secs", s % 60]
+  ];
+  $("count").innerHTML = parts
+    .map(([l, v]) => `<div class="pc-unit"><b>${Math.floor(v)}</b><span>${t(l)}</span></div>`)
+    .join("");
+}
+
+function shower(date) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sets = {
+    "2027-02-10": ["🪔", "✨", "🌺"],
+    "2027-02-12": ["🌼", "💛", "🌿"],
+    "2027-02-13": ["🎶", "🥁", "💃", "💛"],
+    "2027-02-14": ["❤️", "🌹", "🪔", "✨"],
+    "2027-02-16": ["🎉", "🥂", "✨", "🎊"]
+  };
+  const set = sets[date] || ["🪔"];
+  for (let i = 0; i < 40; i++) {
+    const h = el("span", set[i % set.length], document.body);
+    h.className = "petal-drop";
+    h.setAttribute("aria-hidden", "true");
+    h.style.left = Math.random() * 94 + "vw";
+    h.style.fontSize = 16 + Math.random() * 18 + "px";
+    h.style.animationDuration = 2.4 + Math.random() * 1.8 + "s";
+    h.style.animationDelay = Math.random() * 0.7 + "s";
+    h.onanimationend = () => h.remove();
+  }
+}
+
+render();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
