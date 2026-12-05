@@ -69,7 +69,7 @@ a{color:var(--cobalt)}
 .btn{display:inline-block;padding:12px 30px;border-radius:50px;background:var(--cobalt);color:var(--white);text-decoration:none;font-weight:600;border:2px solid var(--brass)}
 header .btn{margin-top:22px;background:var(--brass);color:var(--ink)}
 a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-footer{margin-top:80px;background:var(--ink);color:var(--white)}
+footer{padding-bottom:50px;margin-top:80px;background:var(--ink);color:var(--white)}
 footer div:last-child{padding:40px 18px}
 footer .hindi{font-size:1.5rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -87,10 +87,23 @@ button.medal:active{scale:.94}
 :lang(hi) #groom,:lang(hi) #bride{font-size:clamp(3.6rem,min(19vw,11vh),6rem);line-height:1.35}
 :lang(hi) .amp{font-family:'Rozha One',serif;font-size:1.4rem}
 :lang(hi) .fn h4{line-height:1.5}
+.sumbtn{top:auto;bottom:14px;right:12px;box-shadow:0 6px 16px #0006}
+dialog{margin:auto;width:min(94vw,460px);max-height:94dvh;overflow:auto;padding:14px 16px;border:3px solid var(--brass);border-radius:20px;background:var(--white);color:var(--ink);text-align:center;line-height:1.35}
+dialog::backdrop{background:#0a1233cc}
+dialog h2{font-size:1.6rem;margin:0}
+dialog h2::after{content:none}
+dialog p{font-size:.88rem}
+dialog ul{list-style:none;margin:8px 0;text-align:left}
+dialog li{display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center;padding:6px 0;border-top:1px dashed #2142a044}
+dialog li>b{white-space:pre-line;font:400 .85rem/1.2 'Rozha One',Georgia,serif;text-align:center;background:var(--cobalt);color:#fff;border-radius:10px;padding:5px 2px}
+dialog li div p{font-size:.95rem}
+dialog .btn{padding:5px 26px;font:600 .95rem Mukta,system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
 <button type="button" id="lang" class="lang"></button>
+<button type="button" id="sumBtn" class="lang sumbtn" aria-haspopup="dialog"></button>
+<dialog id="summary" aria-labelledby="sumTitle"></dialog>
 <header>
   <div class="strings" id="strings" aria-hidden="true"></div>
   <div class="frame">
@@ -172,7 +185,7 @@ const HI = {
   "Haldi": "हल्दी", "Mehendi": "मेहंदी", "Sangeet": "संगीत", "Engagement": "सगाई",
   "Dahpuji": "दहपूजी", "Grihyari": "गृहयारी", "Shaadi": "शादी", "Reception": "प्रीतिभोज",
   "Time": "समय", "Venue": "स्थान", "To be announced": "शीघ्र घोषित होगा", "Open map": "नक्शा देखें",
-  "Valentine's Day": "वैलेंटाइन डे", "celebrate": "जश्न मनाएँ",
+  "Valentine's Day": "वैलेंटाइन डे", "Summary": "सारांश", "Close": "बंद करें", "celebrate": "जश्न मनाएँ",
   "Days": "दिन", "Hours": "घंटे", "Mins": "मिनट", "Secs": "सेकंड"
 };
 let lang = "en";
@@ -219,8 +232,27 @@ function render() {
       if (f.venue) { const a = el("a", t("Open map"), el("p", "", row)); a.target = "_blank"; a.rel = "noopener"; a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(f.venue); }
     });
   });
+  summary();
   tick();
 }
+function summary() {
+  const box = $("summary"); box.innerHTML = "";
+  $("sumBtn").textContent = "☰ " + t("Summary");
+  el("h2", `${t(W.groom)} ${lang === "hi" ? "संग" : "weds"} ${t(W.bride)}`, box).id = "sumTitle";
+  const f = (d, o) => d.toLocaleDateString(locale(), {...o, timeZone:"Asia/Kolkata"});
+  el("p", f(when, {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + ", " + t(W.city), box);
+  const ul = el("ul", "", box);
+  W.events.forEach(([date, list]) => {
+    const d = new Date(date + "T12:00:00+05:30"), li = el("li", "", ul);
+    el("b", f(d, {day:"numeric", month:"short"}) + "\n" + f(d, {weekday:"short"}), li);
+    const info = el("div", "", li);
+    if (list.some(x => x.time || x.venue)) list.forEach(x => el("p", [t(x.name), x.time && t(x.time), x.venue && t(x.venue)].filter(Boolean).join(", "), info));
+    else el("p", list.map(x => t(x.name)).join(", "), info);
+  });
+  const close = el("button", t("Close"), box); close.type = "button"; close.className = "btn"; close.onclick = () => box.close();
+}
+$("sumBtn").onclick = () => $("summary").showModal();
+$("summary").onclick = e => { if (e.target === $("summary")) $("summary").close(); };
 [190,120,70,30,0,0,0,30,70,120,190].forEach((h, i) => { const x = el("i", "", $("strings")); x.style.setProperty("--h", h + "px"); x.style.animationDelay = -i * .6 + "s"; if (!h) x.style.visibility = "hidden"; });
 let art = [30,52,76,96].map(r => `<circle r="${r}"/>`).join("");
 for (let i = 0; i < 24; i++) art += `<g transform="rotate(${i*15})"><path d="M0-30Q12-52 0-76Q-12-52 0-30"/><circle cy="-86" r="6"/></g>`;
