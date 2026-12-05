@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Shaadi Graphic Novel — Sumit &amp; Anjali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* ==================== VINTAGE INDIAN COMIC DESIGN TOKENS ==================== */
+:root {
+  --paper-newsprint: #f7eed6;
+  --paper-aged: #ead9b3;
+  --ink-black: #161311;
+  --crimson-pop: #d62839;
+  --marigold-pop: #f7b801;
+  --peacock-pop: #0077b6;
+  --emerald-pop: #1b9aaa;
+  --orange-burst: #f35b04;
+  --shadow-comic: 6px 6px 0px var(--ink-black);
+  --shadow-comic-lg: 10px 10px 0px var(--ink-black);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink-black);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Comic Neue', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink-black);
+  background-color: var(--paper-newsprint);
+  /* Classic Halftone Ben-Day Dots + Aged Paper Texture */
+  background-image:
+    radial-gradient(rgba(22, 19, 17, 0.12) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(214, 40, 57, 0.06) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  overflow-x: hidden;
+}
+
+.hindi {
+  font-family: 'Rozha One', Georgia, serif;
+  font-weight: 400;
+}
+
+/* ==================== COMIC MASTHEAD & FLOATING HUD ==================== */
+.comic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--marigold-pop);
+  border-bottom: 4px solid var(--ink-black);
+  box-shadow: 0 4px 0 rgba(22, 19, 17, 0.25);
+}
+
+.comic-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  background: #ffffff;
+  color: var(--ink-black);
+  border: 3px solid var(--ink-black);
+  box-shadow: 4px 4px 0 var(--ink-black);
+  font-family: 'Plus Jakarta Sans', 'Rozha One', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-snap), box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.comic-badge-pill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink-black);
+  background: var(--paper-newsprint);
+}
+
+.comic-badge-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+.issue-stamp {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  letter-spacing: 0.08em;
+  color: var(--ink-black);
+  text-align: center;
+}
+
+/* ==================== COMIC PAGE CONTAINER ==================== */
+.comic-sheet {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 24px 16px 72px;
+}
+
+/* ==================== PAGE 1: ISSUE #01 COVER SPREAD ==================== */
+.cover-masthead {
+  background: var(--crimson-pop);
+  border: 5px solid var(--ink-black);
+  box-shadow: var(--shadow-comic-lg);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  position: relative;
+  text-align: center;
+  transform: rotate(-0.4deg);
+}
+
+.cover-price-box {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffffff;
+  border: 3px solid var(--ink-black);
+  padding: 4px 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.cover-date-box {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--marigold-pop);
+  border: 3px solid var(--ink-black);
+  padding: 4px 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.cover-kicker {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--marigold-pop);
+  margin-bottom: 2px;
+}
+
+.cover-main-title {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: clamp(2.8rem, 8.8vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--marigold-pop);
+  -webkit-text-stroke: 2.5px var(--ink-black);
+  text-shadow: 5px 5px 0 var(--ink-black);
+  margin: 6px 0;
+}
+
+:lang(hi) .cover-main-title {
+  font-family: 'Rozha One', Georgia, serif;
+  -webkit-text-stroke: 1.5px var(--ink-black);
+  line-height: 1.15;
+}
+
+.cover-sub-strip {
+  display: inline-block;
+  background: var(--ink-black);
+  color: #ffffff;
+  padding: 4px 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Asymmetric Hero Comic Grid */
+.hero-comic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+@media (min-width: 820px) {
+  .hero-comic-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+}
+
+.comic-panel {
+  position: relative;
+  background: #ffffff;
+  border: 4px solid var(--ink-black);
+  box-shadow: var(--shadow-comic-lg);
+  overflow: hidden;
+}
+
+.cover-art-panel {
+  min-height: 430px;
+  background: var(--orange-burst);
+}
+
+.cover-art-panel img,
+.cover-art-panel svg {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Yellow Narrator Caption Box */
+.narrator-box {
+  background: var(--marigold-pop);
+  border: 3px solid var(--ink-black);
+  box-shadow: 4px 4px 0 var(--ink-black);
+  padding: 9px 14px;
+  font-family: 'Plus Jakarta Sans', 'Rozha One', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-black);
+}
+
+.cover-art-panel .narrator-box {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+}
+
+/* Starburst Sound-Effect Badge */
+.sfx-burst {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  background: var(--marigold-pop);
+  color: var(--crimson-pop);
+  border: 3px solid var(--ink-black);
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 var(--ink-black);
+  clip-path: polygon(
+    50% 0%, 63% 14%, 84% 6%, 82% 27%, 100% 36%, 86% 52%, 98% 72%, 77% 75%,
+    79% 96%, 59% 85%, 48% 100%, 38% 84%, 17% 94%, 22% 73%, 2% 68%, 16% 50%,
+    3% 32%, 23% 26%, 22% 5%, 40% 15%
+  );
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-snap);
+}
+
+.sfx-burst:hover {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.cover-art-panel .sfx-burst {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 6;
+}
+
+/* Right Stack: Speech Bubbles for Elders & Live Countdown Panel */
+.hero-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.speech-bubble-panel {
+  padding: 20px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3.5px solid var(--ink-black);
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: 4px 4px 0 var(--ink-black);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 28px;
+  border-width: 16px 14px 0 0;
+  border-style: solid;
+  border-color: var(--ink-black) transparent transparent transparent;
+}
+
+.speech-bubble.right-tail::after {
+  left: auto;
+  right: 28px;
+  border-width: 16px 0 0 14px;
+}
+
+.bubble-speaker {
+  display: inline-block;
+  background: var(--peacock-pop);
+  color: #ffffff;
+  padding: 2px 10px;
+  border: 2px solid var(--ink-black);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.bubble-speaker.bride-side {
+  background: var(--crimson-pop);
+}
+
+/* Countdown Ticker Strip Panel */
+.countdown-comic-panel {
+  background: var(--peacock-pop);
+  color: #ffffff;
+  padding: 18px;
+  text-align: center;
+}
+
+.countdown-comic-title {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  color: var(--marigold-pop);
+  text-shadow: 3px 3px 0 var(--ink-black);
+  margin-bottom: 12px;
+}
+
+.ticker-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ticker-cell {
+  background: #ffffff;
+  color: var(--ink-black);
+  border: 3px solid var(--ink-black);
+  box-shadow: 3px 3px 0 var(--ink-black);
+  padding: 8px 4px;
+}
+
+.ticker-cell b {
+  display: block;
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--crimson-pop);
+}
+
+.ticker-cell span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ==================== PAGE 2: DOUBLE-PAGE SHAADI VOWS SPREAD ==================== */
+.vows-spread-section {
+  margin: 34px 0;
+}
+
+.section-banner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink-black);
+  color: var(--marigold-pop);
+  padding: 10px 18px;
+  border: 4px solid var(--ink-black);
+  margin-bottom: 16px;
+}
+
+.section-banner-bar h2 {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: clamp(1.65rem, 4.5vw, 2.4rem);
+  letter-spacing: 0.06em;
+}
+
+.vows-cinematic-panel {
+  position: relative;
+  background: var(--paper-aged);
+}
+
+.vows-cinematic-panel img,
+.vows-cinematic-panel svg {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+.vows-caption-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--marigold-pop);
+  border-top: 4px solid var(--ink-black);
+}
+
+/* ==================== PAGE 3: IRREGULAR MULTI-PANEL STORYBOARD (5 DAYS) ==================== */
+.comic-storyboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+@media (min-width: 780px) {
+  .comic-storyboard-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .story-panel-0 { grid-column: span 6; transform: rotate(-0.5deg); }
+  .story-panel-1 { grid-column: span 6; transform: rotate(0.5deg); }
+  .story-panel-2 { grid-column: span 7; transform: rotate(-0.3deg); }
+  .story-panel-3 { grid-column: span 5; transform: rotate(0.6deg); }
+  .story-panel-4 { grid-column: span 12; }
+}
+
+.story-panel {
+  background: #ffffff;
+  border: 4px solid var(--ink-black);
+  box-shadow: var(--shadow-comic-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  transition: transform 0.2s var(--ease-snap);
+}
+
+.story-panel:hover {
+  transform: translateY(-4px) rotate(0deg);
+}
+
+.story-panel-0 { background: #fff9e6; }
+.story-panel-1 { background: #e8f6f8; }
+.story-panel-2 { background: #fff3d6; }
+.story-panel-3 { background: #ffe8ec; border-color: var(--crimson-pop); }
+.story-panel-4 { background: #f0ebff; }
+
+.panel-header-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 3px dashed var(--ink-black);
+  padding-bottom: 8px;
+}
+
+.panel-episode-tag {
+  background: var(--ink-black);
+  color: var(--marigold-pop);
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panel-sfx-tag {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 1.35rem;
+  color: var(--orange-burst);
+  letter-spacing: 0.05em;
+  text-shadow: 1.5px 1.5px 0 var(--ink-black);
+}
+
+.panel-ceremony-heading {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+  letter-spacing: 0.04em;
+  color: var(--ink-black);
+  line-height: 1.1;
+}
+
+.valentine-comic-sticker {
+  display: inline-block;
+  background: var(--crimson-pop);
+  color: #ffffff;
+  border: 2.5px solid var(--ink-black);
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+
+.panel-ritual-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-ritual-card {
+  background: #ffffff;
+  border: 2.5px solid var(--ink-black);
+  padding: 8px 12px;
+  box-shadow: 3px 3px 0 var(--ink-black);
+}
+
+.panel-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ==================== PAGE 4: BIHARSHARIF TRAVELOGUE & BACK COVER ==================== */
+.back-cover-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+@media (min-width: 760px) {
+  .back-cover-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.travel-comic-box {
+  background: var(--emerald-pop);
+  color: #ffffff;
+  border: 4px solid var(--ink-black);
+  box-shadow: var(--shadow-comic-lg);
+  padding: 22px;
+}
+
+.travel-comic-box h3 {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 1.85rem;
+  color: var(--marigold-pop);
+  text-shadow: 2.5px 2.5px 0 var(--ink-black);
+  margin-bottom: 8px;
+}
+
+.fin-box {
+  background: var(--marigold-pop);
+  color: var(--ink-black);
+  border: 4px solid var(--ink-black);
+  box-shadow: var(--shadow-comic-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.fin-title {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  color: var(--crimson-pop);
+  text-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* ==================== MODAL DIALOG ==================== */
+dialog {
+  margin: auto;
+  width: min(94vw, 520px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 24px 20px;
+  border: 5px solid var(--ink-black);
+  box-shadow: 12px 12px 0 var(--ink-black);
+  background: var(--paper-newsprint);
+  color: var(--ink-black);
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(22, 19, 17, 0.82);
+}
+
+dialog h2 {
+  font-family: 'Bangers', 'Rozha One', cursive;
+  font-size: 2rem;
+  color: var(--crimson-pop);
+  text-shadow: 2px 2px 0 var(--ink-black);
+}
+
+dialog ul {
+  list-style: none;
+  margin: 14px 0 18px;
+  text-align: left;
+}
+
+dialog li {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 2px dashed var(--ink-black);
+}
+
+dialog li > b {
+  white-space: pre-line;
+  background: var(--marigold-pop);
+  border: 2.5px solid var(--ink-black);
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 0.76rem;
+}
+
+/* Pop-Art Confetti & Action Burst Drops */
+.comic-drop {
+  position: fixed;
+  top: -48px;
+  z-index: 120;
+  pointer-events: none;
+  animation: comicDropFall linear both;
+}
+
+@keyframes comicDropFall {
+  to {
+    transform: translateY(112vh) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- Top Comic Book Masthead Strip -->
+  <nav class="comic-topbar" aria-label="Comic Controls">
+    <button type="button" id="sumBtn" class="comic-badge-pill" aria-haspopup="dialog"></button>
+    <span class="issue-stamp" data-hi="अंक #०१ • शुभ विवाह विशेषांक">ISSUE #01 • THE WEDDING EDITION</span>
+    <button type="button" id="lang" class="comic-badge-pill"></button>
+  </nav>
+
+  <!-- Full Schedule Comic Modal -->
+  <dialog id="summary" aria-labelledby="sumTitle"></dialog>
+
+  <main class="comic-sheet">
+    <!-- ==================== PAGE 1: COVER SPREAD ==================== -->
+    <header class="cover-masthead">
+      <div class="cover-price-box" data-hi="मूल्य:<br>आपका आशीर्वाद">PRICE:<br>YOUR BLESSINGS</div>
+      <div class="cover-date-box">FEB 2027<br>BIHARSHARIF</div>
+      <p class="hindi cover-kicker">॥ श्री गणेशाय नमः ॥ शुभ विवाह</p>
+      <h1 class="cover-main-title">
+        <span id="groom"></span> &amp; <span id="bride"></span>
+      </h1>
+      <span class="cover-sub-strip" id="dateText"></span>
+    </header>
+
+    <section class="hero-comic-grid" aria-label="Cover Art and Family Introductions">
+      <!-- Left: Custom Pop-Art Cover Illustration (./images/comic-cover-sumit-anjali.png) -->
+      <div class="comic-panel cover-art-panel" id="coverArtContainer">
+        <div class="narrator-box" data-hi="बिहारशरीफ़ के हृदय में दो परिवारों के महामिलन की कहानी शुरू होती है...">
+          IN THE HEART OF BIHARSHARIF, TWO FAMILIES UNITE FOR THE CELEBRATION OF A LIFETIME...
+        </div>
+        <button type="button" class="sfx-burst" id="coverSfxBtn" data-hi="शहनाई!">SHAHNAI!</button>
+      </div>
+
+      <!-- Right: Elders' Speech Bubbles & Live Countdown Panel -->
+      <div class="hero-side-stack">
+        <div class="comic-panel speech-bubble-panel" id="families"></div>
+
+        <div class="comic-panel countdown-comic-panel">
+          <h2 class="countdown-comic-title" data-hi="महामिलन की उलटी गिनती!">COUNTDOWN TO THE BIG DAY!</h2>
+          <div class="ticker-boxes" id="count"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: DOUBLE-PAGE SHAADI VOWS SPREAD ==================== -->
+    <section class="vows-spread-section" aria-label="Sacred Wedding Vows Illustration">
+      <div class="section-banner-bar">
+        <h2 data-hi="पावन फेरे और वरमाला">THE SACRED VOWS &amp; VARMALA</h2>
+        <span class="narrator-box" style="box-shadow:none;" data-hi="१४ फ़रवरी २०२७ • वैलेंटाइन डे स्पेशल">FEB 14, 2027 • VALENTINE'S DAY SPECIAL</span>
+      </div>
+
+      <div class="comic-panel vows-cinematic-panel" id="vowsArtContainer">
+        <div class="vows-caption-strip">
+          <span data-hi="“सात फेरों के साथ जन्म-जन्मांतर का साथ शुरू होता है!”">
+            “WITH SEVEN SACRED STEPS AROUND THE FIRE, THEIR FOREVER BEGINS!”
+          </span>
+          <button type="button" class="comic-badge-pill" id="vowsCelebrateBtn" data-hi="❤️ जश्न मनाएँ">
+            ❤️ CELEBRATE VOWS!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: IRREGULAR 5-EPISODE COMIC STORYBOARD ==================== -->
+    <section id="events" aria-label="Five Days of Celebrations">
+      <div class="section-banner-bar">
+        <h2 data-hi="पंच-दिवसीय महा-उत्सव">THE 5-EPISODE CELEBRATION SAGA</h2>
+        <span style="font-size:0.85rem;" data-hi="हर एपिसोड पर क्लिक करें!">TAP ANY EPISODE FOR POP-ART CONFETTI!</span>
+      </div>
+
+      <div class="comic-storyboard-grid" id="eventList"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: BACK COVER TRAVELOGUE & SIGN-OFF ==================== -->
+    <footer class="back-cover-grid">
+      <div class="travel-comic-box">
+        <h3 data-hi="बिहारशरीफ़ कैसे पहुँचें?">DESTINATION: BIHARSHARIF!</h3>
+        <p style="margin-bottom:14px;" data-hi="फरवरी की सुहानी ठंड और नालंदा-राजगीर की ऐतिहासिक धरती पर आपका हार्दिक स्वागत है।">
+          Pleasant February spring-winter weather awaits in historic Nalanda district! Carry a light shawl for evening festivities.
+        </p>
+        <a class="comic-badge-pill" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Biharsharif%2C%20Bihar"
+           data-hi="📍 बिहारशरीफ़ का नक्शा देखें ↗">
+          📍 OPEN BIHARSHARIF MAP ↗
+        </a>
+      </div>
+
+      <div class="fin-box">
+        <p class="fin-title" data-hi="आपकी उपस्थिति प्रार्थनीय है!">TO BE CONTINUED... WITH YOU!</p>
+        <p style="margin:8px 0 14px;" data-hi="हम आपके साथ खुशियाँ मनाने के लिए उत्सुक हैं">
+          We can’t wait to celebrate every panel of this story with you!
+        </p>
+        <button type="button" class="comic-badge-pill" id="footerSummaryBtn" data-hi="📜 पूरा कार्यक्रम देखें">
+          📜 VIEW FULL SCHEDULE
+        </button>
+      </div>
+    </footer>
+  </main>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const W = {
+  groom: "Sumit",
+  bride: "Anjali",
+  date: "2027-02-14T19:00:00+05:30",   // wedding date and time (IST)
+  city: "Biharsharif, Bihar",
+  families: [
+    ["Groom's Family", "Son of Shrawan Prasad & Anju Sinha"],
+    ["Bride's Family", "Daughter of TBD & TBD"]
+  ],
+  // each function: name, time, venue, note (leave "" if not decided)
+  events: [
+    ["2027-02-10", [
+      {name: "Tilak", time: "", venue: "", note: ""},
+      {name: "Cheka", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-12", [
+      {name: "Marwa Dalhoi", time: "", venue: "", note: ""},
+      {name: "Haldi Kalash", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-13", [
+      {name: "Haldi", time: "", venue: "", note: ""},
+      {name: "Mehendi", time: "", venue: "", note: ""},
+      {name: "Sangeet", time: "", venue: "", note: ""},
+      {name: "Engagement", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-14", [
+      {name: "Dahpuji", time: "", venue: "", note: ""},
+      {name: "Grihyari", time: "", venue: "", note: ""},
+      {name: "Shaadi", time: "", venue: "", note: ""}
+    ]],
+    ["2027-02-16", [
+      {name: "Reception", time: "", venue: "", note: ""}
+    ]]
+  ]
+};
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, parent) => {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.appendChild(e);
+  return e;
+};
+const when = new Date(W.date);
+
+const HI = {
+  "Sumit": "सुमित", "Anjali": "अंजलि", "Biharsharif, Bihar": "बिहारशरीफ़, बिहार",
+  "Groom's Family": "वर पक्ष", "Bride's Family": "वधू पक्ष",
+  "Son of Shrawan Prasad & Anju Sinha": "सुपुत्र श्री श्रवण प्रसाद एवं श्रीमती अंजू सिन्हा",
+  "Daughter of TBD & TBD": "सुपुत्री (नाम शीघ्र घोषित होंगे)",
+  "Tilak": "तिलक", "Cheka": "छेका", "Marwa Dalhoi": "मड़वा दालधोई", "Haldi Kalash": "हल्दी कलश",
+  "Haldi": "हल्दी", "Mehendi": "मेहंदी", "Sangeet": "संगीत", "Engagement": "सगाई",
+  "Dahpuji": "दहपूजी", "Grihyari": "गृहयारी", "Shaadi": "शादी", "Reception": "प्रीतिभोज",
+  "Time": "समय", "Venue": "स्थान", "To be announced": "शीघ्र घोषित होगा", "Open map": "नक्शा देखें",
+  "Valentine's Day": "वैलेंटाइन डे", "Summary": "सारांश", "Close": "बंद करें", "celebrate": "जश्न मनाएँ",
+  "Days": "दिन", "Hours": "घंटे", "Mins": "मिनट", "Secs": "सेकंड"
+};
+
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+const asked = new URLSearchParams(location.search).get("lang");
+if (asked) lang = asked;
+if (lang !== "hi") lang = "en";
+
+const t = x => (lang === "hi" && HI[x]) ? HI[x] : x;
+const locale = () => lang === "hi" ? "hi-IN" : "en-IN";
+const english = new Map([...document.querySelectorAll("[data-hi]")].map(e => [e, e.innerHTML]));
+
+/* Pop-Art Comic Sound Effects per Episode */
+const EPISODE_SFX = [
+  { en: "SHAGUN!", hi: "शगुन!" },
+  { en: "MANGALAM!", hi: "मंगलम्!" },
+  { en: "DHOL BEATS!", hi: "ढोल धमाका!" },
+  { en: "I DO! ♥", hi: "शुभ विवाह! ♥" },
+  { en: "CHEERS!", hi: "बधाई हो!" }
+];
+
+/* Built-in Pop-Art SVG Fallbacks (in case ./images/comic-cover-sumit-anjali.png or comic-vows-sumit-anjali.png aren't uploaded yet) */
+const COVER_FALLBACK_SVG = `<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="460" fill="#f35b04"/>
+  <g stroke="#f7b801" stroke-width="18" opacity="0.45">
+    <line x1="300" y1="240" x2="0" y2="0"/><line x1="300" y1="240" x2="300" y2="0"/><line x1="300" y1="240" x2="600" y2="0"/>
+    <line x1="300" y1="240" x2="0" y2="240"/><line x1="300" y1="240" x2="600" y2="240"/>
+  </g>
+  <path d="M130,460 Q140,280 220,275 Q295,280 305,460 Z" fill="#9e2238" stroke="#161311" stroke-width="5"/>
+  <circle cx="218" cy="215" r="42" fill="#f2c49b" stroke="#161311" stroke-width="5"/>
+  <path d="M174,200 Q218,145 262,200 Z" fill="#f7b801" stroke="#161311" stroke-width="5"/>
+  <path d="M295,460 Q305,290 380,285 Q455,290 465,460 Z" fill="#0077b6" stroke="#161311" stroke-width="5"/>
+  <circle cx="380" cy="225" r="38" fill="#f5cca8" stroke="#161311" stroke-width="5"/>
+  <path d="M342,222 Q380,175 418,222" fill="none" stroke="#161311" stroke-width="10"/>
+</svg>`;
+
+const VOWS_FALLBACK_SVG = `<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="420" fill="#ead9b3"/>
+  <path d="M120,40 L780,40 L780,420 L120,420 Z" fill="none" stroke="#d62839" stroke-width="10"/>
+  <path d="M120,55 Q300,135 450,75 Q600,135 780,55" fill="none" stroke="#f7b801" stroke-width="16" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <polygon points="390,390 510,390 490,345 410,345" fill="#d62839" stroke="#161311" stroke-width="4"/>
+  <path d="M450,275 Q480,315 450,345 Q420,315 450,275 Z" fill="#f7b801" stroke="#161311" stroke-width="4"/>
+  <circle cx="330" cy="210" r="36" fill="#f2c49b" stroke="#161311" stroke-width="4"/>
+  <path d="M260,420 Q270,265 330,260 Q390,265 400,420 Z" fill="#9e2238" stroke="#161311" stroke-width="4"/>
+  <circle cx="570" cy="220" r="34" fill="#f5cca8" stroke="#161311" stroke-width="4"/>
+  <path d="M500,420 Q510,275 570,270 Q630,275 640,420 Z" fill="#d62839" stroke="#161311" stroke-width="4"/>
+</svg>`;
+
+function mountComicArtwork() {
+  const coverBox = $("coverArtContainer");
+  const existingCover = coverBox.querySelector("img, svg.art-layer");
+  if (!existingCover) {
+    const img = document.createElement("img");
+    img.className = "art-layer";
+    img.src = "./images/comic-cover-sumit-anjali.png";
+    img.alt = `${t(W.groom)} & ${t(W.bride)} Comic Cover`;
+    img.onerror = () => {
+      img.remove();
+      const wrap = document.createElement("div");
+      wrap.innerHTML = COVER_FALLBACK_SVG;
+      wrap.firstElementChild.classList.add("art-layer");
+      coverBox.insertBefore(wrap.firstElementChild, coverBox.firstChild);
+    };
+    coverBox.insertBefore(img, coverBox.firstChild);
+  }
+
+  const vowsBox = $("vowsArtContainer");
+  const existingVows = vowsBox.querySelector("img, svg.art-layer");
+  if (!existingVows) {
+    const img2 = document.createElement("img");
+    img2.className = "art-layer";
+    img2.src = "./images/comic-vows-sumit-anjali.png";
+    img2.alt = `${t(W.groom)} & ${t(W.bride)} Sacred Vows`;
+    img2.onerror = () => {
+      img2.remove();
+      const wrap = document.createElement("div");
+      wrap.innerHTML = VOWS_FALLBACK_SVG;
+      wrap.firstElementChild.classList.add("art-layer");
+      vowsBox.insertBefore(wrap.firstElementChild, vowsBox.firstChild);
+    };
+    vowsBox.insertBefore(img2, vowsBox.firstChild);
+  }
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  english.forEach((html, e) => {
+    e.innerHTML = lang === "hi" ? e.dataset.hi : html;
+  });
+
+  $("lang").textContent = lang === "hi" ? "English" : "हिन्दी";
+  $("lang").lang = lang === "hi" ? "en" : "hi";
+  document.title = `${t(W.groom)} & ${t(W.bride)} — ${lang === "hi" ? "शादी कॉमिक बुक" : "The Shaadi Graphic Novel"}`;
+
+  $("groom").textContent = t(W.groom);
+  $("bride").textContent = t(W.bride);
+
+  const part = o => when.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+  $("dateText").textContent = `${part({weekday: "long"})} • ${part({day: "numeric"})} ${part({month: "long"})} ${part({year: "numeric"})} • ${t(W.city)}`;
+
+  // Family Speech Bubbles
+  $("families").innerHTML = "";
+  W.families.forEach(([title, text], idx) => {
+    const bubble = el("div", "", $("families"));
+    bubble.className = idx === 1 ? "speech-bubble right-tail" : "speech-bubble";
+    const tag = el("span", t(title), bubble);
+    tag.className = idx === 1 ? "bubble-speaker bride-side" : "bubble-speaker";
+    el("p", t(text), bubble);
+  });
+
+  // 5-Episode Irregular Comic Panels
+  $("eventList").innerHTML = "";
+  W.events.forEach(([date, list], idx) => {
+    const panel = el("article", "", $("eventList"));
+    panel.className = `story-panel story-panel-${idx}`;
+
+    const d = new Date(date + "T12:00:00+05:30");
+    const fmt = o => d.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+
+    const topStrip = el("div", "", panel);
+    topStrip.className = "panel-header-strip";
+    el("span", `${lang === "hi" ? "एपिसोड" : "EPISODE"} 0${idx + 1} • ${fmt({day: "numeric", month: "short"})} (${fmt({weekday: "short"})})`, topStrip).className = "panel-episode-tag";
+    const sfx = EPISODE_SFX[idx % EPISODE_SFX.length];
+    el("span", lang === "hi" ? sfx.hi : sfx.en, topStrip).className = "panel-sfx-tag";
+
+    const headingText = list.map(f => t(f.name)).join(" & ");
+    el("h3", headingText, panel).className = "panel-ceremony-heading";
+
+    if (date.endsWith("-02-14")) {
+      const badgeWrap = el("div", "", panel);
+      el("span", `♥ ${t("Valentine's Day")} SPECIAL`, badgeWrap).className = "valentine-comic-sticker";
+    }
+
+    const bubblesWrap = el("div", "", panel);
+    bubblesWrap.className = "panel-ritual-bubbles";
+
+    list.forEach(f => {
+      const card = el("div", "", bubblesWrap);
+      card.className = "mini-ritual-card";
+      const details = [
+        f.time ? `${t("Time")}: ${t(f.time)}` : "",
+        f.venue ? `${t("Venue")}: ${t(f.venue)}` : "",
+        f.note ? t(f.note) : ""
+      ].filter(Boolean).join(" • ");
+      card.innerHTML = `<strong>${t(f.name)}</strong>: ${details || t("To be announced")}`;
+    });
+
+    const footerActions = el("div", "", panel);
+    footerActions.className = "panel-footer-actions";
+
+    const btn = el("button", `💥 ${t("celebrate")}!`, footerActions);
+    btn.type = "button";
+    btn.className = "comic-badge-pill";
+    btn.onclick = () => shower(date);
+
+    list.forEach(f => {
+      if (f.venue) {
+        const a = el("a", `${t("Open map")} (${t(f.name)}) ↗`, footerActions);
+        a.className = "comic-badge-pill";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(f.venue);
+      }
+    });
+  });
+
+  mountComicArtwork();
+  summary();
+  tick();
+}
+
+function summary() {
+  const box = $("summary");
+  box.innerHTML = "";
+  $("sumBtn").textContent = "📜 " + t("Summary");
+
+  el("h2", `${t(W.groom)} & ${t(W.bride)}`, box).id = "sumTitle";
+  const f = (d, o) => d.toLocaleDateString(locale(), {...o, timeZone: "Asia/Kolkata"});
+  el("p", `${f(when, {weekday: "long", day: "numeric", month: "long", year: "numeric"})}, ${t(W.city)}`, box);
+
+  const ul = el("ul", "", box);
+  W.events.forEach(([date, list]) => {
+    const d = new Date(date + "T12:00:00+05:30");
+    const li = el("li", "", ul);
+    el("b", `${f(d, {day: "numeric", month: "short"})}\n${f(d, {weekday: "short"})}`, li);
+    const info = el("div", "", li);
+    if (list.some(x => x.time || x.venue)) {
+      list.forEach(x => {
+        el("p", [t(x.name), x.time && t(x.time), x.venue && t(x.venue)].filter(Boolean).join(", "), info);
+      });
+    } else {
+      el("p", list.map(x => t(x.name)).join(", "), info);
+    }
+  });
+
+  const closeBtn = el("button", t("Close"), box);
+  closeBtn.type = "button";
+  closeBtn.className = "comic-badge-pill";
+  closeBtn.style.margin = "8px auto 0";
+  closeBtn.onclick = () => box.close();
+}
+
+$("coverSfxBtn").onclick = () => shower("2027-02-13");
+$("vowsCelebrateBtn").onclick = () => shower("2027-02-14");
+$("sumBtn").onclick = () => $("summary").showModal();
+$("footerSummaryBtn").onclick = () => $("summary").showModal();
+$("summary").onclick = e => {
+  if (e.target === $("summary")) $("summary").close();
+};
+
+function tick() {
+  const s = Math.max(0, Math.floor((when - Date.now()) / 1000));
+  const parts = [
+    ["Days", s / 86400],
+    ["Hours", (s % 86400) / 3600],
+    ["Mins", (s % 3600) / 60],
+    ["Secs", s % 60]
+  ];
+  $("count").innerHTML = parts
+    .map(([l, v]) => `<div class="ticker-cell"><b>${Math.floor(v)}</b><span>${t(l)}</span></div>`)
+    .join("");
+}
+
+$("lang").onclick = () => {
+  lang = lang === "hi" ? "en" : "hi";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+};
+
+function shower(date) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sets = {
+    "2027-02-10": ["🪔", "💥", "🌺"],
+    "2027-02-12": ["🌼", "💛", "⚡"],
+    "2027-02-13": ["🎶", "🥁", "💃", "✨"],
+    "2027-02-14": ["❤️", "🌹", "💕", "💘"],
+    "2027-02-16": ["🎉", "🥂", "✨", "🎊"]
+  };
+  const set = sets[date] || ["💥"];
+  for (let i = 0; i < 40; i++) {
+    const h = el("span", set[i % set.length], document.body);
+    h.className = "comic-drop";
+    h.setAttribute("aria-hidden", "true");
+    h.style.left = Math.random() * 94 + "vw";
+    h.style.fontSize = 18 + Math.random() * 18 + "px";
+    h.style.animationDuration = 2.2 + Math.random() * 1.8 + "s";
+    h.style.animationDelay = Math.random() * 0.6 + "s";
+    h.onanimationend = () => h.remove();
+  }
+}
+
+render();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
