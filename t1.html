@@ -89,49 +89,39 @@
       position: relative;
       width: min(480px, 92vw);
       height: 310px;
+      margin-top: 75px;
       transform-style: preserve-3d;
-      animation: envelopeFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.72));
     }
 
-    .envelope-stage.is-opening .envelope-wrapper {
-      animation: none;
-    }
-
-    @keyframes envelopeFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-
-    /* Back of Envelope */
+    /* Z-INDEX 1: V-Notch Back Wall (No rectangular top edge sticking up) */
     .envelope-back {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1b254b 0%, #0f152c 100%);
-      border: 2px solid rgba(230, 190, 106, 0.55);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 40px rgba(230, 190, 106, 0.15);
       z-index: 1;
+      pointer-events: none;
     }
 
-    /* Inner Letterpress Card Slip */
+    /* Z-INDEX 2: Inner Letterpress Invitation Card (Stays inside pocket, slides straight up) */
     .envelope-slip {
       position: absolute;
       left: 6%;
       right: 6%;
-      top: 16px;
+      top: 18px;
       bottom: 18px;
       border-radius: 12px;
       background: linear-gradient(180deg, #fffdf9 0%, #f6ecdc 100%);
       border: 1.5px solid #d4af37;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      padding: 18px;
+      padding: 22px 18px 18px;
       z-index: 2;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s, box-shadow 0.95s ease 0.32s;
+      transform: translateY(0px);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
 
     .envelope-slip::after {
@@ -144,82 +134,53 @@
     }
 
     .envelope-stage.is-opening .envelope-slip {
-      transform: translateY(-138px) scale(1.03);
-      box-shadow: 0 24px 55px rgba(230, 190, 106, 0.35);
+      transform: translateY(-165px);
     }
 
-    /* Front V-Pocket */
+    /* Z-INDEX 3: Front V-Pocket Folds */
     .envelope-pocket {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
       z-index: 3;
       pointer-events: none;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, #212e5c 0%, #151e3f 50%, transparent 50.5%),
-        linear-gradient(225deg, #212e5c 0%, #151e3f 50%, transparent 50.5%),
-        linear-gradient(0deg, #1a244a 0%, #121936 62%, transparent 62.5%);
-      border: 2px solid rgba(230, 190, 106, 0.55);
-      box-shadow: inset 0 -10px 25px rgba(0, 0, 0, 0.45);
     }
 
-    /* Silk Ribbon Belly Band */
-    .envelope-ribbon {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 34px;
-      transform: translateY(-50%);
-      background: linear-gradient(90deg, #7d1727 0%, #c83349 50%, #7d1727 100%);
-      border-top: 1.5px solid #e8c375;
-      border-bottom: 1.5px solid #e8c375;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      z-index: 4;
-      pointer-events: none;
-      transition: transform 0.65s ease, opacity 0.55s ease;
-    }
-
-    .envelope-stage.is-opening .envelope-ribbon {
-      transform: translateY(-50%) scaleX(0.15);
-      opacity: 0;
-    }
-
-    /* Top 3D Hinged Flap */
+    /* Z-INDEX 4: Top 3D Hinged Flap (Drops behind back wall at z-index: 0 once opened) */
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 195px;
+      height: 192px;
       transform-origin: top center;
       transform: rotateX(0deg);
-      z-index: 5;
+      z-index: 4;
       pointer-events: none;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.36s;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
     }
 
+    .envelope-stage.is-opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-back svg,
+    .envelope-pocket svg,
     .envelope-flap svg {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    .envelope-stage.is-opening .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    /* Centered Interactive Wax Seal Button */
+    /* Z-INDEX 10: Centered Interactive Wax Seal Button */
     .crest-seal-btn {
       position: absolute;
-      top: 50%;
+      top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 92px;
-      height: 92px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       border: 3px solid #f4d68c;
       background: radial-gradient(circle at 32% 30%, #e1445b 0%, #a81c31 62%, #6e0f1e 100%);
@@ -236,9 +197,9 @@
       z-index: 10;
       box-shadow:
         0 10px 28px rgba(0, 0, 0, 0.6),
-        0 0 0 6px rgba(230, 190, 106, 0.2),
+        0 0 0 6px rgba(230, 190, 106, 0.22),
         inset 0 2px 6px rgba(255, 255, 255, 0.38);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, box-shadow 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
     }
 
     .crest-seal-btn::before {
@@ -251,19 +212,11 @@
     }
 
     .crest-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.08);
-      box-shadow:
-        0 14px 34px rgba(200, 51, 73, 0.55),
-        0 0 0 10px rgba(230, 190, 106, 0.28),
-        inset 0 2px 8px rgba(255, 255, 255, 0.45);
-    }
-
-    .crest-seal-btn:active {
-      transform: translate(-50%, -50%) scale(0.96);
+      transform: translate(-50%, -50%) scale(1.07);
     }
 
     .envelope-stage.is-opening .crest-seal-btn {
-      transform: translate(-50%, -50%) scale(1.45) rotate(22deg);
+      transform: translate(-50%, -50%) scale(1.35) rotate(20deg);
       opacity: 0;
       pointer-events: none;
     }
@@ -276,7 +229,7 @@
       text-align: center;
       font-weight: 600;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
     }
 
     .envelope-stage.is-opening .envelope-prompt {
@@ -1111,35 +1064,59 @@
   <!-- 1. THE VIP PREMIERE 3D ENVELOPE OVERLAY -->
   <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
     <div class="envelope-wrapper">
-      <div class="envelope-back"></div>
-
-      <!-- Inner Illuminated Letterpress Invitation Slip -->
-      <div class="envelope-slip">
-        <span id="envKicker" style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#b82942; font-weight:800;">Official Invitation • शुभ विवाह</span>
-        <div style="width:44px; height:1px; background:#d4af37; margin:7px auto 9px;"></div>
-        <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:1.72rem; color:#161826; line-height:1.15;">Sumit &amp; Anjali</h2>
-        <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.12rem; font-style:italic; color:#4b3d33; margin-top:5px;">Sunday, 14 February 2027 • Biharsharif</p>
-        <span style="margin-top:10px; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a6b2f; font-weight:700;">♥ Valentine's Day Edition ♥</span>
-      </div>
-
-      <div class="envelope-pocket"></div>
-      <div class="envelope-ribbon" aria-hidden="true"></div>
-
-      <!-- 3D Hinged Top Flap with Gold Filigree -->
-      <div class="envelope-flap">
-        <svg viewBox="0 0 480 195" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#273669"/>
-              <stop offset="50%" stop-color="#1c274f"/>
-              <stop offset="100%" stop-color="#131b38"/>
-            </linearGradient>
-          </defs>
-          <polygon points="0,0 480,0 240,188" fill="url(#flapGrad)" stroke="#e8c375" stroke-width="2.5"/>
-          <polyline points="28,12 240,174 452,12" fill="none" stroke="rgba(232,195,117,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <!-- Z-Index 1: V-Cut Back Wall (Matches front pocket V-dip so no rectangle shows) -->
+      <div class="envelope-back" aria-hidden="true">
+        <svg viewBox="0 0 480 310" preserveAspectRatio="none">
+          <path d="M 0,14 Q 0,0 14,0 L 240,128 L 466,0 Q 480,0 480,14 L 480,296 Q 480,310 466,310 L 14,310 Q 0,310 0,296 Z" fill="#0e1429" stroke="#e8c375" stroke-width="2"/>
         </svg>
       </div>
 
+      <!-- Z-Index 2: Inner Letterpress Invitation Card (Text positioned in top half to emerge cleanly) -->
+      <div class="envelope-slip">
+        <span id="envKicker" style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:#b82942; font-weight:800;">Official Invitation • शुभ विवाह</span>
+        <div style="width:44px; height:1px; background:#d4af37; margin:6px auto 8px;"></div>
+        <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:1.78rem; color:#161826; line-height:1.15;">Sumit &amp; Anjali</h2>
+        <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.14rem; font-style:italic; color:#4b3d33; margin-top:4px;">Sunday, 14 February 2027 • Biharsharif</p>
+        <span style="margin-top:8px; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a6b2f; font-weight:700;">♥ Valentine's Day Edition ♥</span>
+      </div>
+
+      <!-- Z-Index 3: Front V-Pocket Folds -->
+      <div class="envelope-pocket" aria-hidden="true">
+        <svg viewBox="0 0 480 310" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pocketSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1f2c59"/>
+              <stop offset="100%" stop-color="#131b38"/>
+            </linearGradient>
+            <linearGradient id="pocketBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#243366"/>
+              <stop offset="100%" stop-color="#121936"/>
+            </linearGradient>
+          </defs>
+          <!-- Left & Right Folds -->
+          <polygon points="0,0 240,168 0,310" fill="url(#pocketSide)" stroke="#e8c375" stroke-width="1.5"/>
+          <polygon points="480,0 240,168 480,310" fill="url(#pocketSide)" stroke="#e8c375" stroke-width="1.5"/>
+          <!-- Bottom Fold -->
+          <polygon points="0,310 240,152 480,310" fill="url(#pocketBottom)" stroke="#e8c375" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Z-Index 4: 3D Hinged Top Flap -->
+      <div class="envelope-flap" aria-hidden="true">
+        <svg viewBox="0 0 480 192" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#28386e"/>
+              <stop offset="50%" stop-color="#1c274f"/>
+              <stop offset="100%" stop-color="#141c3b"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 480,0 240,188" fill="url(#flapGrad)" stroke="#e8c375" stroke-width="2.2"/>
+          <polyline points="26,10 240,174 454,10" fill="none" stroke="rgba(232,195,117,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+
+      <!-- Z-Index 10: Centered Wax Seal -->
       <button class="crest-seal-btn" id="openSealBtn" type="button" aria-label="Break seal and open invitation">
         <span>S ♥ A</span>
         <span id="sealSub" style="font-size:0.6rem; letter-spacing:0.14em; margin-top:2px; font-family:'Plus Jakarta Sans',sans-serif;">OPEN</span>
@@ -1466,7 +1443,7 @@
       setTimeout(() => {
         envelopeStage.classList.add("is-dismissed");
         document.body.classList.remove("envelope-locked");
-      }, 1550);
+      }, 2050);
     }
 
     function resetEnvelope() {
