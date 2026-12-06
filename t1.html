@@ -87,6 +87,15 @@
       overflow: hidden;
     }
 
+    /* Rotating shapes inside Envelope Stage too */
+    .env-decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
     /* Royal Heritage Background Ornamentation (Default Light Theme) */
     .royal-decor {
       opacity: 1;
@@ -269,6 +278,7 @@
       padding: 18px;
       transition: opacity 0.8s ease, visibility 0.8s ease;
       user-select: none;
+      overflow: hidden;
     }
 
     .envelope-stage.is-hidden {
@@ -279,6 +289,7 @@
 
     .folio-chassis {
       position: relative;
+      z-index: 2;
       width: min(420px, 92vw);
       height: 530px;
       border-radius: 30px;
@@ -516,6 +527,8 @@
     }
 
     .env-footer-controls {
+      position: relative;
+      z-index: 2;
       margin-top: 16px;
       display: flex;
       flex-direction: column;
@@ -867,7 +880,7 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: var(--radius-lg);
-      padding: 26px 28px;
+      padding: 20px 24px;
       box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
@@ -982,34 +995,181 @@
       margin-top: 2px;
     }
 
-    .groom-face .lineage-list {
-      list-style: none;
+    /* =========================================================
+       3-GENERATION PATERNAL + MATERNAL FAMILY TREE DIAGRAM
+    ========================================================= */
+    .ftree-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin: 10px 0;
-      font-size: 0.84rem;
+      align-items: center;
+      margin: 6px 0;
+      width: 100%;
     }
 
-    .groom-face .lineage-list li {
+    .ftree-parents-split {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .ftree-branch-col {
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ftree-gp-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .ftree-stem-v {
+      width: 2px;
+      height: 11px;
+      margin: 0 auto;
+    }
+
+    .groom-face .ftree-stem-v { background: rgba(103, 212, 246, 0.65); }
+    .bride-face .ftree-stem-v { background: rgba(184, 36, 59, 0.5); }
+
+    /* Horizontal Marriage Line Connecting Father & Mother + Center Drop */
+    .ftree-couple-bridge {
+      width: 52%;
+      height: 12px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .ftree-couple-bridge::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .ftree-couple-bridge::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+    }
+
+    .groom-face .ftree-couple-bridge::before,
+    .groom-face .ftree-couple-bridge::after {
+      background: #f0cf82;
+    }
+
+    .bride-face .ftree-couple-bridge::before,
+    .bride-face .ftree-couple-bridge::after {
+      background: #b8243b;
+    }
+
+    .ftree-heart-pin {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .groom-face .ftree-heart-pin {
+      background: #0d2946;
+      color: #f0cf82;
+    }
+
+    .bride-face .ftree-heart-pin {
+      background: #faebd9;
+      color: #b8243b;
+    }
+
+    /* Siblings Distribution Bar Dropping from Center */
+    .ftree-children-bar {
+      width: 72%;
+      height: 9px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+      border-right: 2px solid;
+      border-radius: 6px 6px 0 0;
+      margin: 0 auto;
+    }
+
+    .groom-face .ftree-children-bar { border-color: rgba(103, 212, 246, 0.65); }
+    .bride-face .ftree-children-bar { border-color: rgba(184, 36, 59, 0.5); }
+
+    .ftree-children-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.22fr 1fr;
+      gap: 5px;
+      align-items: stretch;
+    }
+
+    .ftree-node {
+      padding: 5px 5px;
       border-radius: 8px;
+      text-align: center;
+      font-size: 0.68rem;
+      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ftree-role {
+      display: block;
+      font-size: 0.54rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+      margin-bottom: 1px;
+    }
+
+    .groom-face .ftree-node {
       background: rgba(103, 212, 246, 0.1);
-      border: 1px solid rgba(103, 212, 246, 0.25);
+      border: 1px solid rgba(103, 212, 246, 0.28);
+      color: #e6f4fa;
     }
+    .groom-face .ftree-role { color: #67d4f6; }
 
-    .groom-face .lineage-list span {
-      color: #8ccae2;
-      font-weight: 600;
+    .bride-face .ftree-node {
+      background: rgba(184, 36, 59, 0.06);
+      border: 1px solid rgba(184, 36, 59, 0.22);
+      color: #2b1815;
     }
+    .bride-face .ftree-role { color: #9e2238; }
 
-    .groom-face .lineage-list strong {
-      color: #fff;
-      text-align: right;
+    /* Highlighted Groom & Bride Star Nodes */
+    .groom-face .ftree-node.is-star {
+      background: linear-gradient(135deg, rgba(103, 212, 246, 0.28) 0%, rgba(230, 190, 106, 0.25) 100%);
+      border: 1.8px solid #f0cf82;
+      box-shadow: 0 0 14px rgba(103, 212, 246, 0.35);
+      transform: scale(1.03);
     }
+    .groom-face .ftree-node.is-star .ftree-role { color: #f7dc94; }
+    .groom-face .ftree-node.is-star strong { color: #ffffff; font-size: 0.74rem; }
+
+    .bride-face .ftree-node.is-star {
+      background: linear-gradient(135deg, #9e1c32 0%, #6e1020 100%);
+      border: 1.8px solid #e6be6a;
+      box-shadow: 0 6px 16px rgba(158, 28, 50, 0.3);
+      transform: scale(1.03);
+    }
+    .bride-face .ftree-node.is-star .ftree-role { color: #f7dc94; }
+    .bride-face .ftree-node.is-star strong { color: #ffffff; font-size: 0.74rem; }
 
     /* Bride Card: Luminous Champagne-Pearl & Rose-Gold Silk Sheen */
     .bride-face {
@@ -1091,35 +1251,6 @@
       color: #261614;
       display: block;
       margin-top: 2px;
-    }
-
-    .bride-face .lineage-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 10px 0;
-      font-size: 0.84rem;
-    }
-
-    .bride-face .lineage-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(184, 36, 59, 0.07);
-      border: 1px solid rgba(184, 36, 59, 0.2);
-    }
-
-    .bride-face .lineage-list span {
-      color: #8f1d2e;
-      font-weight: 600;
-    }
-
-    .bride-face .lineage-list strong {
-      color: #261614;
-      text-align: right;
     }
 
     .trait-chips {
@@ -1826,8 +1957,50 @@
        STAGE 1: SWIPE-UP SILK RIBBON, ARCH GATES & RISING PLATFORM
   ========================================================= -->
   <section class="envelope-stage" id="envelopeStage" aria-label="Royal Wedding Invitation Cover">
+    <!-- Rotating Background Shapes Inside Envelope Backdrop -->
+    <div class="env-decor-layer" aria-hidden="true">
+      <div class="royal-side-frame"></div>
+      <svg class="royal-mandala-tl" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="#c9922b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72" stroke="#b8243b" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="48" stroke="#c9922b" stroke-width="1.5"/>
+        <g stroke="#c9922b" stroke-width="1.2">
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(0 100 100)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(30 100 100)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(60 100 100)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(90 100 100)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(120 100 100)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="24" transform="rotate(150 100 100)"/>
+        </g>
+      </svg>
+      <svg class="royal-mandala-br" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="94" stroke="#b8243b" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <circle cx="100" cy="100" r="70" stroke="#c9922b" stroke-width="1.5"/>
+        <g stroke="#b8243b" stroke-width="1.2">
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(15 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(45 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(75 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(105 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(135 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="22" transform="rotate(165 100 100)"/>
+        </g>
+      </svg>
+      <svg class="royal-corner-arch arch-tr" viewBox="0 0 200 200" fill="none">
+        <path d="M20,10 H190 V180" stroke="#c9922b" stroke-width="1.6"/>
+        <path d="M40,24 H176 V160" stroke="#b8243b" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M110,24 Q176,24 176,90" stroke="#c9922b" stroke-width="1.5"/>
+        <circle cx="176" cy="24" r="5" fill="#c9922b"/>
+      </svg>
+      <svg class="royal-corner-arch arch-bl" viewBox="0 0 200 200" fill="none">
+        <path d="M20,10 H190 V180" stroke="#c9922b" stroke-width="1.6"/>
+        <path d="M40,24 H176 V160" stroke="#b8243b" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M110,24 Q176,24 176,90" stroke="#c9922b" stroke-width="1.5"/>
+        <circle cx="176" cy="24" r="5" fill="#c9922b"/>
+      </svg>
+    </div>
+
     <div class="folio-chassis" id="folioChassis">
-      <!-- Layer 1 (Back): Rising Platform & Invitation Card -->
+      <!-- Layer 1 (Back): Rising Platform & Letterpress Card -->
       <div class="platform-shaft">
         <div class="elevator-rail rail-left"></div>
         <div class="elevator-rail rail-right"></div>
@@ -1835,7 +2008,7 @@
         <div class="platform-carriage" id="platformCarriage">
           <div class="envelope-card">
             <span class="env-ganesha">❧ ॐ श्री गणेशाय नमः ❧</span>
-            <span class="env-kicker" id="envKicker">Royal Wedding Invitation</span>
+            <span class="env-kicker" id="envKicker">Royal Wedding Invitation • शुभ विवाह</span>
             <div class="env-divider"></div>
             <h2 class="env-names" id="envNames">Sumit &amp; Anjali</h2>
             <p class="env-subcopy" id="envSubcopy">Together with their families, joyfully invite you to celebrate their wedding</p>
@@ -1847,27 +2020,24 @@
         </div>
       </div>
 
-      <!-- Layer 2 (Middle): Half-and-Half Split Gates -->
-      <!-- Layer 2 (Middle): Twin Royal Crimson & Gold Filigree Gates -->
+      <!-- Layer 2 (Middle): Twin Royal Crimson & Antique Gold Arch Gates -->
       <div class="gate-half gate-left" id="gateLeft">
         <svg viewBox="0 0 210 530" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-          <rect x="12" y="12" width="188" height="506" rx="18" fill="none" stroke="rgba(230,190,106,0.5)" stroke-width="1.2"/>
+          <rect x="12" y="12" width="188" height="506" rx="18" fill="none" stroke="rgba(230,190,106,0.48)" stroke-width="1.2"/>
           <path d="M 210,75 C 116,75 72,145 72,265 C 72,385 116,455 210,455" fill="none" stroke="#e6be6a" stroke-width="2"/>
-          <path d="M 210,102 C 136,102 96,164 96,265 C 96,366 136,428 210,428" fill="none" stroke="rgba(247,220,148,0.5)" stroke-width="1.2" stroke-dasharray="3 4"/>
-          <circle cx="72" cy="265" r="5" fill="#e6be6a"/>
-          <text x="26" y="42" fill="#f0cf82" font-family="Cinzel, serif" font-size="10" letter-spacing="1.6">SUMIT &amp; ANJALI</text>
+          <path d="M 210,102 C 136,102 96,164 96,265 C 96,366 136,428 210,428" fill="none" stroke="rgba(247,220,148,0.48)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="26" y="42" fill="#f0cf82" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2">SUMIT</text>
           <text x="26" y="498" fill="rgba(240,207,130,0.8)" font-family="serif" font-size="10">❧ शुभ विवाह ❧</text>
         </svg>
       </div>
 
       <div class="gate-half gate-right" id="gateRight">
         <svg viewBox="0 0 210 530" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-          <rect x="10" y="12" width="188" height="506" rx="18" fill="none" stroke="rgba(230,190,106,0.5)" stroke-width="1.2"/>
+          <rect x="10" y="12" width="188" height="506" rx="18" fill="none" stroke="rgba(230,190,106,0.48)" stroke-width="1.2"/>
           <path d="M 0,75 C 94,75 138,145 138,265 C 138,385 94,455 0,455" fill="none" stroke="#e6be6a" stroke-width="2"/>
-          <path d="M 0,102 C 74,102 114,164 114,265 C 114,366 74,428 0,428" fill="none" stroke="rgba(247,220,148,0.5)" stroke-width="1.2" stroke-dasharray="3 4"/>
-          <circle cx="138" cy="265" r="5" fill="#e6be6a"/>
-          <text x="184" y="42" text-anchor="end" fill="#f0cf82" font-family="Cinzel, serif" font-size="10" letter-spacing="1.6">14 • 02 • 2027</text>
-          <text x="184" y="498" text-anchor="end" fill="rgba(240,207,130,0.8)" font-family="serif" font-size="10">❧ बिहारशरीफ ❧</text>
+          <path d="M 0,102 C 74,102 114,164 114,265 C 114,366 74,428 0,428" fill="none" stroke="rgba(247,220,148,0.48)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="184" y="42" text-anchor="end" fill="#f0cf82" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2">ANJALI</text>
+          <text x="184" y="498" text-anchor="end" fill="rgba(240,207,130,0.8)" font-family="serif" font-size="10">14 • 02 • 2027</text>
         </svg>
       </div>
 
@@ -2016,12 +2186,20 @@
         groomTraits: ["💻 Software Engineer", "🤫 Quiet by Nature • Few Words"],
         groomFamilyLabel: "With blessings of his parents",
         groomParents: "Anju Sinha & Shrawan Prasad",
-        groomLineage: [
-          { label: "Grandfather", value: "Late Parmeshwar Prasad" },
-          { label: "Grandmother", value: "Kalavati Devi" },
-          { label: "Mother", value: "Anju Sinha" },
-          { label: "Father", value: "Shrawan Prasad" }
-        ],
+        groomTree: {
+          title: "✦ GROOM'S FAMILY TREE",
+          patGf: { role: "Grandfather", name: "Late Parmeshwar Prasad" },
+          patGm: { role: "Grandmother", name: "Kalavati Devi" },
+          father: { role: "Father", name: "Shrawan Prasad" },
+          matGf: { role: "Maternal Grandfather", name: "Rajendra Prasad" },
+          matGm: { role: "Maternal Grandmother", name: "TBD" },
+          mother: { role: "Mother", name: "Anju Sinha" },
+          siblings: [
+            { role: "Elder Brother", name: "Amit Babu Patel" },
+            { role: "★ The Groom ★", name: "Sumit Babu Patel", star: true },
+            { role: "Younger Brother", name: "Shashikant Patel" }
+          ]
+        },
         groomAddress: "Choudhary Colony, Nai Sarai, Biharsharif, Nalanda",
         brideRole: "✦ THE BRIDE • ANJALI",
         brideName: "Anjali",
@@ -2029,14 +2207,22 @@
         brideTraits: ["✨ Visual Merchandiser", "💬 Expressive • Loves to Talk"],
         brideFamilyLabel: "With blessings of her parents",
         brideParents: "Bibha Kumari & Jitendra Kumar",
-        brideLineage: [
-          { label: "Grandfather", value: "Late Nawal Kishore Prasad" },
-          { label: "Grandmother", value: "Devki Devi" },
-          { label: "Mother", value: "Bibha Kumari" },
-          { label: "Father", value: "Jitendra Kumar" }
-        ],
+        brideTree: {
+          title: "✦ BRIDE'S FAMILY TREE",
+          patGf: { role: "Grandfather", name: "Late Nawal Kishore Prasad" },
+          patGm: { role: "Grandmother", name: "Devki Devi" },
+          father: { role: "Father", name: "Jitendra Kumar" },
+          matGf: { role: "Maternal Grandfather", name: "TBD" },
+          matGm: { role: "Maternal Grandmother", name: "TBD" },
+          mother: { role: "Mother", name: "Bibha Kumari" },
+          siblings: [
+            { role: "Older Sister", name: "Nandini Raj" },
+            { role: "★ The Bride ★", name: "Anjali Raj", star: true },
+            { role: "Younger Brother", name: "Suraj Kumar" }
+          ]
+        },
         brideAddress: "Amber Shrishtal, Biharsharif, Nalanda",
-        tapFamilyHint: "Tap card for family lineage ↻",
+        tapFamilyHint: "Tap card for family tree ↻",
         tapBackFamilyHint: "Tap to return ↺",
         timelineEyebrow: "Wedding Celebrations",
         timelineTitle: "Five Chapters of Festivities",
@@ -2186,12 +2372,20 @@
         groomTraits: ["💻 सॉफ्टवेयर इंजीनियर", "🤫 कम बोलने वाले • शांत स्वभाव"],
         groomFamilyLabel: "सुपुत्र",
         groomParents: "श्रीमती अंजू सिन्हा एवं श्री श्रवण प्रसाद",
-        groomLineage: [
-          { label: "दादा जी", value: "स्व. परमेश्वर प्रसाद" },
-          { label: "दादी माँ", value: "कलावती देवी" },
-          { label: "माता", value: "अंजू सिन्हा" },
-          { label: "पिता", value: "श्रवण प्रसाद" }
-        ],
+        groomTree: {
+          title: "✦ वर का वंश वृक्ष",
+          patGf: { role: "दादा जी", name: "स्व. परमेश्वर प्रसाद" },
+          patGm: { role: "दादी माँ", name: "कलावती देवी" },
+          father: { role: "पिता", name: "श्रवण प्रसाद" },
+          matGf: { role: "नाना जी", name: "राजेंद्र प्रसाद" },
+          matGm: { role: "नानी माँ", name: "TBD" },
+          mother: { role: "माता", name: "अंजू सिन्हा" },
+          siblings: [
+            { role: "बड़े भाई", name: "अमित बाबू पटेल" },
+            { role: "★ वर ★", name: "सुमित बाबू पटेल", star: true },
+            { role: "छोटे भाई", name: "शशिकांत पटेल" }
+          ]
+        },
         groomAddress: "चौधरी कॉलोनी, नई सराय, बिहारशरीफ, नालंदा",
         brideRole: "✦ वधू • अंजलि",
         brideName: "अंजलि",
@@ -2199,14 +2393,22 @@
         brideTraits: ["✨ विज़ुअल मर्चेंडाइज़र", "💬 मिलनसार • बातें करना पसंद"],
         brideFamilyLabel: "सुपुत्री",
         brideParents: "श्रीमती विभा कुमारी एवं श्री जितेंद्र कुमार",
-        brideLineage: [
-          { label: "दादा जी", value: "स्व. नवल किशोर प्रसाद" },
-          { label: "दादी माँ", value: "देवकी देवी" },
-          { label: "माता", value: "विभा कुमारी" },
-          { label: "पिता", value: "जितेंद्र कुमार" }
-        ],
+        brideTree: {
+          title: "✦ वधू का वंश वृक्ष",
+          patGf: { role: "दादा जी", name: "स्व. नवल किशोर प्रसाद" },
+          patGm: { role: "दादी माँ", name: "देवकी देवी" },
+          father: { role: "पिता", name: "जितेंद्र कुमार" },
+          matGf: { role: "नाना जी", name: "TBD" },
+          matGm: { role: "नानी माँ", name: "TBD" },
+          mother: { role: "माता", name: "विभा कुमारी" },
+          siblings: [
+            { role: "बड़ी बहन", name: "नंदिनी राज" },
+            { role: "★ वधू ★", name: "अंजलि राज", star: true },
+            { role: "छोटे भाई", name: "सूरज कुमार" }
+          ]
+        },
         brideAddress: "अंबर श्रीस्थल, बिहारशरीफ, नालंदा",
-        tapFamilyHint: "पारिवारिक विवरण के लिए कार्ड पलटें ↻",
+        tapFamilyHint: "वंश वृक्ष देखने के लिए कार्ड पलटें ↻",
         tapBackFamilyHint: "वापस जाएं ↺",
         timelineEyebrow: "मांगलिक उत्सव",
         timelineTitle: "उत्सव के पाँच अध्याय",
@@ -2507,8 +2709,10 @@
       envelopeStage.classList.remove("is-hidden");
     });
 
+    applyFolioVisuals(0);
+
     // =========================================================
-    // RENDER MAIN APPLICATION
+    // RENDER MAIN CONTENT (ENGLISH & HINDI)
     // =========================================================
     function renderApp() {
       const t = CONTENT[currentLang];
@@ -2519,10 +2723,11 @@
       document.getElementById("envDate").textContent = t.envDate;
       document.getElementById("envEditionBadge").textContent = t.envEditionBadge;
       document.getElementById("sealSub").textContent = t.sealSub;
-      document.getElementById("autoOpenEnvBtn").textContent = t.autoOpenLabel;
+      autoOpenEnvBtn.textContent = t.autoOpenLabel;
+      applyFolioVisuals(currentProgress);
+
       document.getElementById("modalTechTag").textContent = t.modalTechTag;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
-      applyFolioVisuals(currentProgress);
 
       const main = document.getElementById("mainContent");
       main.innerHTML = `
@@ -2531,14 +2736,14 @@
           <div class="hero-poster-card">
             <img
               src="./images/anime-couture-cover.png"
-              alt="Sumit and Anjali Wedding Poster"
-              onerror="handleImgFallback(this, 'anime-couture-cover.png', 'Sumit &amp; Anjali')"
+              alt="Sumit and Anjali Royal Wedding Cover"
+              onerror="handleImgFallback(this, 'anime-couture-cover.png', 'Sumit & Anjali')"
             />
             <div class="poster-badge">${t.heroBadge}</div>
           </div>
 
           <div>
-            <div class="valentine-pill">${t.valentineTag}</div>
+            <span class="valentine-pill">${t.valentineTag}</span>
             <h1 class="hero-title">${t.heroTitle}</h1>
             <p class="hero-subtitle">${t.heroSubtitle}</p>
 
@@ -2547,7 +2752,7 @@
               <div class="meta-chip">📍 ${t.venueShort}</div>
             </div>
 
-            <div class="countdown-grid" id="countdownGrid">
+            <div class="countdown-grid" aria-label="Countdown to wedding">
               <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-label">${t.cdLabels[0]}</span></div>
               <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-label">${t.cdLabels[1]}</span></div>
               <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-label">${t.cdLabels[2]}</span></div>
@@ -2561,7 +2766,7 @@
           </div>
         </section>
 
-        <!-- GROOM & BRIDE DOSSIERS (SHINY + FLIP-BACK FAMILY LINEAGE) -->
+        <!-- GROOM & BRIDE CARDS WITH 3-GENERATION FAMILY TREE BACK -->
         <section>
           <div class="section-header">
             <span class="section-eyebrow">${t.coupleEyebrow}</span>
@@ -2592,21 +2797,72 @@
                   </div>
                 </article>
 
-                <!-- Back: Full Groom Family Lineage -->
+                <!-- Back: Groom's Full 3-Generation Paternal + Maternal Family Tree -->
                 <article class="dossier-face groom-face dossier-back">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                      <span class="tag-top">${t.groomRole}</span>
-                      <span style="font-size:0.74rem; color:#67d4f6; font-weight:700;">${t.tapBackFamilyHint}</span>
-                    </div>
-                    <h3 style="font-size:1.5rem; margin:4px 0 8px;">${t.groomFullName}</h3>
-                    <ul class="lineage-list">
-                      ${t.groomLineage.map(item => `
-                        <li><span>${item.label}</span><strong>${item.value}</strong></li>
-                      `).join("")}
-                    </ul>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span class="tag-top">${t.groomTree.title}</span>
+                    <span style="font-size:0.72rem; color:#f0cf82; font-weight:700;">${t.tapBackFamilyHint}</span>
                   </div>
-                  <div class="family-box" style="padding:10px 14px; font-size:0.82rem;">
+
+                  <div class="ftree-wrap">
+                    <div class="ftree-parents-split">
+                      <!-- Paternal Branch -> Father -->
+                      <div class="ftree-branch-col">
+                        <div class="ftree-gp-row">
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.groomTree.patGf.role}</span>
+                            <strong>${t.groomTree.patGf.name}</strong>
+                          </div>
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.groomTree.patGm.role}</span>
+                            <strong>${t.groomTree.patGm.name}</strong>
+                          </div>
+                        </div>
+                        <div class="ftree-stem-v"></div>
+                        <div class="ftree-node" style="width:100%;">
+                          <span class="ftree-role">${t.groomTree.father.role}</span>
+                          <strong>${t.groomTree.father.name}</strong>
+                        </div>
+                      </div>
+
+                      <!-- Maternal Branch -> Mother -->
+                      <div class="ftree-branch-col">
+                        <div class="ftree-gp-row">
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.groomTree.matGf.role}</span>
+                            <strong>${t.groomTree.matGf.name}</strong>
+                          </div>
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.groomTree.matGm.role}</span>
+                            <strong>${t.groomTree.matGm.name}</strong>
+                          </div>
+                        </div>
+                        <div class="ftree-stem-v"></div>
+                        <div class="ftree-node" style="width:100%;">
+                          <span class="ftree-role">${t.groomTree.mother.role}</span>
+                          <strong>${t.groomTree.mother.name}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Marriage Connector Line + Center Drop -->
+                    <div class="ftree-couple-bridge">
+                      <span class="ftree-heart-pin">♥</span>
+                    </div>
+                    <div class="ftree-children-bar"></div>
+
+                    <!-- Generation 3: Brothers + Highlighted Groom -->
+                    <div class="ftree-children-row">
+                      ${t.groomTree.siblings.map(s => `
+                        <div class="ftree-node ${s.star ? "is-star" : ""}">
+                          <span class="ftree-role">${s.role}</span>
+                          <strong>${s.name}</strong>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <div class="family-box" style="padding:7px 12px; font-size:0.76rem; text-align:center;">
                     <span>📍 ${t.groomAddress}</span>
                   </div>
                 </article>
@@ -2636,21 +2892,72 @@
                   </div>
                 </article>
 
-                <!-- Back: Full Bride Family Lineage -->
+                <!-- Back: Bride's Full 3-Generation Paternal + Maternal Family Tree -->
                 <article class="dossier-face bride-face dossier-back">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                      <span class="tag-top">${t.brideRole}</span>
-                      <span style="font-size:0.74rem; color:#b8243b; font-weight:700;">${t.tapBackFamilyHint}</span>
-                    </div>
-                    <h3 style="font-size:1.5rem; margin:4px 0 8px;">${t.brideFullName}</h3>
-                    <ul class="lineage-list">
-                      ${t.brideLineage.map(item => `
-                        <li><span>${item.label}</span><strong>${item.value}</strong></li>
-                      `).join("")}
-                    </ul>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span class="tag-top">${t.brideTree.title}</span>
+                    <span style="font-size:0.72rem; color:#b8243b; font-weight:700;">${t.tapBackFamilyHint}</span>
                   </div>
-                  <div class="family-box" style="padding:10px 14px; font-size:0.82rem;">
+
+                  <div class="ftree-wrap">
+                    <div class="ftree-parents-split">
+                      <!-- Paternal Branch -> Father -->
+                      <div class="ftree-branch-col">
+                        <div class="ftree-gp-row">
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.brideTree.patGf.role}</span>
+                            <strong>${t.brideTree.patGf.name}</strong>
+                          </div>
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.brideTree.patGm.role}</span>
+                            <strong>${t.brideTree.patGm.name}</strong>
+                          </div>
+                        </div>
+                        <div class="ftree-stem-v"></div>
+                        <div class="ftree-node" style="width:100%;">
+                          <span class="ftree-role">${t.brideTree.father.role}</span>
+                          <strong>${t.brideTree.father.name}</strong>
+                        </div>
+                      </div>
+
+                      <!-- Maternal Branch -> Mother -->
+                      <div class="ftree-branch-col">
+                        <div class="ftree-gp-row">
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.brideTree.matGf.role}</span>
+                            <strong>${t.brideTree.matGf.name}</strong>
+                          </div>
+                          <div class="ftree-node">
+                            <span class="ftree-role">${t.brideTree.matGm.role}</span>
+                            <strong>${t.brideTree.matGm.name}</strong>
+                          </div>
+                        </div>
+                        <div class="ftree-stem-v"></div>
+                        <div class="ftree-node" style="width:100%;">
+                          <span class="ftree-role">${t.brideTree.mother.role}</span>
+                          <strong>${t.brideTree.mother.name}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Marriage Connector Line + Center Drop -->
+                    <div class="ftree-couple-bridge">
+                      <span class="ftree-heart-pin">♥</span>
+                    </div>
+                    <div class="ftree-children-bar"></div>
+
+                    <!-- Generation 3: Siblings + Highlighted Bride -->
+                    <div class="ftree-children-row">
+                      ${t.brideTree.siblings.map(s => `
+                        <div class="ftree-node ${s.star ? "is-star" : ""}">
+                          <span class="ftree-role">${s.role}</span>
+                          <strong>${s.name}</strong>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <div class="family-box" style="padding:7px 12px; font-size:0.76rem; text-align:center;">
                     <span>📍 ${t.brideAddress}</span>
                   </div>
                 </article>
