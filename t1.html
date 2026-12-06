@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,25 +62,28 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 120;
     }
 
     /* =========================================================
-       1. ROYAL INDIAN GATEFOLD ARCH FOLIO STAGE
+       1. SWIPE-UP SILK RIBBON, ARCH GATES & RISING PLATFORM STAGE
     ========================================================= */
     .envelope-stage {
       position: fixed;
       inset: 0;
       z-index: 300;
       background:
-        radial-gradient(circle at 50% 42%, rgba(46, 30, 58, 0.96) 0%, rgba(10, 12, 24, 0.99) 100%);
+        radial-gradient(circle at 22% 18%, rgba(30, 58, 95, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(145, 28, 52, 0.5) 0%, transparent 50%),
+        rgba(8, 11, 20, 0.98);
       backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 18px;
+      user-select: none;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
 
     .envelope-stage.is-dismissed {
@@ -88,160 +92,189 @@
       pointer-events: none;
     }
 
-    .folio-wrapper {
+    .folio-chassis {
       position: relative;
-      width: min(440px, 90vw);
-      height: 520px;
-      perspective: 1800px;
-      animation: floatFolio 4s ease-in-out infinite;
-    }
-
-    .envelope-stage.is-opening .folio-wrapper {
-      animation: none;
-    }
-
-    @keyframes floatFolio {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    /* Inner Letterpress Card (Always flat, crisp & 100% readable once doors open) */
-    .folio-inner-card {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: 26px;
-      background: linear-gradient(180deg, #fffdf8 0%, #f6ebd6 100%);
+      width: min(420px, 92vw);
+      height: 530px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #0d1324 0%, #070a14 100%);
       border: 2.5px solid #d4af37;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8), inset 0 0 0 8px #fbf4e4, inset 0 0 0 9.5px rgba(184, 137, 48, 0.45);
-      padding: 36px 28px;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 6px #12192e,
+        inset 0 0 0 7.5px rgba(230, 190, 106, 0.35);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .folio-chassis:active {
+      cursor: grabbing;
+    }
+
+    /* Layer 1 (Back): Rising Platform & Letterpress Card */
+    .platform-shaft {
+      position: absolute;
+      inset: 14px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(230, 190, 106, 0.14) 0%, transparent 60%),
+        linear-gradient(180deg, #151d36 0%, #0a0e1c 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .elevator-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(90deg, #6e501b, #f0cf82, #6e501b);
+      opacity: 0.5;
+      z-index: 2;
+    }
+    .rail-left { left: 16px; }
+    .rail-right { right: 16px; }
+
+    .platform-carriage {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 18px;
+      height: 440px;
+      transform: translate3d(0, 340px, 0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .folio-invite-card {
+      width: 100%;
+      flex: 1;
+      border-radius: 20px 20px 8px 8px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f5e8cf 100%);
+      border: 2px solid #d4af37;
+      box-shadow: 0 -10px 35px rgba(230, 190, 106, 0.25), inset 0 0 0 7px #fbf4e4;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, box-shadow 0.9s ease 0.25s;
+      color: #1c1714;
     }
 
-    .envelope-stage.is-opening .folio-inner-card {
-      transform: scale(1.03);
-      box-shadow: 0 32px 80px rgba(230, 190, 106, 0.35), inset 0 0 0 8px #fbf4e4, inset 0 0 0 9.5px rgba(184, 137, 48, 0.65);
+    .platform-pedestal {
+      width: 106%;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f3d284 0%, #9c7121 55%, #5c4110 100%);
+      border: 1px solid #fff2c6;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #1c150a;
+      letter-spacing: 0.16em;
     }
 
-    /* Twin 3D Gatefold Doors */
-    .folio-door {
+    /* Layer 2 (Middle): Twin Filigree Arch Gates */
+    .gate-half {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 50%;
-      z-index: 3;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      transition: transform 1.05s cubic-bezier(0.32, 0.04, 0.22, 1);
+      z-index: 10;
+      background:
+        radial-gradient(circle at 100% 50%, rgba(200, 51, 73, 0.2) 0%, transparent 65%),
+        linear-gradient(165deg, #162242 0%, #0e1326 100%);
+      border: 1.5px solid #e6be6a;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+      will-change: transform;
     }
 
-    .folio-door-left {
+    .gate-left {
       left: 0;
-      transform-origin: left center;
-      border-radius: 26px 0 0 26px;
-      background:
-        radial-gradient(circle at 100% 50%, rgba(200, 51, 73, 0.24) 0%, transparent 65%),
-        linear-gradient(160deg, #162447 0%, #1d1836 100%);
-      border: 2px solid #e6be6a;
-      border-right: 1.5px solid rgba(230, 190, 106, 0.75);
+      border-right: 1.5px solid rgba(230, 190, 106, 0.85);
     }
 
-    .folio-door-right {
+    .gate-right {
       right: 0;
-      transform-origin: right center;
-      border-radius: 0 26px 26px 0;
+      border-left: 1.5px solid rgba(230, 190, 106, 0.85);
       background:
-        radial-gradient(circle at 0% 50%, rgba(200, 51, 73, 0.24) 0%, transparent 65%),
-        linear-gradient(200deg, #162447 0%, #1d1836 100%);
-      border: 2px solid #e6be6a;
-      border-left: 1.5px solid rgba(230, 190, 106, 0.75);
+        radial-gradient(circle at 0% 50%, rgba(200, 51, 73, 0.2) 0%, transparent 65%),
+        linear-gradient(195deg, #162242 0%, #0e1326 100%);
     }
 
-    .envelope-stage.is-opening .folio-door-left {
-      transform: rotateY(-122deg);
-    }
-
-    .envelope-stage.is-opening .folio-door-right {
-      transform: rotateY(122deg);
-    }
-
-    /* Crimson Silk Belly Band across both doors */
-    .folio-ribbon {
+    /* Layer 3 (Front): Crimson Zari Silk Ribbon & Medallion */
+    .ribbon-layer {
       position: absolute;
-      left: -4px;
-      right: -4px;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 54px;
-      z-index: 4;
-      background: linear-gradient(180deg, #a61f35 0%, #7d1425 50%, #5e0d1a 100%);
-      border-top: 1.5px solid #f0cf82;
-      border-bottom: 1.5px solid #f0cf82;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      inset: 0;
+      z-index: 16;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.45s ease;
+      will-change: opacity;
     }
 
-    .envelope-stage.is-opening .folio-ribbon {
-      opacity: 0;
-      transform: translateY(-50%) scaleX(1.06);
+    .rib-piece {
+      will-change: transform, opacity;
     }
 
-    .crest-seal-btn {
+    .slide-medallion {
       position: absolute;
       left: 50%;
       top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      width: 92px;
-      height: 92px;
+      transform: translate3d(-50%, -50%, 0);
+      z-index: 25;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      border: 3px solid #f5d88c;
-      background: radial-gradient(circle at 32% 30%, #df3e58 0%, #941c30 68%, #5c0f1c 100%);
-      color: #fff7e0;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.08rem;
+      border: 3px solid #f7dc94;
+      background: radial-gradient(circle at 32% 30%, #d93852 0%, #8a192b 70%, #520c18 100%);
+      box-shadow:
+        0 0 0 10px rgba(230, 190, 106, 0.2),
+        0 18px 42px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.65),
-        0 0 0 7px rgba(230, 190, 106, 0.22);
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    .crest-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-
-    .envelope-stage.is-opening .crest-seal-btn {
-      transform: translate(-50%, -50%) scale(0.35) rotate(25deg);
-      opacity: 0;
+      color: #fff;
       pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .up-chevron {
+      font-size: 0.95rem;
+      color: #f7dc94;
+      margin-bottom: 2px;
+      animation: pulseUp 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseUp {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .envelope-hud-row {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
     }
 
     .envelope-prompt {
-      margin-top: 24px;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--gold);
-      text-align: center;
-      transition: opacity 0.35s ease;
-    }
-
-    .envelope-stage.is-opening .envelope-prompt {
-      opacity: 0;
     }
 
     /* =========================================================
@@ -1103,12 +1136,12 @@
         padding: 10px 12px;
       }
 
-      .envelope-wrapper {
-        height: 275px;
+      .folio-chassis {
+        height: 465px;
       }
 
-      .folio-wrapper {
-        height: 450px;
+      .platform-carriage {
+        height: 385px;
       }
 
       .timeline-wrapper {
@@ -1125,53 +1158,118 @@
   <!-- Ambient Floating Sky Lanterns -->
   <canvas id="lanternCanvas"></canvas>
 
-  <!-- 1. ROYAL INDIAN GATEFOLD ARCH FOLIO OVERLAY -->
-  <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Gatefold">
-    <div class="folio-wrapper">
-      <!-- Z-Index 1: Illuminated Inner Invitation Card -->
-      <div class="folio-inner-card">
-        <span style="font-size:1.35rem; color:#c83349; margin-bottom:6px;">❧ ॐ श्री गणेशाय नमः ❧</span>
-        <span id="envKicker" style="font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:#9e2238; font-weight:800;">Official Invitation • शुभ विवाह</span>
-        <div style="width:72px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:14px auto;"></div>
-        <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:2.25rem; color:#181624; line-height:1.15;">Sumit &amp; Anjali</h2>
-        <p style="font-size:0.86rem; color:#6b584c; margin-top:10px; max-width:290px;">Together with their families, joyfully invite you to celebrate their wedding</p>
-        <div style="width:72px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:14px auto;"></div>
-        <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.28rem; font-weight:700; font-style:italic; color:#2b211b;">Sunday, 14 February 2027 • Biharsharif</p>
-        <span style="margin-top:14px; padding:5px 14px; border-radius:999px; background:rgba(200,51,73,0.1); border:1px solid rgba(200,51,73,0.3); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:#9e2238; font-weight:800;">♥ Valentine's Day Edition ♥</span>
+  <!-- 1. SWIPE-UP RIBBON, ARCH GATES & RISING PLATFORM OVERLAY -->
+  <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Reveal">
+    <div class="folio-chassis" id="folioChassis">
+      <!-- Layer 1 (Back): Rising Platform & Letterpress Card -->
+      <div class="platform-shaft">
+        <div class="elevator-rail rail-left"></div>
+        <div class="elevator-rail rail-right"></div>
+
+        <div class="platform-carriage" id="platformCarriage">
+          <div class="folio-invite-card">
+            <span style="font-size:1.2rem; color:#c83349; margin-bottom:6px;">❧ ॐ श्री गणेशाय नमः ❧</span>
+            <span id="envKicker" style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#9e2238; font-weight:800;">Official Invitation • शुभ विवाह</span>
+            <div style="width:66px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:12px auto;"></div>
+            <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:2.15rem; color:#181624; line-height:1.15;">Sumit &amp; Anjali</h2>
+            <p id="envSubcopy" style="font-size:0.84rem; color:#6b584c; margin-top:8px; max-width:260px;">Together with their families, joyfully invite you to celebrate their wedding</p>
+            <div style="width:66px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:12px auto;"></div>
+            <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.22rem; font-weight:700; font-style:italic; color:#2b211b;">Sunday, 14 February 2027 • Biharsharif</p>
+            <span id="envEditionBadge" style="margin-top:12px; padding:5px 14px; border-radius:999px; background:rgba(200,51,73,0.1); border:1px solid rgba(200,51,73,0.3); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:#9e2238; font-weight:800;">♥ शुभ विवाह • 14 Feb 2027 ♥</span>
+          </div>
+          <div class="platform-pedestal">SUMIT &amp; ANJALI • 14.02.27</div>
+        </div>
       </div>
 
-      <!-- Z-Index 3: Left Ornate Arch Door -->
-      <div class="folio-door folio-door-left" aria-hidden="true">
-        <svg viewBox="0 0 220 520" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-          <rect x="14" y="14" width="196" height="492" rx="18" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1.2"/>
-          <path d="M 220,75 C 125,75 75,145 75,260 C 75,375 125,445 220,445" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
-          <path d="M 220,96 C 142,96 98,158 98,260 C 98,362 142,424 220,424" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
-          <circle cx="44" cy="44" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
-          <circle cx="44" cy="476" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
+      <!-- Layer 2 (Middle): Twin Filigree Arch Gates -->
+      <div class="gate-half gate-left" id="gateLeft" aria-hidden="true">
+        <svg viewBox="0 0 210 540" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <rect x="12" y="12" width="188" height="516" rx="18" fill="none" stroke="rgba(230,190,106,0.42)" stroke-width="1.2"/>
+          <path d="M 210,80 C 118,80 72,150 72,270 C 72,390 118,460 210,460" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
+          <path d="M 210,102 C 136,102 94,164 94,270 C 94,376 136,438 210,438" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
         </svg>
       </div>
 
-      <!-- Z-Index 3: Right Ornate Arch Door -->
-      <div class="folio-door folio-door-right" aria-hidden="true">
-        <svg viewBox="0 0 220 520" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-          <rect x="10" y="14" width="196" height="492" rx="18" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1.2"/>
-          <path d="M 0,75 C 95,75 145,145 145,260 C 145,375 95,445 0,445" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
-          <path d="M 0,96 C 78,96 122,158 122,260 C 122,362 78,424 0,424" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
-          <circle cx="176" cy="44" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
-          <circle cx="176" cy="476" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
+      <div class="gate-half gate-right" id="gateRight" aria-hidden="true">
+        <svg viewBox="0 0 210 540" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <rect x="10" y="12" width="188" height="516" rx="18" fill="none" stroke="rgba(230,190,106,0.42)" stroke-width="1.2"/>
+          <path d="M 0,80 C 92,80 138,150 138,270 C 138,390 92,460 0,460" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
+          <path d="M 0,102 C 74,102 116,164 116,270 C 116,376 74,438 0,438" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
         </svg>
       </div>
 
-      <!-- Z-Index 4: Crimson Silk Ribbon -->
-      <div class="folio-ribbon" aria-hidden="true"></div>
+      <!-- Layer 3 (Front): Crimson Zari Silk Ribbon & Bow -->
+      <svg class="ribbon-layer" id="ribbonLayer" viewBox="0 0 420 540" preserveAspectRatio="none" style="width:100%; height:100%; display:block;" aria-hidden="true">
+        <defs>
+          <linearGradient id="silkV" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#610d1b"/>
+            <stop offset="22%" stop-color="#a81d35"/>
+            <stop offset="50%" stop-color="#cc2945"/>
+            <stop offset="78%" stop-color="#a81d35"/>
+            <stop offset="100%" stop-color="#610d1b"/>
+          </linearGradient>
+          <linearGradient id="silkH" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#610d1b"/>
+            <stop offset="22%" stop-color="#a81d35"/>
+            <stop offset="50%" stop-color="#cc2945"/>
+            <stop offset="78%" stop-color="#a81d35"/>
+            <stop offset="100%" stop-color="#610d1b"/>
+          </linearGradient>
+          <filter id="ribShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.55"/>
+          </filter>
+        </defs>
 
-      <!-- Z-Index 10: Centered Wax Crest Button -->
-      <button class="crest-seal-btn" id="openSealBtn" type="button" aria-label="Break seal and open invitation">
-        <span>S ♥ A</span>
-        <span id="sealSub" style="font-size:0.62rem; letter-spacing:0.15em; margin-top:3px; font-family:'Plus Jakarta Sans',sans-serif;">OPEN</span>
-      </button>
+        <!-- Vertical Silk Bands (Full Edge-to-Edge 0 to 540) -->
+        <g class="rib-piece" id="ribTop" filter="url(#ribShadow)">
+          <rect x="190" y="0" width="40" height="270" fill="url(#silkV)"/>
+          <line x1="193" y1="0" x2="193" y2="270" stroke="#f0cf82" stroke-width="1.5"/>
+          <line x1="227" y1="0" x2="227" y2="270" stroke="#f0cf82" stroke-width="1.5"/>
+        </g>
+
+        <g class="rib-piece" id="ribBottom" filter="url(#ribShadow)">
+          <rect x="190" y="270" width="40" height="270" fill="url(#silkV)"/>
+          <line x1="193" y1="270" x2="193" y2="540" stroke="#f0cf82" stroke-width="1.5"/>
+          <line x1="227" y1="270" x2="227" y2="540" stroke="#f0cf82" stroke-width="1.5"/>
+        </g>
+
+        <!-- Horizontal Silk Bands -->
+        <g class="rib-piece" id="ribLeft" filter="url(#ribShadow)">
+          <rect x="0" y="250" width="210" height="40" fill="url(#silkH)"/>
+          <line x1="0" y1="253" x2="210" y2="253" stroke="#f0cf82" stroke-width="1.5"/>
+          <line x1="0" y1="287" x2="210" y2="287" stroke="#f0cf82" stroke-width="1.5"/>
+        </g>
+
+        <g class="rib-piece" id="ribRight" filter="url(#ribShadow)">
+          <rect x="210" y="250" width="210" height="40" fill="url(#silkH)"/>
+          <line x1="210" y1="253" x2="420" y2="253" stroke="#f0cf82" stroke-width="1.5"/>
+          <line x1="210" y1="287" x2="420" y2="287" stroke="#f0cf82" stroke-width="1.5"/>
+        </g>
+
+        <!-- Silk Bow Loops & Tails Behind Wax Crest -->
+        <g class="rib-piece" id="bowLeft" filter="url(#ribShadow)">
+          <path d="M 210,270 C 155,212 115,232 125,270 C 115,308 155,328 210,270 Z" fill="url(#silkH)" stroke="#f0cf82" stroke-width="1.6"/>
+          <path d="M 196,282 L 138,378 L 160,372 L 172,390 L 206,292 Z" fill="url(#silkV)" stroke="#f0cf82" stroke-width="1.4"/>
+        </g>
+
+        <g class="rib-piece" id="bowRight" filter="url(#ribShadow)">
+          <path d="M 210,270 C 265,212 305,232 295,270 C 305,308 265,328 210,270 Z" fill="url(#silkH)" stroke="#f0cf82" stroke-width="1.6"/>
+          <path d="M 224,282 L 282,378 L 260,372 L 248,390 L 214,292 Z" fill="url(#silkV)" stroke="#f0cf82" stroke-width="1.4"/>
+        </g>
+      </svg>
+
+      <!-- Center Wax Crest & Swipe-Up Indicator -->
+      <div class="slide-medallion" id="slideMedallion">
+        <span class="up-chevron">▲</span>
+        <span style="font-family:'Cinzel',serif; font-size:1.15rem; font-weight:800; color:#fff7e0;">S ♥ A</span>
+        <span id="sealSub" style="font-family:'JetBrains Mono',monospace; font-size:0.58rem; letter-spacing:0.14em; color:#f7dc94; margin-top:3px;">SWIPE UP</span>
+      </div>
     </div>
-    <p class="envelope-prompt" id="envPrompt">Tap the wax crest to unseal your invitation</p>
+
+    <div class="envelope-hud-row">
+      <p class="envelope-prompt" id="envPrompt">Swipe upward to untie &amp; raise invitation • 0%</p>
+      <button class="pill-btn" id="autoOpenEnvBtn" type="button">✨ Tap to Open</button>
+    </div>
   </div>
 
   <!-- 2. STICKY HEADER -->
@@ -1217,10 +1315,13 @@
       en: {
         envKicker: "Official Invitation • शुभ विवाह",
         envNames: "Sumit & Anjali",
+        envSubcopy: "Together with their families, joyfully invite you to celebrate their wedding",
         envDate: "Sunday, 14 February 2027 • Biharsharif",
-        sealSub: "OPEN",
-        envPrompt: "Tap the wax crest to unseal your invitation",
-        valentineTag: "♥ Valentine's Day Wedding • 14 Feb 2027",
+        envEditionBadge: "♥ शुभ विवाह • 14 Feb 2027 ♥",
+        sealSub: "SWIPE UP",
+        envPromptBase: "Swipe upward to untie & raise invitation",
+        autoOpenLabel: "✨ Tap to Open",
+        valentineTag: "♥ Sacred Wedding Union • 14 Feb 2027",
         heroBadge: "Biharsharif • Nalanda",
         heroTitle: "Sumit <span>&amp;</span> Anjali",
         heroSubtitle: "Where quiet calm meets vibrant warmth — two distinct worlds coming together under the starlit skies of Biharsharif.",
@@ -1309,10 +1410,10 @@
             ep: "CHAPTER 04 • GRAND UNION",
             date: "14 Feb 2027",
             shortDate: "14 FEB ♥",
-            weekday: "Sunday • Valentine's Day",
+            weekday: "Sunday • Wedding Day",
             summaryTime: "Baraat 8:00 PM (Choudhary Colony) • Wedding Midnight",
             title: "The Royal Shaadi & Varmala",
-            teaser: "On Valentine's Day night, the grand Baraat departs from Choudhary Colony at 8:00 PM, leading to the sacred wedding at midnight.",
+            teaser: "The grand Baraat departs from Choudhary Colony at 8:00 PM, leading to the sacred wedding ceremony at midnight.",
             img: "./images/anime-couture-shaadi.png",
             isWedding: true,
             pills: ["Baraat: 8:00 PM", "Choudhary Colony", "Wedding: Midnight"],
@@ -1345,10 +1446,13 @@
       hi: {
         envKicker: "शुभ विवाह निमंत्रण • हार्दिक स्वागत",
         envNames: "सुमित एवं अंजलि",
+        envSubcopy: "सपरिवार आपको हमारे शुभ विवाह के पावन अवसर पर सादर आमंत्रित करते हैं",
         envDate: "रविवार, 14 फरवरी 2027 • बिहारशरीफ",
-        sealSub: "खोलें",
-        envPrompt: "निमंत्रण पत्र खोलने के लिए मोहर पर टैप करें",
-        valentineTag: "♥ वैलेंटाइन डे शुभ विवाह • 14 फरवरी 2027",
+        envEditionBadge: "♥ शुभ विवाह • 14 फरवरी 2027 ♥",
+        sealSub: "ऊपर स्लाइड करें",
+        envPromptBase: "निमंत्रण खोलने के लिए ऊपर स्लाइड करें",
+        autoOpenLabel: "✨ एक टैप में खोलें",
+        valentineTag: "♥ पावन शुभ विवाह • 14 फरवरी 2027",
         heroBadge: "बिहारशरीफ • नालंदा",
         heroTitle: "सुमित <span>एवं</span> अंजलि",
         heroSubtitle: "शांत स्वभाव और जीवंत उत्साह का संगम — बिहारशरीफ के तारों भरे आकाश तले दो दुनियाओं का मिलन।",
@@ -1437,10 +1541,10 @@
             ep: "अध्याय 04 • शुभ विवाह",
             date: "14 फरवरी 2027",
             shortDate: "14 फरवरी ♥",
-            weekday: "रविवार • वैलेंटाइन डे",
+            weekday: "रविवार • शुभ विवाह दिवस",
             summaryTime: "बारात रात 8:00 बजे (चौधरी कॉलोनी) • विवाह मध्यरात्रि",
             title: "शाही बारात एवं शुभ विवाह",
-            teaser: "वैलेंटाइन डे की रात 8:00 बजे चौधरी कॉलोनी से भव्य बारात प्रस्थान एवं मध्यरात्रि 12:00 बजे शुभ विवाह।",
+            teaser: "रविवार रात 8:00 बजे चौधरी कॉलोनी से भव्य बारात प्रस्थान एवं मध्यरात्रि 12:00 बजे शुभ विवाह।",
             img: "./images/anime-couture-shaadi.png",
             isWedding: true,
             pills: ["बारात: रात 8:00 बजे", "चौधरी कॉलोनी", "विवाह: मध्यरात्रि"],
@@ -1496,28 +1600,127 @@
     }
 
     // =========================================================
-    // ENVELOPE OPENING & REPLAY LOGIC
+    // SWIPE-UP RIBBON, ARCH GATES & RISING PLATFORM LOGIC
     // =========================================================
     const envelopeStage = document.getElementById("envelopeStage");
-    const openSealBtn = document.getElementById("openSealBtn");
+    const folioChassis = document.getElementById("folioChassis");
+    const platformCarriage = document.getElementById("platformCarriage");
+    const gateLeft = document.getElementById("gateLeft");
+    const gateRight = document.getElementById("gateRight");
+    const ribbonLayer = document.getElementById("ribbonLayer");
+    const ribTop = document.getElementById("ribTop");
+    const ribBottom = document.getElementById("ribBottom");
+    const ribLeft = document.getElementById("ribLeft");
+    const ribRight = document.getElementById("ribRight");
+    const bowLeft = document.getElementById("bowLeft");
+    const bowRight = document.getElementById("bowRight");
+    const slideMedallion = document.getElementById("slideMedallion");
+    const envPrompt = document.getElementById("envPrompt");
+    const autoOpenEnvBtn = document.getElementById("autoOpenEnvBtn");
     const replayEnvBtn = document.getElementById("replayEnvBtn");
 
-    function openEnvelope() {
-      if (envelopeStage.classList.contains("is-opening")) return;
-      envelopeStage.classList.add("is-opening");
-      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 34);
-      setTimeout(() => {
-        envelopeStage.classList.add("is-dismissed");
-        document.body.classList.remove("envelope-locked");
-      }, 2050);
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let isDraggingEnv = false;
+    let lastEnvY = 0;
+    let envCompleted = false;
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
     }
 
+    function smoothstep(edge0, edge1, x) {
+      const t = clamp01((x - edge0) / (edge1 - edge0));
+      return t * t * (3 - 2 * t);
+    }
+
+    function applyEnvelopeVisuals(p) {
+      const t = CONTENT[currentLang];
+
+      // Phase 1 (0.00 -> 0.36): Silk bow unties & ribbon bands glide off-frame
+      const ribT = smoothstep(0.0, 0.36, p);
+      ribTop.style.transform = `translate3d(0, ${-ribT * 300}px, 0)`;
+      ribBottom.style.transform = `translate3d(0, ${ribT * 300}px, 0)`;
+      ribLeft.style.transform = `translate3d(${-ribT * 240}px, 0, 0)`;
+      ribRight.style.transform = `translate3d(${ribT * 240}px, 0, 0)`;
+      bowLeft.style.transform = `translate3d(${-ribT * 145}px, ${-ribT * 55}px, 0) rotate(${-ribT * 24}deg)`;
+      bowRight.style.transform = `translate3d(${ribT * 145}px, ${-ribT * 55}px, 0) rotate(${ribT * 24}deg)`;
+      ribbonLayer.style.opacity = String(1 - smoothstep(0.24, 0.40, p));
+
+      // Medallion glides upward with swipe and dissolves cleanly
+      slideMedallion.style.transform = `translate3d(-50%, calc(-50% - ${ribT * 90}px), 0) scale(${1 - ribT * 0.38})`;
+      slideMedallion.style.opacity = String(1 - smoothstep(0.20, 0.36, p));
+
+      // Phase 2 (0.22 -> 0.66): Twin ornate gates slide open smoothly
+      const gateT = smoothstep(0.22, 0.66, p);
+      gateLeft.style.transform = `translate3d(${-gateT * 102}%, 0, 0)`;
+      gateRight.style.transform = `translate3d(${gateT * 102}%, 0, 0)`;
+
+      // Phase 3 (0.38 -> 1.00): Platform rises smoothly upward into view
+      const liftT = smoothstep(0.38, 1.0, p);
+      const startY = 340;
+      platformCarriage.style.transform = `translate3d(0, ${startY * (1 - liftT)}px, 0)`;
+
+      const pct = Math.round(p * 100);
+      envPrompt.textContent = `${t.envPromptBase} • ${pct}%`;
+
+      if (p >= 0.985 && !envCompleted) {
+        envCompleted = true;
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 36);
+        setTimeout(() => {
+          envelopeStage.classList.add("is-dismissed");
+          document.body.classList.remove("envelope-locked");
+        }, 420);
+      }
+    }
+
+    function tickEnvelope() {
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) > 0.0004) {
+        currentProgress += diff * 0.2;
+        if (Math.abs(targetProgress - currentProgress) < 0.001) {
+          currentProgress = targetProgress;
+        }
+        applyEnvelopeVisuals(currentProgress);
+      }
+      requestAnimationFrame(tickEnvelope);
+    }
+    requestAnimationFrame(tickEnvelope);
+
+    folioChassis.addEventListener("pointerdown", (e) => {
+      if (envCompleted) return;
+      isDraggingEnv = true;
+      lastEnvY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDraggingEnv || envCompleted) return;
+      const deltaY = e.clientY - lastEnvY;
+      lastEnvY = e.clientY;
+      targetProgress = clamp01(targetProgress + (-deltaY) / 290);
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!isDraggingEnv) return;
+      isDraggingEnv = false;
+      if (targetProgress > 0.82) {
+        targetProgress = 1;
+      }
+    });
+
+    autoOpenEnvBtn.addEventListener("click", () => {
+      targetProgress = 1;
+    });
+
     function resetEnvelope() {
-      envelopeStage.classList.remove("is-dismissed", "is-opening");
+      envCompleted = false;
+      targetProgress = 0;
+      currentProgress = 0;
+      applyEnvelopeVisuals(0);
+      envelopeStage.classList.remove("is-dismissed");
       document.body.classList.add("envelope-locked");
     }
 
-    openSealBtn.addEventListener("click", openEnvelope);
     replayEnvBtn.addEventListener("click", resetEnvelope);
 
     // =========================================================
@@ -1529,9 +1732,12 @@
       // Update Envelope Texts
       document.getElementById("envKicker").textContent = t.envKicker;
       document.getElementById("envNames").textContent = t.envNames;
+      document.getElementById("envSubcopy").textContent = t.envSubcopy;
       document.getElementById("envDate").textContent = t.envDate;
+      document.getElementById("envEditionBadge").textContent = t.envEditionBadge;
       document.getElementById("sealSub").textContent = t.sealSub;
-      document.getElementById("envPrompt").textContent = t.envPrompt;
+      autoOpenEnvBtn.textContent = t.autoOpenLabel;
+      applyEnvelopeVisuals(currentProgress);
 
       const root = document.getElementById("appRoot");
       root.innerHTML = `
@@ -1719,10 +1925,18 @@
 
       // Bind Celebrate Burst Buttons
       document.querySelectorAll("[data-celebrate]").forEach(btn => {
+        btn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+        });
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
+          e.preventDefault();
           const rect = btn.getBoundingClientRect();
-          spawnBurst(rect.left + rect.width / 2, rect.top, 26);
+          const originX = rect.left + rect.width / 2;
+          const originY = rect.top + rect.height / 2;
+          spawnBurst(originX, originY, 36);
+          setTimeout(() => spawnBurst(originX - 45, originY - 25, 22), 120);
+          setTimeout(() => spawnBurst(originX + 45, originY - 25, 22), 240);
         });
       });
 
@@ -1825,29 +2039,24 @@
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-
-    for (let i = 0; i < 18; i++) {
-      lanterns.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 4 + Math.random() * 5,
-        vy: 0.25 + Math.random() * 0.45,
-        drift: Math.random() * Math.PI * 2
-      });
-    }
-
-    function spawnBurst(x, y, count = 24) {
-      const colors = ["#e6be6a", "#ff6b81", "#ffd166", "#67d4f6", "#ffffff"];
+    function spawnBurst(x, y, count = 28) {
+      const colors = ["#e6be6a", "#ff6b81", "#ffd166", "#ff9f1c", "#ff4d6d", "#ffffff"];
+      const emojis = ["🌸", "🌺", "🌼", "✨", "💖", "🪔", "🎉", "💐"];
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const speed = 2 + Math.random() * 5;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 2.6 + Math.random() * 6.8;
+        const isEmoji = i % 2 === 0;
         bursts.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
+          vy: Math.sin(angle) * speed - 3.0,
           life: 1,
+          isEmoji,
+          emoji: emojis[i % emojis.length],
           color: colors[i % colors.length],
-          size: 3 + Math.random() * 4
+          size: isEmoji ? 18 + Math.random() * 8 : 4.5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16
         });
       }
     }
@@ -1864,8 +2073,8 @@
           l.x = Math.random() * canvas.width;
         }
         const grad = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.r * 3);
-        grad.addColorStop(0, "rgba(255, 224, 150, 0.85)");
-        grad.addColorStop(0.5, "rgba(230, 150, 60, 0.28)");
+        grad.addColorStop(0, "rgba(255, 224, 150, 0.7)");
+        grad.addColorStop(0.5, "rgba(230, 150, 60, 0.2)");
         grad.addColorStop(1, "rgba(230, 150, 60, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -1877,18 +2086,29 @@
         const p = bursts[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.09;
-        p.life -= 0.02;
+        p.vy += 0.105;
+        p.rot += p.vRot;
+        p.life -= 0.013;
         if (p.life <= 0) {
           bursts.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.isEmoji) {
+          ctx.font = `${Math.round(p.size)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.emoji, 0, 0);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       requestAnimationFrame(animate);
