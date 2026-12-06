@@ -39,7 +39,11 @@
 
     body {
       font-family: 'Plus Jakarta Sans', 'Tiro Devanagari Hindi', sans-serif;
-      background: radial-gradient(circle at 20% 0%, #1b2447 0%, var(--bg-night) 52%, #070912 100%);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(45, 76, 128, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(168, 46, 74, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 50% 65%, rgba(184, 137, 48, 0.14) 0%, transparent 55%),
+        linear-gradient(165deg, #11162b 0%, #1a1528 52%, #0d101f 100%);
       color: var(--ink-light);
       min-height: 100vh;
       overflow-x: hidden;
@@ -61,22 +65,21 @@
     }
 
     /* =========================================================
-       1. 3D KEEPSAKE FOLIO ENVELOPE ENTRANCE
+       1. ROYAL INDIAN GATEFOLD ARCH FOLIO STAGE
     ========================================================= */
     .envelope-stage {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 300;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(46, 30, 58, 0.96) 0%, rgba(10, 12, 24, 0.99) 100%);
+      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(230, 190, 106, 0.16), transparent 55%),
-        radial-gradient(circle at 50% 50%, #171f3d 0%, #090c17 100%);
-      perspective: 1400px;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
 
     .envelope-stage.is-dismissed {
@@ -85,150 +88,155 @@
       pointer-events: none;
     }
 
-    .envelope-wrapper {
+    .folio-wrapper {
       position: relative;
-      width: min(480px, 92vw);
-      height: 310px;
-      margin-top: 75px;
-      transform-style: preserve-3d;
-      filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.72));
+      width: min(440px, 90vw);
+      height: 520px;
+      perspective: 1800px;
+      animation: floatFolio 4s ease-in-out infinite;
     }
 
-    /* Z-INDEX 1: V-Notch Back Wall (No rectangular top edge sticking up) */
-    .envelope-back {
+    .envelope-stage.is-opening .folio-wrapper {
+      animation: none;
+    }
+
+    @keyframes floatFolio {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Inner Letterpress Card (Always flat, crisp & 100% readable once doors open) */
+    .folio-inner-card {
       position: absolute;
       inset: 0;
       z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Z-INDEX 2: Inner Letterpress Invitation Card (Stays inside pocket, slides straight up) */
-    .envelope-slip {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      top: 18px;
-      bottom: 18px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #fffdf9 0%, #f6ecdc 100%);
-      border: 1.5px solid #d4af37;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      border-radius: 26px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f6ebd6 100%);
+      border: 2.5px solid #d4af37;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8), inset 0 0 0 8px #fbf4e4, inset 0 0 0 9.5px rgba(184, 137, 48, 0.45);
+      padding: 36px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       text-align: center;
-      padding: 22px 18px 18px;
-      z-index: 2;
-      transform: translateY(0px);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, box-shadow 0.9s ease 0.25s;
     }
 
-    .envelope-slip::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px dashed rgba(184, 137, 48, 0.5);
-      border-radius: 8px;
-      pointer-events: none;
+    .envelope-stage.is-opening .folio-inner-card {
+      transform: scale(1.03);
+      box-shadow: 0 32px 80px rgba(230, 190, 106, 0.35), inset 0 0 0 8px #fbf4e4, inset 0 0 0 9.5px rgba(184, 137, 48, 0.65);
     }
 
-    .envelope-stage.is-opening .envelope-slip {
-      transform: translateY(-165px);
-    }
-
-    /* Z-INDEX 3: Front V-Pocket Folds */
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    /* Z-INDEX 4: Top 3D Hinged Flap (Drops behind back wall at z-index: 0 once opened) */
-    .envelope-flap {
+    /* Twin 3D Gatefold Doors */
+    .folio-door {
       position: absolute;
       top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 3;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 1.05s cubic-bezier(0.32, 0.04, 0.22, 1);
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .folio-door-left {
       left: 0;
-      width: 100%;
-      height: 192px;
-      transform-origin: top center;
-      transform: rotateX(0deg);
+      transform-origin: left center;
+      border-radius: 26px 0 0 26px;
+      background:
+        radial-gradient(circle at 100% 50%, rgba(200, 51, 73, 0.24) 0%, transparent 65%),
+        linear-gradient(160deg, #162447 0%, #1d1836 100%);
+      border: 2px solid #e6be6a;
+      border-right: 1.5px solid rgba(230, 190, 106, 0.75);
+    }
+
+    .folio-door-right {
+      right: 0;
+      transform-origin: right center;
+      border-radius: 0 26px 26px 0;
+      background:
+        radial-gradient(circle at 0% 50%, rgba(200, 51, 73, 0.24) 0%, transparent 65%),
+        linear-gradient(200deg, #162447 0%, #1d1836 100%);
+      border: 2px solid #e6be6a;
+      border-left: 1.5px solid rgba(230, 190, 106, 0.75);
+    }
+
+    .envelope-stage.is-opening .folio-door-left {
+      transform: rotateY(-122deg);
+    }
+
+    .envelope-stage.is-opening .folio-door-right {
+      transform: rotateY(122deg);
+    }
+
+    /* Crimson Silk Belly Band across both doors */
+    .folio-ribbon {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 54px;
       z-index: 4;
+      background: linear-gradient(180deg, #a61f35 0%, #7d1425 50%, #5e0d1a 100%);
+      border-top: 1.5px solid #f0cf82;
+      border-bottom: 1.5px solid #f0cf82;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       pointer-events: none;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.36s;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+      transition: opacity 0.35s ease, transform 0.45s ease;
     }
 
-    .envelope-stage.is-opening .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 0;
+    .envelope-stage.is-opening .folio-ribbon {
+      opacity: 0;
+      transform: translateY(-50%) scaleX(1.06);
     }
 
-    .envelope-back svg,
-    .envelope-pocket svg,
-    .envelope-flap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Z-INDEX 10: Centered Interactive Wax Seal Button */
     .crest-seal-btn {
       position: absolute;
-      top: 56%;
       left: 50%;
+      top: 50%;
       transform: translate(-50%, -50%);
-      width: 90px;
-      height: 90px;
+      z-index: 10;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
-      border: 3px solid #f4d68c;
-      background: radial-gradient(circle at 32% 30%, #e1445b 0%, #a81c31 62%, #6e0f1e 100%);
-      color: #fff6df;
+      border: 3px solid #f5d88c;
+      background: radial-gradient(circle at 32% 30%, #df3e58 0%, #941c30 68%, #5c0f1c 100%);
+      color: #fff7e0;
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
+      font-size: 1.08rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 10;
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.6),
-        0 0 0 6px rgba(230, 190, 106, 0.22),
-        inset 0 2px 6px rgba(255, 255, 255, 0.38);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-    }
-
-    .crest-seal-btn::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 240, 200, 0.65);
-      pointer-events: none;
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 0 7px rgba(230, 190, 106, 0.22);
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .crest-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.07);
+      transform: translate(-50%, -50%) scale(1.08);
     }
 
     .envelope-stage.is-opening .crest-seal-btn {
-      transform: translate(-50%, -50%) scale(1.35) rotate(20deg);
+      transform: translate(-50%, -50%) scale(0.35) rotate(25deg);
       opacity: 0;
       pointer-events: none;
     }
 
     .envelope-prompt {
-      margin-top: 26px;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--gold);
       text-align: center;
-      font-weight: 600;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
       transition: opacity 0.35s ease;
     }
 
@@ -237,14 +245,14 @@
     }
 
     /* =========================================================
-       2. TOP BAR & LAYOUT CONTAINER
+       2. STICKY TOP HEADER
     ========================================================= */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
+      z-index: 90;
       background: rgba(11, 14, 26, 0.82);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
     }
 
@@ -262,20 +270,20 @@
     .brand-tag {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
       color: var(--gold);
-      letter-spacing: 0.06em;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--crimson);
-      box-shadow: 0 0 12px var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
     }
 
     .topbar-actions {
@@ -286,181 +294,161 @@
     }
 
     .pill-btn {
-      border: 1px solid var(--border-gold);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--ink-light);
-      padding: 8px 14px;
+      border: 1px solid var(--border-gold);
       border-radius: 999px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
       font-family: inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
     }
 
-    .pill-btn:hover {
-      background: rgba(230, 190, 106, 0.18);
-      border-color: var(--gold);
-      color: #fff;
-    }
-
+    .pill-btn:hover,
     .pill-btn.active {
-      background: var(--gold);
-      color: #141829;
+      background: linear-gradient(135deg, var(--gold) 0%, #cfa146 100%);
+      color: #14110e;
       border-color: var(--gold);
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 20px 80px;
     }
 
     /* =========================================================
-       3. HERO SHOWCASE (ANIME × COUTURE POSTER & COUNTDOWN)
+       3. MAIN CONTAINER & HERO SECTION
     ========================================================= */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 34px;
+      grid-template-columns: 360px 1fr;
+      gap: 38px;
       align-items: center;
-      margin-bottom: 68px;
     }
 
     .poster-frame {
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 2px solid rgba(230, 190, 106, 0.55);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
-      background: #141a33;
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       aspect-ratio: 2 / 3;
-      max-height: 610px;
-      margin: 0 auto;
-      width: 100%;
+      background: var(--bg-indigo);
     }
 
-    .poster-frame img,
-    .poster-frame svg {
+    .poster-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
       display: block;
-      animation: kenBurns 18s ease-in-out infinite alternate;
+      animation: kenBurns 16s ease-in-out infinite alternate;
     }
 
     @keyframes kenBurns {
       0% { transform: scale(1); }
-      100% { transform: scale(1.05); }
+      100% { transform: scale(1.06); }
     }
 
     .poster-badge {
       position: absolute;
-      top: 14px;
+      bottom: 14px;
       left: 14px;
-      background: rgba(11, 14, 26, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 6px 13px;
+      right: 14px;
+      text-align: center;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      background: rgba(11, 14, 26, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      color: var(--gold);
     }
 
     .valentine-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      align-self: flex-start;
-      padding: 7px 15px;
+      display: inline-block;
+      padding: 6px 14px;
       border-radius: 999px;
       background: rgba(200, 51, 73, 0.2);
       border: 1px solid rgba(200, 51, 73, 0.55);
-      color: #ff9aa8;
-      font-size: 0.82rem;
+      color: #ff9aa9;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.06em;
+      margin-bottom: 14px;
     }
 
     .hero-title {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: clamp(2.35rem, 5vw, 3.75rem);
-      line-height: 1.08;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1;
       color: #fff;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
     }
 
     .hero-title span {
       color: var(--gold);
-      font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-weight: 700;
     }
 
     .hero-subtitle {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--ink-muted);
-      max-width: 52ch;
+      max-width: 580px;
+      margin-bottom: 22px;
     }
 
     .hero-meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 16px;
+      gap: 14px 24px;
+      padding: 14px 18px;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-gold);
+      margin-bottom: 22px;
       font-size: 0.92rem;
     }
 
-    .hero-meta-bar div {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Countdown Grid */
     .countdown-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
       gap: 12px;
-      margin-top: 4px;
+      max-width: 440px;
+      margin-bottom: 26px;
     }
 
     .cd-box {
-      background: linear-gradient(180deg, rgba(28, 37, 71, 0.92), rgba(16, 21, 43, 0.95));
+      background: linear-gradient(180deg, rgba(26, 35, 68, 0.9), rgba(14, 19, 38, 0.95));
       border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      padding: 14px 8px;
+      border-radius: 14px;
+      padding: 12px 8px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .cd-num {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--gold);
+      line-height: 1.1;
     }
 
     .cd-lbl {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--ink-muted);
     }
 
@@ -468,73 +456,60 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 6px;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold) 0%, #cfa046 100%);
-      color: #141829;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
+    .btn-primary,
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 25px rgba(230, 190, 106, 0.28);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(230, 190, 106, 0.4);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #c99638 100%);
+      color: #16120e;
+      box-shadow: 0 10px 25px rgba(230, 190, 106, 0.28);
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
       color: var(--ink-light);
       border: 1px solid var(--border-gold);
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
     }
 
+    .btn-primary:hover,
     .btn-secondary:hover {
-      background: rgba(230, 190, 106, 0.14);
-      border-color: var(--gold);
+      transform: translateY(-2px);
     }
 
     /* =========================================================
-       4. SPLIT-WORLD DOSSIERS (THE GROOM & THE BRIDE + FAMILIES)
+       4. SECTION HEADERS & GROOM / BRIDE DOSSIERS
     ========================================================= */
     .section-head {
       text-align: center;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .section-eyebrow {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 6px;
       display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
     }
 
     .section-title {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
       color: #fff;
     }
 
@@ -542,218 +517,225 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-bottom: 72px;
     }
 
-    /* Groom Card — Dark Indigo Code & Anime Aesthetic */
     .dossier-groom {
-      background: linear-gradient(155deg, #161f40 0%, #0e1329 100%);
-      border: 1.5px solid rgba(103, 212, 246, 0.35);
+      background: linear-gradient(155deg, #0f2936 0%, #091822 100%);
+      border: 1.5px solid rgba(103, 212, 246, 0.45);
       border-radius: var(--radius-lg);
       padding: 28px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
       position: relative;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .dossier-groom::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(103, 212, 246, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
     }
 
     .dossier-groom .tag-top {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--cyan-accent);
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-      display: block;
+      letter-spacing: 0.1em;
     }
 
     .dossier-groom h3 {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: 1.75rem;
+      font-size: 1.9rem;
       color: #fff;
-      margin-bottom: 6px;
+      margin: 6px 0 14px;
     }
 
-    /* Bride Card — Warm Ivory Couture Atelier Aesthetic */
     .dossier-bride {
-      background: linear-gradient(155deg, #fdf8f0 0%, #f3e6d3 100%);
-      color: var(--ink-dark);
-      border: 1.5px solid #d7b168;
+      background: linear-gradient(155deg, var(--bg-couture) 0%, var(--bg-couture-soft) 100%);
+      border: 1.5px solid var(--gold);
       border-radius: var(--radius-lg);
       padding: 28px;
+      color: var(--ink-dark);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
       position: relative;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .dossier-bride::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px dashed rgba(200, 51, 73, 0.25);
+      pointer-events: none;
     }
 
     .dossier-bride .tag-top {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--crimson);
-      margin-bottom: 10px;
-      display: block;
+      color: var(--crimson-deep);
     }
 
     .dossier-bride h3 {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: 1.75rem;
-      color: #1f1714;
-      margin-bottom: 6px;
+      font-size: 1.9rem;
+      color: #1d1613;
+      margin: 6px 0 14px;
     }
 
     .trait-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 18px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .chip-groom {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(103, 212, 246, 0.12);
-      border: 1px solid rgba(103, 212, 246, 0.35);
-      color: #bfefff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(103, 212, 246, 0.1);
+      border: 1px solid rgba(103, 212, 246, 0.3);
+      font-size: 0.84rem;
+      color: #dff5ff;
     }
 
     .chip-bride {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       background: rgba(200, 51, 73, 0.1);
-      border: 1px solid rgba(200, 51, 73, 0.3);
-      color: #8f1d2e;
+      border: 1px solid rgba(200, 51, 73, 0.28);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #5c1623;
+    }
+
+    .family-box-groom,
+    .family-box-bride {
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.86rem;
     }
 
     .family-box-groom {
-      padding-top: 16px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.16);
-      font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--cyan-accent);
       color: var(--ink-muted);
     }
 
     .family-box-groom strong {
-      color: var(--gold);
-      display: block;
-      font-size: 1.05rem;
-      margin-top: 4px;
+      color: #fff;
+      font-size: 0.98rem;
     }
 
     .family-box-bride {
-      padding-top: 16px;
-      border-top: 1px dashed rgba(143, 29, 46, 0.25);
-      font-size: 0.94rem;
-      color: #54453d;
+      background: rgba(184, 137, 48, 0.12);
+      border-left: 3px solid var(--crimson);
+      color: #5b493f;
     }
 
     .family-box-bride strong {
-      color: #8f1d2e;
-      display: block;
-      font-size: 1.05rem;
-      margin-top: 4px;
+      color: #1d1613;
+      font-size: 0.98rem;
     }
 
     /* =========================================================
-       5. HORIZONTAL 5-DAY CHRONOLOGICAL TIMELINE (1 CARD / ROW)
+       5. 5-DAY HORIZONTAL TIMELINE & 3D FLIP CARDS
     ========================================================= */
     .timeline-controls {
       display: flex;
-      justify-content: center;
-      margin-bottom: 28px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
     }
 
     .timeline-wrapper {
       position: relative;
+      padding-left: 36px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
-      padding-left: 34px;
-      margin-bottom: 68px;
+      gap: 28px;
     }
 
-    /* Vertical Glowing Timeline Rail */
     .timeline-wrapper::before {
       content: "";
       position: absolute;
       left: 11px;
-      top: 24px;
-      bottom: 24px;
-      width: 3px;
-      border-radius: 3px;
-      background: linear-gradient(180deg, var(--gold) 0%, var(--crimson) 55%, var(--cyan-accent) 100%);
-      box-shadow: 0 0 14px rgba(230, 190, 106, 0.45);
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan-accent), var(--gold), var(--crimson));
     }
 
     .timeline-row {
       position: relative;
       display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 22px;
+      grid-template-columns: 165px 1fr;
+      gap: 20px;
       align-items: center;
     }
 
     .timeline-node {
       position: absolute;
-      left: -30px;
+      left: -31px;
       top: 50%;
       transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--bg-night);
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 0 5px rgba(230, 190, 106, 0.18);
-      z-index: 2;
+      background: var(--gold);
+      border: 3px solid var(--bg-night);
+      box-shadow: 0 0 0 3px rgba(230, 190, 106, 0.35);
     }
 
     .timeline-row.is-wedding .timeline-node {
       background: var(--crimson);
-      border-color: #fff;
-      box-shadow: 0 0 0 6px rgba(200, 51, 73, 0.35);
+      box-shadow: 0 0 0 4px rgba(200, 51, 73, 0.45);
     }
 
     .timeline-date-col {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .tl-ep {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--gold);
-      font-weight: 700;
+      font-size: 0.7rem;
+      color: var(--cyan-accent);
       letter-spacing: 0.08em;
     }
 
     .tl-date {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.15;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
     }
 
     .tl-day {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
-    /* 3D Horizontal Flipping Card Container */
     .flip-card {
-      perspective: 1800px;
-      width: 100%;
-      min-height: 310px;
+      perspective: 1600px;
       cursor: pointer;
     }
 
     .flip-card-inner {
       position: relative;
       width: 100%;
-      min-height: 310px;
-      transition: transform 0.78s cubic-bezier(0.25, 0.85, 0.3, 1.05);
+      display: grid;
       transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .flip-card.is-flipped .flip-card-inner {
@@ -761,44 +743,37 @@
     }
 
     .flip-face {
-      position: relative;
-      width: 100%;
-      min-height: 310px;
+      grid-area: 1 / 1;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1.5px solid var(--border-gold);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
 
     .timeline-row.is-wedding .flip-face {
-      border: 2px solid var(--gold);
-      box-shadow: 0 24px 55px rgba(200, 51, 73, 0.25);
+      border-color: var(--gold);
+      box-shadow: 0 22px 54px rgba(200, 51, 73, 0.25);
     }
 
-    /* Front Horizontal Face */
     .flip-front {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      background: linear-gradient(135deg, #172042 0%, #10162e 100%);
+      grid-template-columns: 280px 1fr;
+      background: linear-gradient(145deg, #161f3d 0%, #10162c 100%);
+      min-height: 270px;
     }
 
     .flip-art {
       position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 310px;
-      background: #0d1226;
       overflow: hidden;
+      background: #0d1224;
     }
 
-    .flip-art img,
-    .flip-art svg {
+    .flip-art img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
       display: block;
       transition: transform 0.5s ease;
     }
@@ -808,7 +783,7 @@
     }
 
     .flip-front-body {
-      padding: 24px 28px;
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -817,63 +792,55 @@
 
     .chapter-kicker {
       font-size: 0.76rem;
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
       color: var(--gold);
     }
 
     .chapter-title {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       color: #fff;
-      margin-top: 4px;
+      margin: 4px 0 8px;
     }
 
     .chapter-desc {
+      font-size: 0.93rem;
       color: var(--ink-muted);
-      font-size: 0.96rem;
-      margin-top: 8px;
     }
 
     .ritual-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
     }
 
     .ritual-pill {
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(230, 190, 106, 0.28);
-      font-size: 0.8rem;
-      color: #f4e6c8;
+      background: rgba(230, 190, 106, 0.12);
+      border: 1px solid rgba(230, 190, 106, 0.3);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold);
     }
 
     .flip-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.05em;
+      font-size: 0.78rem;
+      color: var(--cyan-accent);
+      font-weight: 600;
     }
 
-    /* Back Horizontal Face */
     .flip-back {
-      position: absolute;
-      inset: 0;
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #fbf5ea 0%, #f1e3cd 100%);
+      background: linear-gradient(155deg, var(--bg-couture) 0%, var(--bg-couture-soft) 100%);
       color: var(--ink-dark);
-      padding: 24px 28px;
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .back-header {
@@ -881,21 +848,21 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      border-bottom: 1px solid rgba(143, 29, 46, 0.2);
+      border-bottom: 1px solid rgba(184, 137, 48, 0.3);
       padding-bottom: 10px;
     }
 
     .back-header h4 {
       font-family: 'Cinzel', 'Rozha One', serif;
-      font-size: 1.45rem;
-      color: #1f1714;
+      font-size: 1.35rem;
+      color: #1d1613;
     }
 
     .back-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-      align-items: center;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 16px;
+      align-items: start;
     }
 
     .schedule-list {
@@ -906,34 +873,41 @@
     }
 
     .schedule-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
       padding: 8px 12px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(184, 137, 48, 0.28);
-      font-size: 0.9rem;
+      border: 1px solid rgba(184, 137, 48, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #241c18;
     }
 
-    .schedule-list li span:last-child {
+    .schedule-time-pill {
       font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--crimson-deep);
-      font-size: 0.82rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #161f3d;
+      color: var(--gold);
     }
 
     .attire-box {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(184, 137, 48, 0.28);
-      border-radius: 12px;
       padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(200, 51, 73, 0.08);
+      border: 1px solid rgba(200, 51, 73, 0.24);
     }
 
     .swatch-row {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .swatch {
@@ -948,49 +922,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(184, 137, 48, 0.25);
     }
 
     .celebrate-mini-btn {
-      background: var(--crimson);
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
       color: #fff;
       border: none;
-      padding: 8px 15px;
       border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.82rem;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(200, 51, 73, 0.35);
     }
 
     /* =========================================================
-       6. VENUE & TRAVEL DISPATCH FOOTER
+       6. DESTINATION BANNER
     ========================================================= */
     .venue-banner {
-      background: linear-gradient(135deg, rgba(24, 32, 66, 0.95), rgba(14, 19, 41, 0.98));
-      border: 1.5px solid var(--border-gold);
+      padding: 28px 32px;
       border-radius: var(--radius-lg);
-      padding: 32px;
+      background: linear-gradient(135deg, rgba(24, 33, 68, 0.9), rgba(14, 19, 38, 0.95));
+      border: 1.5px solid var(--border-gold);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 20px;
     }
 
     /* =========================================================
-       7. MODAL (POCKET ITINERARY SUMMARY)
+       7. COMPACT TECH × FASHION SUMMARY MODAL
     ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(6, 8, 16, 0.82);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 8, 16, 0.85);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -998,15 +975,92 @@
     }
 
     .modal-card {
-      width: min(640px, 95vw);
-      max-height: 85vh;
+      width: min(560px, 95vw);
+      max-height: 86vh;
       overflow-y: auto;
-      background: #141b36;
+      background: linear-gradient(165deg, #171830 0%, #101122 100%);
       border: 1.5px solid var(--gold);
-      border-radius: var(--radius-lg);
-      padding: 26px;
+      border-radius: 20px;
       color: var(--ink-light);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    /* Decorative Dual-Palette Accent Bar */
+    .modal-card::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan-accent) 0%, var(--gold) 50%, var(--crimson) 100%);
+    }
+
+    .modal-banner {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(230, 190, 106, 0.24);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: radial-gradient(circle at top right, rgba(200, 51, 73, 0.16), transparent 60%);
+    }
+
+    .modal-tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--cyan-accent);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .modal-content-wrap {
+      padding: 16px 20px 20px;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(230, 190, 106, 0.22);
+      position: relative;
+    }
+
+    .summary-row.is-wedding-pass {
+      background: linear-gradient(90deg, rgba(200, 51, 73, 0.2), rgba(24, 32, 66, 0.75));
+      border-color: var(--gold);
+    }
+
+    .summary-date-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(11, 14, 26, 0.65);
+      border: 1px solid rgba(230, 190, 106, 0.32);
+      border-radius: 9px;
+      padding: 6px 8px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .summary-event-title {
+      font-family: 'Cinzel', 'Rozha One', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .summary-time-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan-accent);
+      margin-top: 3px;
+      display: block;
     }
 
     /* =========================================================
@@ -1042,9 +1096,19 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
+      .summary-row {
+        grid-template-columns: 98px 1fr;
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
       .envelope-wrapper {
         height: 275px;
+      }
+
+      .folio-wrapper {
+        height: 450px;
       }
 
       .timeline-wrapper {
@@ -1061,65 +1125,50 @@
   <!-- Ambient Floating Sky Lanterns -->
   <canvas id="lanternCanvas"></canvas>
 
-  <!-- 1. THE VIP PREMIERE 3D ENVELOPE OVERLAY -->
-  <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
-    <div class="envelope-wrapper">
-      <!-- Z-Index 1: V-Cut Back Wall (Matches front pocket V-dip so no rectangle shows) -->
-      <div class="envelope-back" aria-hidden="true">
-        <svg viewBox="0 0 480 310" preserveAspectRatio="none">
-          <path d="M 0,14 Q 0,0 14,0 L 240,128 L 466,0 Q 480,0 480,14 L 480,296 Q 480,310 466,310 L 14,310 Q 0,310 0,296 Z" fill="#0e1429" stroke="#e8c375" stroke-width="2"/>
+  <!-- 1. ROYAL INDIAN GATEFOLD ARCH FOLIO OVERLAY -->
+  <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Gatefold">
+    <div class="folio-wrapper">
+      <!-- Z-Index 1: Illuminated Inner Invitation Card -->
+      <div class="folio-inner-card">
+        <span style="font-size:1.35rem; color:#c83349; margin-bottom:6px;">❧ ॐ श्री गणेशाय नमः ❧</span>
+        <span id="envKicker" style="font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:#9e2238; font-weight:800;">Official Invitation • शुभ विवाह</span>
+        <div style="width:72px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:14px auto;"></div>
+        <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:2.25rem; color:#181624; line-height:1.15;">Sumit &amp; Anjali</h2>
+        <p style="font-size:0.86rem; color:#6b584c; margin-top:10px; max-width:290px;">Together with their families, joyfully invite you to celebrate their wedding</p>
+        <div style="width:72px; height:1.5px; background:linear-gradient(90deg, transparent, #d4af37, transparent); margin:14px auto;"></div>
+        <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.28rem; font-weight:700; font-style:italic; color:#2b211b;">Sunday, 14 February 2027 • Biharsharif</p>
+        <span style="margin-top:14px; padding:5px 14px; border-radius:999px; background:rgba(200,51,73,0.1); border:1px solid rgba(200,51,73,0.3); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:#9e2238; font-weight:800;">♥ Valentine's Day Edition ♥</span>
+      </div>
+
+      <!-- Z-Index 3: Left Ornate Arch Door -->
+      <div class="folio-door folio-door-left" aria-hidden="true">
+        <svg viewBox="0 0 220 520" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <rect x="14" y="14" width="196" height="492" rx="18" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1.2"/>
+          <path d="M 220,75 C 125,75 75,145 75,260 C 75,375 125,445 220,445" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
+          <path d="M 220,96 C 142,96 98,158 98,260 C 98,362 142,424 220,424" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="44" cy="44" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
+          <circle cx="44" cy="476" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
         </svg>
       </div>
 
-      <!-- Z-Index 2: Inner Letterpress Invitation Card (Text positioned in top half to emerge cleanly) -->
-      <div class="envelope-slip">
-        <span id="envKicker" style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:#b82942; font-weight:800;">Official Invitation • शुभ विवाह</span>
-        <div style="width:44px; height:1px; background:#d4af37; margin:6px auto 8px;"></div>
-        <h2 id="envNames" style="font-family:'Cinzel','Rozha One',serif; font-size:1.78rem; color:#161826; line-height:1.15;">Sumit &amp; Anjali</h2>
-        <p id="envDate" style="font-family:'Cormorant Garamond','Rozha One',serif; font-size:1.14rem; font-style:italic; color:#4b3d33; margin-top:4px;">Sunday, 14 February 2027 • Biharsharif</p>
-        <span style="margin-top:8px; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a6b2f; font-weight:700;">♥ Valentine's Day Edition ♥</span>
-      </div>
-
-      <!-- Z-Index 3: Front V-Pocket Folds -->
-      <div class="envelope-pocket" aria-hidden="true">
-        <svg viewBox="0 0 480 310" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="pocketSide" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1f2c59"/>
-              <stop offset="100%" stop-color="#131b38"/>
-            </linearGradient>
-            <linearGradient id="pocketBottom" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#243366"/>
-              <stop offset="100%" stop-color="#121936"/>
-            </linearGradient>
-          </defs>
-          <!-- Left & Right Folds -->
-          <polygon points="0,0 240,168 0,310" fill="url(#pocketSide)" stroke="#e8c375" stroke-width="1.5"/>
-          <polygon points="480,0 240,168 480,310" fill="url(#pocketSide)" stroke="#e8c375" stroke-width="1.5"/>
-          <!-- Bottom Fold -->
-          <polygon points="0,310 240,152 480,310" fill="url(#pocketBottom)" stroke="#e8c375" stroke-width="2"/>
+      <!-- Z-Index 3: Right Ornate Arch Door -->
+      <div class="folio-door folio-door-right" aria-hidden="true">
+        <svg viewBox="0 0 220 520" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <rect x="10" y="14" width="196" height="492" rx="18" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1.2"/>
+          <path d="M 0,75 C 95,75 145,145 145,260 C 145,375 95,445 0,445" fill="none" stroke="#e6be6a" stroke-width="1.8"/>
+          <path d="M 0,96 C 78,96 122,158 122,260 C 122,362 78,424 0,424" fill="none" stroke="rgba(230,190,106,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="176" cy="44" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
+          <circle cx="176" cy="476" r="6" fill="none" stroke="#e6be6a" stroke-width="1.2"/>
         </svg>
       </div>
 
-      <!-- Z-Index 4: 3D Hinged Top Flap -->
-      <div class="envelope-flap" aria-hidden="true">
-        <svg viewBox="0 0 480 192" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#28386e"/>
-              <stop offset="50%" stop-color="#1c274f"/>
-              <stop offset="100%" stop-color="#141c3b"/>
-            </linearGradient>
-          </defs>
-          <polygon points="0,0 480,0 240,188" fill="url(#flapGrad)" stroke="#e8c375" stroke-width="2.2"/>
-          <polyline points="26,10 240,174 454,10" fill="none" stroke="rgba(232,195,117,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
-        </svg>
-      </div>
+      <!-- Z-Index 4: Crimson Silk Ribbon -->
+      <div class="folio-ribbon" aria-hidden="true"></div>
 
-      <!-- Z-Index 10: Centered Wax Seal -->
+      <!-- Z-Index 10: Centered Wax Crest Button -->
       <button class="crest-seal-btn" id="openSealBtn" type="button" aria-label="Break seal and open invitation">
         <span>S ♥ A</span>
-        <span id="sealSub" style="font-size:0.6rem; letter-spacing:0.14em; margin-top:2px; font-family:'Plus Jakarta Sans',sans-serif;">OPEN</span>
+        <span id="sealSub" style="font-size:0.62rem; letter-spacing:0.15em; margin-top:3px; font-family:'Plus Jakarta Sans',sans-serif;">OPEN</span>
       </button>
     </div>
     <p class="envelope-prompt" id="envPrompt">Tap the wax crest to unseal your invitation</p>
@@ -1144,20 +1193,25 @@
   <!-- 3. MAIN CONTENT -->
   <main class="container" id="appRoot"></main>
 
-  <!-- 4. POCKET SUMMARY MODAL -->
+  <!-- 4. COMPACT SUMMARY MODAL -->
   <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 id="modalTitle" style="font-family:'Cinzel',serif; color:var(--gold); font-size:1.35rem;">Wedding Itinerary</h3>
-        <button class="pill-btn" id="closeModalBtn" type="button">✕ Close</button>
+      <div class="modal-banner">
+        <div>
+          <span class="modal-tech-tag" id="modalTechTag">SUMIT &amp; ANJALI • BIHARSHARIF</span>
+          <h3 id="modalTitle" style="font-family:'Cinzel','Rozha One',serif; color:var(--gold); font-size:1.3rem;">At a Glance</h3>
+        </div>
+        <button class="pill-btn" id="closeModalBtn" type="button">✕</button>
       </div>
-      <div id="modalBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+      <div class="modal-content-wrap">
+        <div id="modalBody" style="display:flex; flex-direction:column; gap:9px;"></div>
+      </div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // BILINGUAL WEDDING DATA
+    // BILINGUAL WEDDING DATA (WITH EXACT TIMINGS)
     // =========================================================
     const CONTENT = {
       en: {
@@ -1169,7 +1223,7 @@
         valentineTag: "♥ Valentine's Day Wedding • 14 Feb 2027",
         heroBadge: "Biharsharif • Nalanda",
         heroTitle: "Sumit <span>&amp;</span> Anjali",
-        heroSubtitle: "Where quiet code meets expressive couture — two distinct worlds coming together under the starlit skies of Biharsharif.",
+        heroSubtitle: "Where quiet calm meets vibrant warmth — two distinct worlds coming together under the starlit skies of Biharsharif.",
         venueShort: "Biharsharif, Nalanda (Bihar)",
         dateShort: "Sunday, 14 February 2027",
         cdLabels: ["Days", "Hours", "Minutes", "Seconds"],
@@ -1191,26 +1245,28 @@
         timelineTitle: "Five Chapters of Festivities",
         flipAllLabel: "↻ Flip All Cards",
         resetAllLabel: "↺ Show Artwork",
-        tapFlipHint: "Tap card to flip for timings & attire ↻",
+        tapFlipHint: "Tap card to flip for schedule & attire ↻",
         tapBackHint: "Tap to view illustration ↺",
         attireTitle: "Suggested Attire",
         celebrateBtn: "✨ Shower Blessings",
         venueTitle: "Join Us in Biharsharif",
         venueDesc: "All celebrations take place in the historic heart of Nalanda district, Bihar. Mid-February brings crisp evenings — light festive layers are recommended.",
-        summaryTitle: "Complete 5-Day Summary",
+        modalTechTag: "SUMIT & ANJALI • BIHARSHARIF",
+        summaryTitle: "At a Glance",
         days: [
           {
             ep: "CHAPTER 01",
             date: "10 Feb 2027",
+            shortDate: "10 FEB",
             weekday: "Wednesday",
             title: "Tilak & Cheka Ceremony",
             teaser: "The formal union of both families with traditional vermilion blessings, sacred chants, and warm hospitality.",
             img: "./images/anime-couture-tilak.png",
-            pills: ["Tilak Ritual", "Family Feast", "Evening Gathering"],
+            pills: ["Tilak Ritual", "Family Feast", "Blessings"],
             schedule: [
-              { name: "Welcome & Kalash Sthapana", time: "04:30 PM" },
-              { name: "Sacred Tilak & Shagun", time: "06:30 PM" },
-              { name: "Traditional Festive Dinner", time: "08:30 PM" }
+              { name: "Kalash Sthapana & Family Welcome" },
+              { name: "Sacred Tilak & Shagun Ceremony" },
+              { name: "Traditional Festive Dinner" }
             ],
             attire: "Royal Maroon, Crimson & Gold Ethnic Wear",
             swatches: ["#7a1c2c", "#d4af37", "#f4e6d4"]
@@ -1218,15 +1274,16 @@
           {
             ep: "CHAPTER 02",
             date: "12 Feb 2027",
+            shortDate: "12 FEB",
             weekday: "Friday",
             title: "Marwa & Haldi",
             teaser: "Under a canopy of fresh bamboo and mango leaves, turmeric glow, folk songs, and joyful family laughter fill the courtyard.",
             img: "./images/anime-couture-marwa.png",
             pills: ["Marwa Mandap", "Haldi Glow", "Folk Geet"],
             schedule: [
-              { name: "Marwa Canopy Ritual", time: "10:30 AM" },
-              { name: "Haldi & Floral Shower", time: "01:00 PM" },
-              { name: "Afternoon Community Lunch", time: "02:30 PM" }
+              { name: "Marwa Bamboo Canopy Ritual" },
+              { name: "Haldi & Floral Petal Shower" },
+              { name: "Traditional Family Feast" }
             ],
             attire: "Marigold Yellow, Mustard & Ivory",
             swatches: ["#f2b705", "#e87a1e", "#fff8e7"]
@@ -1234,15 +1291,16 @@
           {
             ep: "CHAPTER 03",
             date: "13 Feb 2027",
+            shortDate: "13 FEB",
             weekday: "Saturday",
-            title: "Mehendi & Sangeet Night",
-            teaser: "Intricate henna artistry by afternoon followed by an electric evening of dhol beats, Bollywood choreography, and family performances.",
+            summaryTime: "12:00 PM Onwards",
+            title: "Engagement, Mehendi & Sangeet",
+            teaser: "Starting 12:00 PM onwards — ring exchange ceremony, intricate henna artistry, followed by an electric evening of dhol beats, dance, and family performances.",
             img: "./images/anime-couture-sangeet.png",
-            pills: ["Bridal Mehendi", "Sangeet Stage", "Dhol & Dance"],
+            pills: ["12:00 PM Onwards", "Engagement", "Mehendi & Sangeet"],
             schedule: [
-              { name: "Mehendi & High Tea", time: "03:00 PM" },
-              { name: "Sangeet Performances & DJ", time: "07:30 PM" },
-              { name: "Gala Dinner", time: "09:30 PM" }
+              { name: "Engagement, Mehendi & Sangeet", time: "12:00 PM Onwards" },
+              { name: "Music, Choreography & Gala Dinner" }
             ],
             attire: "Emerald Green, Royal Blue & Festive Shimmer",
             swatches: ["#146c43", "#1d3b8b", "#e6be6a"]
@@ -1250,16 +1308,17 @@
           {
             ep: "CHAPTER 04 • GRAND UNION",
             date: "14 Feb 2027",
+            shortDate: "14 FEB ♥",
             weekday: "Sunday • Valentine's Day",
+            summaryTime: "Baraat 8:00 PM (Choudhary Colony) • Wedding Midnight",
             title: "The Royal Shaadi & Varmala",
-            teaser: "On Valentine's Day evening, the grand Baraat arrives under twinkling lights as Sumit & Anjali exchange garlands and take their seven sacred vows.",
+            teaser: "On Valentine's Day night, the grand Baraat departs from Choudhary Colony at 8:00 PM, leading to the sacred wedding at midnight.",
             img: "./images/anime-couture-shaadi.png",
             isWedding: true,
-            pills: ["Grand Baraat", "Varmala Exchange", "Saat Phere"],
+            pills: ["Baraat: 8:00 PM", "Choudhary Colony", "Wedding: Midnight"],
             schedule: [
-              { name: "Baraat Procession & Dwar Puja", time: "07:00 PM" },
-              { name: "Varmala Under the Stars", time: "09:00 PM" },
-              { name: "Sacred Vivah & Saat Phere", time: "11:15 PM" }
+              { name: "Baraat Departure from Choudhary Colony", time: "08:00 PM" },
+              { name: "Varmala & Sacred Wedding (Saat Phere)", time: "12:00 AM (Midnight)" }
             ],
             attire: "Crimson Bridal Red, Ivory & Champagne Gold",
             swatches: ["#b81d33", "#f8f1e5", "#d4af37"]
@@ -1267,17 +1326,18 @@
           {
             ep: "CHAPTER 05",
             date: "16 Feb 2027",
+            shortDate: "16 FEB",
             weekday: "Tuesday",
+            summaryTime: "7:00 PM Onwards",
             title: "Grand Wedding Reception",
-            teaser: "An evening of music, portraits, and warm blessings as we welcome the newlyweds together with extended family and friends.",
+            teaser: "Starting at 7:00 PM — an evening of music, portraits, and warm blessings as we celebrate the newlyweds together.",
             img: "./images/anime-couture-reception.png",
-            pills: ["Couple Entry", "Blessings & Photos", "Royal Banquet"],
+            pills: ["Starts 7:00 PM", "Couple Reception", "Royal Banquet"],
             schedule: [
-              { name: "Guest Welcome & Live Music", time: "07:00 PM" },
-              { name: "Newlyweds Grand Reception", time: "08:00 PM" },
-              { name: "Celebratory Dinner Banquet", time: "09:00 PM" }
+              { name: "Reception Welcome & Couple Entry", time: "07:00 PM Onwards" },
+              { name: "Blessings & Celebratory Dinner Banquet" }
             ],
-            attire: "Midnight Indigo, Pastel Couture & Tuxedos",
+            attire: "Midnight Indigo, Pastel Silk & Classic Formals",
             swatches: ["#192347", "#d99b9b", "#e6be6a"]
           }
         ]
@@ -1291,7 +1351,7 @@
         valentineTag: "♥ वैलेंटाइन डे शुभ विवाह • 14 फरवरी 2027",
         heroBadge: "बिहारशरीफ • नालंदा",
         heroTitle: "सुमित <span>एवं</span> अंजलि",
-        heroSubtitle: "शांत कोड और रचनात्मक फैशन का संगम — बिहारशरीफ के तारों भरे आकाश तले दो दुनियाओं का मिलन।",
+        heroSubtitle: "शांत स्वभाव और जीवंत उत्साह का संगम — बिहारशरीफ के तारों भरे आकाश तले दो दुनियाओं का मिलन।",
         venueShort: "बिहारशरीफ, नालंदा (बिहार)",
         dateShort: "रविवार, 14 फरवरी 2027",
         cdLabels: ["दिन", "घंटे", "मिनट", "सेकंड"],
@@ -1313,26 +1373,28 @@
         timelineTitle: "उत्सव के पाँच अध्याय",
         flipAllLabel: "↻ सभी कार्ड पलटें",
         resetAllLabel: "↺ चित्र देखें",
-        tapFlipHint: "समय और परिधान देखने के लिए कार्ड पलटें ↻",
+        tapFlipHint: "विवरण और परिधान देखने के लिए कार्ड पलटें ↻",
         tapBackHint: "चित्र देखने के लिए टैप करें ↺",
         attireTitle: "परिधान सुझाव",
         celebrateBtn: "✨ पुष्प वर्षा करें",
         venueTitle: "बिहारशरीफ में आपका स्वागत है",
         venueDesc: "सभी मांगलिक कार्यक्रम ऐतिहासिक नालंदा जिले के बिहारशरीफ में आयोजित होंगे। फरवरी मध्य की शामें सुहानी और हल्की ठंडी होती हैं।",
-        summaryTitle: "संपूर्ण कार्यक्रम विवरण",
+        modalTechTag: "सुमित एवं अंजलि • बिहारशरीफ",
+        summaryTitle: "संक्षिप्त कार्यक्रम",
         days: [
           {
             ep: "अध्याय 01",
             date: "10 फरवरी 2027",
+            shortDate: "10 फरवरी",
             weekday: "बुधवार",
             title: "तिलक एवं छेका समारोह",
             teaser: "वैदिक मंत्रोच्चार, पारंपरिक तिलक और दोनों परिवारों के आत्मीय मिलन के साथ शुभ आरंभ।",
             img: "./images/anime-couture-tilak.png",
-            pills: ["तिलक अनुष्ठान", "पारिवारिक प्रीतिभोज", "संध्या मिलन"],
+            pills: ["तिलक अनुष्ठान", "पारिवारिक प्रीतिभोज", "आशीर्वाद"],
             schedule: [
-              { name: "स्वागत एवं कलश स्थापना", time: "04:30 PM" },
-              { name: "शुभ तिलक एवं शगुन", time: "06:30 PM" },
-              { name: "रात्रि प्रीतिभोज", time: "08:30 PM" }
+              { name: "स्वागत एवं कलश स्थापना" },
+              { name: "शुभ तिलक एवं शगुन समारोह" },
+              { name: "पारिवारिक प्रीतिभोज" }
             ],
             attire: "मैरून, लाल एवं सुनहरे पारंपरिक परिधान",
             swatches: ["#7a1c2c", "#d4af37", "#f4e6d4"]
@@ -1340,15 +1402,16 @@
           {
             ep: "अध्याय 02",
             date: "12 फरवरी 2027",
+            shortDate: "12 फरवरी",
             weekday: "शुक्रवार",
             title: "मड़वा एवं हल्दी उत्सव",
             teaser: "बाँस और आम के पत्तों के मंडप तले हल्दी की रस्म, पारंपरिक लोकगीत और हँसी-खुशी का उत्सव।",
             img: "./images/anime-couture-marwa.png",
             pills: ["मड़वा पूजन", "हल्दी की रस्म", "मांगलिक गीत"],
             schedule: [
-              { name: "मड़वा पूजन", time: "10:30 AM" },
-              { name: "हल्दी एवं पुष्प वर्षा", time: "01:00 PM" },
-              { name: "दोपहर का भोज", time: "02:30 PM" }
+              { name: "मड़वा मंडप पूजन" },
+              { name: "हल्दी एवं पुष्प वर्षा" },
+              { name: "पारिवारिक भोज" }
             ],
             attire: "पीला, केसरिया एवं क्रीम परिधान",
             swatches: ["#f2b705", "#e87a1e", "#fff8e7"]
@@ -1356,15 +1419,16 @@
           {
             ep: "अध्याय 03",
             date: "13 फरवरी 2027",
+            shortDate: "13 फरवरी",
             weekday: "शनिवार",
-            title: "मेहंदी एवं संगीत संध्या",
-            teaser: "दोपहर में मेहंदी की रौनक और रात में ढोल की थाप, नृत्य और संगीत से सजी यादगार महफ़िल।",
+            summaryTime: "दोपहर 12:00 बजे से",
+            title: "सगाई, मेहंदी एवं संगीत उत्सव",
+            teaser: "दोपहर 12:00 बजे से प्रारंभ — सगाई की रस्म और मेहंदी की रौनक के साथ ढोल की थाप, नृत्य और संगीत से सजी यादगार महफ़िल।",
             img: "./images/anime-couture-sangeet.png",
-            pills: ["मेहंदी रस्म", "संगीत संध्या", "नृत्य व उत्सव"],
+            pills: ["दोपहर 12:00 बजे से", "सगाई", "मेहंदी एवं संगीत"],
             schedule: [
-              { name: "मेहंदी उत्सव", time: "03:00 PM" },
-              { name: "संगीत एवं नृत्य प्रस्तुति", time: "07:30 PM" },
-              { name: "रात्रि भोज", time: "09:30 PM" }
+              { name: "सगाई, मेहंदी एवं संगीत समारोह", time: "दोपहर 12:00 बजे से" },
+              { name: "संगीत प्रस्तुति एवं रात्रि भोज" }
             ],
             attire: "हरा, रॉयल ब्लू एवं उत्सवी परिधान",
             swatches: ["#146c43", "#1d3b8b", "#e6be6a"]
@@ -1372,16 +1436,17 @@
           {
             ep: "अध्याय 04 • शुभ विवाह",
             date: "14 फरवरी 2027",
+            shortDate: "14 फरवरी ♥",
             weekday: "रविवार • वैलेंटाइन डे",
+            summaryTime: "बारात रात 8:00 बजे (चौधरी कॉलोनी) • विवाह मध्यरात्रि",
             title: "शाही बारात एवं शुभ विवाह",
-            teaser: "वैलेंटाइन डे की पावन संध्या पर बारात स्वागत, जयमाला और सात फेरों के साथ जन्म-जन्मांतर का पवित्र बंधन।",
+            teaser: "वैलेंटाइन डे की रात 8:00 बजे चौधरी कॉलोनी से भव्य बारात प्रस्थान एवं मध्यरात्रि 12:00 बजे शुभ विवाह।",
             img: "./images/anime-couture-shaadi.png",
             isWedding: true,
-            pills: ["भव्य बारात", "जयमाला", "सात फेरे"],
+            pills: ["बारात: रात 8:00 बजे", "चौधरी कॉलोनी", "विवाह: मध्यरात्रि"],
             schedule: [
-              { name: "बारात आगमन एवं द्वार पूजा", time: "07:00 PM" },
-              { name: "जयमाला समारोह", time: "09:00 PM" },
-              { name: "पाणिग्रहण एवं सात फेरे", time: "11:15 PM" }
+              { name: "बारात प्रस्थान (चौधरी कॉलोनी से)", time: "रात 08:00 बजे" },
+              { name: "जयमाला एवं शुभ विवाह (सात फेरे)", time: "मध्यरात्रि 12:00 बजे" }
             ],
             attire: "सुर्ख लाल, आइवरी एवं सुनहरे परिधान",
             swatches: ["#b81d33", "#f8f1e5", "#d4af37"]
@@ -1389,15 +1454,16 @@
           {
             ep: "अध्याय 05",
             date: "16 फरवरी 2027",
+            shortDate: "16 फरवरी",
             weekday: "मंगलवार",
+            summaryTime: "शाम 7:00 बजे से",
             title: "भव्य स्वागत समारोह (रिसेप्शन)",
-            teaser: "नवदंपति को आशीर्वाद देने के लिए संगीत, छायाचित्र और शाही प्रीतिभोज की भव्य संध्या।",
+            teaser: "शाम 7:00 बजे से प्रारंभ — नवदंपति को आशीर्वाद देने के लिए संगीत, छायाचित्र और शाही प्रीतिभोज।",
             img: "./images/anime-couture-reception.png",
-            pills: ["नवदंपति स्वागत", "आशीर्वाद समारोह", "शाही भोज"],
+            pills: ["शाम 7:00 बजे से", "नवदंपति स्वागत", "शाही भोज"],
             schedule: [
-              { name: "अतिथि स्वागत एवं संगीत", time: "07:00 PM" },
-              { name: "नवदंपति मंच आगमन", time: "08:00 PM" },
-              { name: "प्रीतिभोज", time: "09:00 PM" }
+              { name: "अतिथि स्वागत एवं रिसेप्शन समारोह", time: "शाम 07:00 बजे से" },
+              { name: "आशीर्वाद एवं शाही प्रीतिभोज" }
             ],
             attire: "इंडिगो, पेस्टल एवं फॉर्मल परिधान",
             swatches: ["#192347", "#d99b9b", "#e6be6a"]
@@ -1604,7 +1670,7 @@
                           ${day.schedule.map(s => `
                             <li>
                               <span>${s.name}</span>
-                              <span>${s.time}</span>
+                              ${s.time ? `<span class="schedule-time-pill">${s.time}</span>` : ""}
                             </li>
                           `).join("")}
                         </ul>
@@ -1676,9 +1742,9 @@
     }
 
     // =========================================================
-    // LIVE COUNTDOWN TO 14 FEB 2027 (IST)
+    // LIVE COUNTDOWN TO 14 FEB 2027 (8:00 PM BARAAT / IST)
     // =========================================================
-    const TARGET_DATE = new Date("2027-02-14T19:00:00+05:30").getTime();
+    const TARGET_DATE = new Date("2027-02-14T20:00:00+05:30").getTime();
 
     function updateCountdown() {
       const now = Date.now();
@@ -1698,7 +1764,7 @@
     setInterval(updateCountdown, 1000);
 
     // =========================================================
-    // LANGUAGE SWITCHER & SUMMARY MODAL
+    // LANGUAGE SWITCHER & TECH × FASHION SUMMARY MODAL
     // =========================================================
     const langEnBtn = document.getElementById("langEnBtn");
     const langHiBtn = document.getElementById("langHiBtn");
@@ -1720,13 +1786,18 @@
     const summaryModal = document.getElementById("summaryModal");
     document.getElementById("summaryBtn").addEventListener("click", () => {
       const t = CONTENT[currentLang];
+      document.getElementById("modalTechTag").textContent = t.modalTechTag;
       document.getElementById("modalTitle").textContent = t.summaryTitle;
-      document.getElementById("modalBody").innerHTML = t.days.map(d => `
-        <div style="padding:14px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border-gold);">
-          <div style="font-size:0.78rem; color:var(--gold); font-weight:700;">${d.date} • ${d.weekday}</div>
-          <div style="font-family:'Cinzel',serif; font-size:1.1rem; color:#fff; margin:2px 0 6px;">${d.title}</div>
-          <div style="font-size:0.86rem; color:var(--ink-muted);">
-            ${d.schedule.map(s => `${s.name} (${s.time})`).join(" • ")}
+
+      document.getElementById("modalBody").innerHTML = t.days.map((d) => `
+        <div class="summary-row ${d.isWedding ? "is-wedding-pass" : ""}">
+          <div class="summary-date-pill">
+            <div>${d.shortDate}</div>
+            <div style="font-size:0.64rem; color:var(--ink-muted); font-weight:500;">${d.weekday.split("•")[0].trim()}</div>
+          </div>
+          <div>
+            <div class="summary-event-title">${d.title}</div>
+            ${d.summaryTime ? `<span class="summary-time-inline">${d.summaryTime}</span>` : ""}
           </div>
         </div>
       `).join("");
