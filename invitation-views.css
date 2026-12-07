@@ -1,0 +1,202 @@
+:root {
+  color-scheme: light;
+  --ink: #30221d;
+  --muted: #68584c;
+  --maroon: #7c2036;
+  --gold: #966b35;
+  --border: #d7c3a2;
+  --paper: #fffcf6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3eadc;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Tiro Devanagari Hindi', sans-serif;
+  line-height: 1.65;
+}
+h1, h2, h3 { font-family: 'Cinzel', 'Tiro Devanagari Hindi', serif; line-height: 1.3; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); color: var(--maroon); margin: 12px 0; }
+h2 { font-size: 1.35rem; color: var(--maroon); margin: 24px 0 16px; }
+h3 { font-size: 1.12rem; margin: 8px 0 12px; }
+p { margin: 10px 0; }
+a { color: var(--maroon); text-underline-offset: 3px; }
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--maroon);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid #197496; outline-offset: 3px; }
+.primary-button { background: var(--maroon); color: white; border-color: var(--maroon); }
+.view-toolbar {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.view-toolbar > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.view-toolbar > a { font-size: 0.85rem; flex-shrink: 0; }
+.pamphlet {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 6px double var(--border);
+  background: var(--paper);
+}
+.pamphlet-intro { text-align: center; padding-bottom: 20px; border-bottom: 2px solid var(--gold); }
+.invitation-kicker { color: var(--maroon); font-size: 0.82rem; letter-spacing: 0.12em; }
+.pamphlet-date { font-size: 1.15rem; font-weight: 700; }
+.pamphlet-intro > p { max-width: 700px; margin: 10px auto; }
+.parents-names { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 40px; font-size: 0.85rem; }
+.parents-names p { margin: 4px 0; }
+.parents-names strong { display: block; }
+.event-grid, .family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.event-grid.single-event { grid-template-columns: 1fr; }
+.ceremony-card, .family-card {
+  min-width: 0;
+  padding: 18px 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  break-inside: avoid;
+}
+.ceremony-date { color: var(--maroon); font-size: 0.82rem; font-weight: 700; margin-top: 0; }
+.ceremony-card > a { display: inline-block; padding: 8px 0; font-size: 0.85rem; font-weight: 700; }
+.event-details { margin: 12px 0; font-size: 0.86rem; }
+.event-details > div { margin: 10px 0; }
+.event-details dt { font-weight: 700; color: var(--maroon); }
+.event-details dd { margin: 2px 0 0; }
+.family-card h3 { text-align: center; font-size: 0.88rem; color: var(--maroon); margin: 0 0 18px; }
+.family-card .tree-node { background: #fffaf1; }
+.family-card .tree-node.is-parent { background: #f7ead8; }
+.family-card .tree-node.is-star { background: var(--maroon); color: white; border-color: var(--maroon); }
+.family-card .family-addr-pill { background: #f7ead8; }
+.directions { display: grid; gap: 8px; font-size: 0.87rem; }
+.directions a { padding: 6px 0; }
+.pamphlet-blessing { text-align: center; border-top: 1px solid var(--border); margin-top: 24px; padding-top: 16px; font-size: 0.88rem; }
+.pamphlet h2 { text-align: center; }
+.pamphlet .time-note { text-align: center; }
+.pamphlet .ceremony-card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; padding: 18px 0; }
+.pamphlet .event-details > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.pamphlet .event-details dd { margin: 0; }
+.single-event .ceremony-card { max-width: 650px; margin: auto; }
+.family-dedications { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: center; }
+.family-dedication { min-width: 0; font-size: 0.8rem; }
+.family-dedication h3 { color: var(--maroon); font-size: 1rem; margin-bottom: 4px; }
+.family-full-name { font-weight: 700; margin-top: 0; }
+.dedication-label { display: block; color: var(--gold); font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
+.pamphlet .directions { text-align: center; }
+body[data-view="all-events"] .event-grid { grid-template-columns: 1fr; gap: 0; }
+body[data-view="all-events"] .ceremony-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 20px; }
+body[data-view="all-events"] .ceremony-date { grid-row: 1 / 4; }
+body[data-view="all-events"] .ceremony-card > :not(.ceremony-date) { grid-column: 2; }
+.video-shell { max-width: 860px; padding: 0 20px 24px; margin: auto; text-align: center; }
+.video-shell video { display: block; width: min(100%, 450px); aspect-ratio: 9 / 16; margin: 24px auto; background: #30221d; border-radius: 12px; }
+.video-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
+#videoError { color: #a01828; }
+.time-note { font-size: 0.8rem; color: var(--muted); }
+.view-footer { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.view-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+.version-link { font-size: 0.8rem; }
+.version-link[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+.no-script { max-width: 760px; margin: 20px auto; padding: 20px; background: var(--paper); }
+.slideshow-shell { max-width: 1060px; margin: 0 auto; padding: 0 24px 24px; text-align: center; }
+.slideshow-help { color: var(--muted); font-size: 0.86rem; max-width: 760px; margin: 12px auto; }
+.slideshow-controls {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  background: #f3eadc;
+}
+.slideshow-stage { min-height: 420px; margin-top: 12px; }
+.slide {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: left;
+  animation: slideArrival 0.4s ease;
+}
+.slide > h2 { margin-top: 0; text-align: center; }
+.slide-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px; align-items: center; }
+.slide-image { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 12px; }
+.slide .family-card { max-width: 700px; margin: 16px auto 0; }
+.slide .parents-names { justify-content: flex-start; }
+.slide .ceremony-card { background: transparent; border: 0; padding: 0; }
+.slide .venue-summary { margin: 16px 0; padding: 12px 16px; background: white; border: 1px solid var(--border); border-radius: 10px; }
+.slide .venue-summary h3 { color: var(--maroon); }
+.slide-traits { text-align: center; font-size: 0.9rem; }
+#slideStatus { font-size: 0.85rem; font-weight: 600; }
+#slideshowProgress { width: min(440px, 100%); height: 8px; accent-color: var(--maroon); }
+#slideshowError { color: #a01828; font-size: 0.85rem; }
+@keyframes slideArrival { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 700px) {
+  .pamphlet { margin: 0 12px; padding: 20px 14px; }
+  .event-grid, .family-grid { grid-template-columns: 1fr; }
+  .slideshow-shell { padding: 0 12px 20px; }
+  .slide { padding: 18px 12px; }
+  .slide-layout { grid-template-columns: 1fr; gap: 16px; }
+  .slide-image { max-height: 340px; }
+  .slideshow-stage { min-height: 0; }
+  .view-toolbar { padding: 12px; gap: 8px; }
+  .view-toolbar > div { gap: 6px; }
+  .view-toolbar button { font-size: 0.75rem; padding: 8px 10px; }
+  .parents-names { gap: 12px; }
+  .family-dedications { grid-template-columns: 1fr; gap: 12px; }
+  body[data-view="all-events"] .ceremony-card { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { animation: none; }
+}
+@page { size: A4; margin: 10mm; }
+@media print {
+  body { background: white; font-size: 10pt; }
+  .view-toolbar, .view-footer, .slideshow-controls, .slideshow-help, #slideshowProgress { display: none; }
+  .pamphlet { margin: 0; padding: 0; max-width: none; border: 0; }
+  .pamphlet-intro { padding-bottom: 8px; }
+  .pamphlet-intro h1 { font-size: 28pt; margin: 6px 0; }
+  .pamphlet-intro > p { margin: 4px auto; }
+  .pamphlet-intro .invitation-kicker { display: inline; margin-right: 8px; }
+  .parents-names strong { display: inline; margin-right: 6px; }
+  .pamphlet h2 { font-size: 13pt; margin: 10px 0 6px; }
+  .pamphlet .time-note { margin: 4px 0; }
+  .pamphlet .event-grid, .family-dedications { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pamphlet .single-event { grid-template-columns: 1fr; }
+  .ceremony-card, .family-card { padding: 10px 8px; }
+  .pamphlet .ceremony-card { padding: 10px 0; }
+  .event-details { font-size: 10pt; margin: 6px 0; }
+  .event-details > div { margin: 5px 0; }
+  .ceremony-card h3 { font-size: 12pt; margin: 4px 0; }
+  .ceremony-date { font-size: 10pt; }
+  .ceremony-card > a { display: none; }
+  .family-card h3 { margin-bottom: 12px; }
+  .family-dedication { font-size: 10pt; }
+  .family-dedication h3 { font-size: 10pt; }
+  .family-dedication p { margin: 5px 0; }
+  .dedication-label { font-size: 9pt; margin-bottom: 2px; }
+  .family-dedications { break-inside: avoid; }
+  body[data-view="all-events"] .ceremony-card { display: grid; padding: 8px 0; }
+  body[data-view="all-events"] .event-details { margin: 2px 0; }
+  body[data-view="all-events"] .event-details > div { margin: 2px 0; }
+  body[data-view="all-events"] .family-section { break-before: page; }
+  .directions { font-size: 10pt; gap: 2px; }
+  .pamphlet-blessing { margin-top: 12px; padding-top: 8px; font-size: 10pt; }
+  .pamphlet-blessing p { margin: 4px 0; }
+  a { color: var(--ink); }
+}

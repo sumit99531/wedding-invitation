@@ -1,0 +1,88 @@
+.tree-diagram {
+  --family-gap: 24px;
+  --partner-gap: 14px;
+  display: grid;
+  gap: var(--family-gap);
+  width: 100%;
+  margin: 4px 0;
+}
+.tree-grandparents,
+.tree-parents {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--partner-gap) minmax(0, 1fr);
+}
+.tree-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
+}
+.tree-pair:last-child { grid-column: 3; }
+.tree-partner-line {
+  align-self: center;
+  height: 2px;
+  background: var(--family-line, #966b35);
+}
+.tree-pair::after,
+.tree-parents::after,
+.tree-children > .tree-node::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  background: var(--family-line, #966b35);
+  left: calc(50% - 1px);
+}
+.tree-pair::after {
+  top: 50%;
+  bottom: calc(-1 * var(--family-gap));
+}
+.tree-parents::after {
+  top: 50%;
+  bottom: calc(-0.5 * var(--family-gap));
+}
+.tree-children {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 6px;
+}
+.tree-children::before {
+  content: "";
+  position: absolute;
+  top: calc(-0.5 * var(--family-gap));
+  left: calc((100% - 12px) / 6);
+  right: calc((100% - 12px) / 6);
+  height: 2px;
+  background: var(--family-line, #966b35);
+}
+.tree-children > .tree-node::before {
+  top: calc(-0.5 * var(--family-gap));
+  height: calc(0.5 * var(--family-gap));
+}
+.tree-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 7px 4px;
+  border: 1px solid #d5bc96;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.tree-node .role-lbl {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.family-addr-pill {
+  margin-top: 12px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  text-align: center;
+}

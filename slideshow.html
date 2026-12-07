@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumit &amp; Anjali — Wedding Slideshow</title>
+  <meta name="description" content="Watch Sumit and Anjali's complete wedding invitation as a bilingual slideshow, with family trees, all five celebrations and optional bell chimes." />
+  <link rel="canonical" href="https://sumit99531.github.io/wedding-invitation/slideshow.html" />
+  <meta property="og:title" content="Sumit &amp; Anjali — Wedding Slideshow" />
+  <meta property="og:description" content="Our complete wedding invitation, one chapter at a time. 10–16 February 2027, Biharsharif." />
+  <meta property="og:image" content="https://sumit99531.github.io/wedding-invitation/images/invitation-preview.jpg" />
+  <meta property="og:url" content="https://sumit99531.github.io/wedding-invitation/slideshow.html" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="family-tree.css" />
+  <link rel="stylesheet" href="invitation-views.css" />
+  <script src="invitation-data.js" defer></script>
+  <script src="family-tree.js" defer></script>
+  <script src="invitation-views.js" defer></script>
+</head>
+<body data-view="slideshow">
+  <header class="view-toolbar">
+    <a href="index.html" id="homeLink">Full invitation</a>
+    <button type="button" id="viewLanguageBtn" lang="hi">हिन्दी</button>
+  </header>
+  <main class="slideshow-shell">
+    <h1 id="slideshowTitle">Sumit &amp; Anjali</h1>
+    <p class="slideshow-help" id="slideshowHelp">Press Play to watch the invitation, or browse at your own pace.</p>
+    <div class="slideshow-controls" role="group" aria-label="Slideshow controls" id="slideshowControls">
+      <button type="button" id="previousSlideBtn">Previous</button>
+      <button type="button" class="primary-button" id="playSlideshowBtn">Play</button>
+      <button type="button" id="nextSlideBtn">Next</button>
+      <button type="button" id="slideshowSoundBtn" aria-pressed="false" aria-describedby="soundHelp">Sound: off</button>
+    </div>
+    <div class="slideshow-stage" id="slideshowStage" aria-roledescription="carousel" aria-label="Wedding invitation"></div>
+    <p id="slideStatus" role="status" aria-live="polite"></p>
+    <progress id="slideshowProgress" value="1" max="10" aria-label="Slideshow progress"></progress>
+    <p class="slideshow-help" id="soundHelp">Optional bell chimes play only when you turn sound on.</p>
+    <p id="slideshowError" role="alert"></p>
+  </main>
+  <footer class="view-footer"><nav id="viewLinks" aria-label="Invitation versions"></nav></footer>
+  <noscript><p class="no-script">The slideshow needs JavaScript. <a href="index.html">Read the wedding invitation and schedule instead.</a></p></noscript>
+</body>
+</html>
