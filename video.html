@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumit &amp; Anjali — Invitation Film</title>
+  <meta name="description" content="Watch or download Sumit and Anjali's wedding invitation film in English or Hindi. All five celebrations, 10–16 February 2027." />
+  <link rel="canonical" href="https://sumit99531.github.io/wedding-invitation/video.html" />
+  <meta property="og:title" content="Sumit &amp; Anjali — Invitation Film" />
+  <meta property="og:description" content="Our wedding invitation as a downloadable film, in English and Hindi." />
+  <meta property="og:image" content="https://sumit99531.github.io/wedding-invitation/images/invitation-preview.jpg" />
+  <meta property="og:url" content="https://sumit99531.github.io/wedding-invitation/video.html" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="invitation-views.css" />
+  <script src="invitation-data.js" defer></script>
+  <script src="invitation-views.js" defer></script>
+</head>
+<body data-view="video">
+  <header class="view-toolbar">
+    <a href="index.html" id="homeLink">Full invitation</a>
+    <button type="button" id="viewLanguageBtn" lang="hi">हिन्दी</button>
+  </header>
+  <main class="video-shell">
+    <h1 id="videoTitle">Sumit &amp; Anjali — Invitation Film</h1>
+    <p id="videoHelp">Press Play to watch. This video has no audio.</p>
+    <video id="invitationVideo" controls playsinline preload="none" poster="images/invitation-preview.jpg" aria-label="Invitation film">
+      <source src="media/invitation-en.mp4" type="video/mp4" />
+      <a href="media/invitation-en.mp4">Download the invitation film</a>.
+    </video>
+    <p id="videoError" role="alert"></p>
+    <div class="video-actions">
+      <a id="videoDownload" href="media/invitation-en.mp4" download>Download MP4</a>
+      <a id="videoSchedule" href="all-events.html">All-events pamphlet</a>
+    </div>
+  </main>
+  <footer class="view-footer"><nav id="viewLinks" aria-label="Invitation versions"></nav></footer>
+  <noscript><p class="no-script">Watch the English video above or <a href="media/invitation-hi.mp4">download the Hindi video</a>. <a href="all-events.html">Read the schedule</a>.</p></noscript>
+</body>
+</html>
