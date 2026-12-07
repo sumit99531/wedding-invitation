@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -522,134 +523,6 @@
       .welcome-top-diya-right { right: 12px; top: 54px; width: 48px; height: 44px; }
       .welcome-bottom-kalash-left { left: 12px; bottom: 14px; width: 46px; height: 56px; }
       .welcome-bottom-kalash-right { right: 12px; bottom: 14px; width: 46px; height: 56px; }
-    }
-
-    .sacred-arch-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .flame {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: flicker 1.3s ease-in-out infinite alternate;
-    }
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-2.5deg); }
-      50% { transform: scale(1.08, 0.94) rotate(2.5deg); }
-      100% { transform: scale(0.97, 1.06) rotate(-1deg); }
-    }
-
-    .top-toran-svg {
-      width: 100%;
-      height: 68px;
-      z-index: 5;
-      pointer-events: none;
-      flex-shrink: 0;
-    }
-
-    .bell-sway {
-      transform-box: fill-box;
-      transform-origin: top center;
-      animation: sway 3.4s ease-in-out infinite alternate;
-    }
-    .bell-sway:nth-child(even) { animation-delay: -1.7s; }
-    @keyframes sway {
-      from { transform: rotate(-4deg); }
-      to { transform: rotate(4deg); }
-    }
-
-    /* Centerpiece Mandala + Ganesha Medallion */
-    .lotus-sanctum {
-      position: relative;
-      width: min(310px, 74vw);
-      height: min(310px, 74vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 6;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-      flex-shrink: 0;
-    }
-
-    .lotus-overlay.is-bloomed .lotus-sanctum {
-      transform: scale(2.4) rotate(45deg);
-    }
-
-    /* Rotating Om Mandala Ring (from attached vecteezy_om-hindu-indian-symbol-with-mandala_14745175.svg) */
-    .om-mandala-ring {
-      position: absolute;
-      inset: -16px;
-      animation: spinCW 54s linear infinite;
-      opacity: 0.92;
-    }
-
-    .lotus-ring-inner {
-      position: absolute;
-      inset: 14px;
-      animation: spinCCW 36s linear infinite;
-    }
-
-    @keyframes spinCW { to { transform: rotate(360deg); } }
-    @keyframes spinCCW { to { transform: rotate(-360deg); } }
-
-    .ganesha-medallion {
-      position: relative;
-      z-index: 8;
-      width: 184px;
-      height: 184px;
-      border-radius: 50%;
-      border: 3px solid #f7dc94;
-      background: radial-gradient(circle at 50% 42%, #2b1812 0%, #140906 85%);
-      box-shadow:
-        0 0 0 7px rgba(240, 207, 130, 0.22),
-        0 0 42px rgba(255, 198, 88, 0.5),
-        0 18px 38px rgba(0, 0, 0, 0.75);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .monogram-pill {
-      position: absolute;
-      bottom: 28px;
-      z-index: 10;
-      padding: 4px 16px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #8f182e, #4d0918);
-      border: 1.5px solid #f7dc94;
-      font-family: 'Cinzel', serif;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #fff8e8;
-      letter-spacing: 0.14em;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Corner Kalash & Blue Diya Badges on Welcome Sanctum */
-    .welcome-corner-left {
-      position: absolute;
-      left: 16px;
-      bottom: 18px;
-      width: 56px;
-      height: 68px;
-      z-index: 7;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
-    }
-
-    .welcome-corner-right {
-      position: absolute;
-      right: 16px;
-      bottom: 20px;
-      width: 66px;
-      height: 58px;
-      z-index: 7;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
     }
 
     .mote {
@@ -1620,16 +1493,16 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 14px;
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-card {
       background: var(--surface-elevated);
-      border: 1.5px solid var(--border-gold);
+      border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
       max-width: 620px;
       width: 100%;
-      padding: 28px;
+      padding: 18px 18px;
       color: var(--text-primary);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
     }
@@ -2194,11 +2067,14 @@
   <!-- AT-A-GLANCE SUMMARY MODAL -->
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 style="font-family:'Cinzel',serif; color:var(--accent-gold);" id="modalTitle">At-a-Glance Schedule</h3>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+        <div>
+          <span style="font-size:0.72rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-crimson); display:block;" id="modalCoupleName">Sumit &amp; Anjali</span>
+          <h3 style="font-family:'Cinzel',serif; color:var(--accent-gold); font-size:1.25rem;" id="modalTitle">At-a-Glance Schedule</h3>
+        </div>
         <button class="pill-btn" id="closeSummaryBtn" type="button">✕ Close</button>
       </div>
-      <div id="modalBody" style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem;"></div>
+      <div id="modalBody" style="display:flex; flex-direction:column; gap:7px; font-size:0.86rem;"></div>
     </div>
   </div>
 
@@ -2212,8 +2088,8 @@
     const CEREMONY_ART_THEME = {
       "anime-couture-cover.png": { bg1: "#4a0d1d", bg2: "#141a30", accent: "#f7dc94", symbol: "S ♥ A", sub: "14 • 02 • 2027" },
       "anime-couture-tilak.png": { bg1: "#6e1426", bg2: "#2b0a14", accent: "#f59e0b", symbol: "🪔 तिलक 🪔", sub: "10 FEB 2027" },
-      "anime-couture-marwa.png": { bg1: "#92400e", bg2: "#451a03", accent: "#fde047", symbol: "🌼 हल्दी 🌼", sub: "12 FEB 2027" },
-      "anime-couture-sangeet.png": { bg1: "#064e3b", bg2: "#022c22", accent: "#6ee7b7", symbol: "🌿 मेहंदी 🎶", sub: "13 FEB 2027" },
+      "anime-couture-marwa.png": { bg1: "#92400e", bg2: "#451a03", accent: "#fde047", symbol: "🌿 मंडप 🌿", sub: "12 FEB 2027" },
+      "anime-couture-sangeet.png": { bg1: "#064e3b", bg2: "#022c22", accent: "#6ee7b7", symbol: "💛 मेहंदी • हल्दी 🎶", sub: "13 FEB 2027" },
       "anime-couture-shaadi.png": { bg1: "#7f1d1d", bg2: "#2e0812", accent: "#f7dc94", symbol: "💍 शुभ विवाह 💍", sub: "14 FEB 2027" },
       "anime-couture-reception.png": { bg1: "#1e1b4b", bg2: "#0f172a", accent: "#e6be6a", symbol: "✨ प्रीतिभोज ✨", sub: "16 FEB 2027" }
     };
@@ -2357,14 +2233,14 @@
           {
             id: "tilak",
             date: "Wed, 10 Feb 2027",
-            time: "",
+            time: "6:00 PM onwards",
             title: "Tilak & Lagan Ceremony",
             venue: "Groom's House, Choudhary Colony, Nai Sarai, Biharsharif",
             mapUrl: MAP_GROOM_HOME,
             image: "images/anime-couture-tilak.png",
             filename: "anime-couture-tilak.png",
             attire: "Traditional Kurta-Pajama / Saree",
-            ritualNote: "Auspicious Tilak blessings, family welcome, and ceremonial gifting marking the formal beginning of wedding festivities.",
+            ritualNote: "Auspicious Tilak blessings from 6:00 PM onwards, family welcome, and ceremonial gifting marking the formal beginning of wedding festivities.",
             blessEmojis: ["🪔", "🌼", "🙏", "✨", "🏵️"],
             icsStart: "20270210T180000",
             icsEnd: "20270210T220000"
@@ -2372,38 +2248,38 @@
           {
             id: "mandap",
             date: "Fri, 12 Feb 2027",
-            time: "",
-            title: "Mandap & Haldi",
+            time: "6:00 PM onwards",
+            title: "Mandap & Matkor",
             venue: "Groom's House, Choudhary Colony, Nai Sarai, Biharsharif",
             mapUrl: MAP_GROOM_HOME,
             image: "images/anime-couture-marwa.png",
             filename: "anime-couture-marwa.png",
-            attire: "Marigold Yellow & Festive Ethnic",
-            ritualNote: "Sacred Mandap installation, turmeric blessings, folk wedding songs, and joyful family celebrations.",
-            blessEmojis: ["💛", "🌼", "🌻", "✨", "🌿"],
-            icsStart: "20270212T160000",
-            icsEnd: "20270212T210000"
+            attire: "Festive Yellow & Traditional Ethnic",
+            ritualNote: "Sacred Mandap installation and traditional Matkor rituals from 6:00 PM onwards with folk wedding songs and family blessings.",
+            blessEmojis: ["🌿", "🌼", "🪔", "✨", "🏵️"],
+            icsStart: "20270212T180000",
+            icsEnd: "20270212T220000"
           },
           {
             id: "mehendi",
             date: "Sat, 13 Feb 2027",
             time: "10:00 AM onwards",
-            title: "Mehendi, Matkor & Sangeet",
+            title: "Mehendi, Haldi, Sangeet & Engagement",
             venue: "Sri Ram Farmhouse, Biharsharif",
             mapUrl: MAP_FARMHOUSE,
             image: "images/anime-couture-sangeet.png",
             filename: "anime-couture-sangeet.png",
-            attire: "Emerald Green / Indo-Western Festive",
-            ritualNote: "Matkor rituals starting at 10:00 AM followed by intricate bridal henna, musical performances, and family dance night.",
-            blessEmojis: ["🌿", "🎶", "💃", "💚", "✨"],
+            attire: "Marigold Yellow / Emerald Green Festive",
+            ritualNote: "A full day of festivities starting at 10:00 AM onwards with joyful Haldi, intricate bridal Mehendi, ring exchange Engagement, and Sangeet dance night.",
+            blessEmojis: ["💛", "🌿", "💍", "🎶", "💃"],
             icsStart: "20270213T100000",
             icsEnd: "20270213T230000"
           },
           {
-            id: "shadi",
+            id: "shaadi",
             date: "Sun, 14 Feb 2027",
             time: "Baraat: 8:00 PM • Wedding: Midnight",
-            title: "The Royal Varmala & Shadi",
+            title: "The Royal Varmala & Shaadi",
             venue: "Baraat from Groom's House (Choudhary Colony, Nai Sarai) → Sri Ram Farmhouse, Biharsharif",
             mapUrl: MAP_FARMHOUSE,
             image: "images/anime-couture-shaadi.png",
@@ -2440,12 +2316,12 @@
         venues: [
           {
             title: "🏠 Groom's House (10, 12 & 16 Feb)",
-            body: "Choudhary Colony, Nai Sarai, Biharsharif, Nalanda — Hosting Tilak & Lagan (10 Feb), Mandap & Haldi (12 Feb), Baraat Departure (14 Feb), and Reception near Groom's House (16 Feb).",
+            body: "Choudhary Colony, Nai Sarai, Biharsharif, Nalanda — Hosting Tilak & Lagan (10 Feb), Mandap & Matkor (12 Feb), Baraat Departure (14 Feb), and Reception near Groom's House (16 Feb).",
             mapUrl: MAP_GROOM_HOME
           },
           {
             title: "🏛️ Sri Ram Farmhouse (13 & 14 Feb)",
-            body: "Sri Ram Farmhouse, Biharsharif — Hosting Mehendi, Matkor & Sangeet (13 Feb) and The Royal Varmala & Shadi (14 Feb).",
+            body: "Sri Ram Farmhouse, Biharsharif — Hosting Mehendi, Haldi, Sangeet & Engagement (13 Feb) and The Royal Varmala & Shaadi (14 Feb).",
             mapUrl: MAP_FARMHOUSE
           },
           {
@@ -2458,6 +2334,7 @@
         blessDesc: "Your presence and warm blessings are the greatest gift as Sumit & Anjali begin their new journey together.",
         footerLine1: "With warm regards from the Families of <strong>Shrawan Prasad</strong> &amp; <strong>Jitendra Kumar</strong>",
         footerLine2: "Sumit & Anjali • 14 February 2027 • Biharsharif, Nalanda",
+        modalCoupleName: "Sumit & Anjali • 14 Feb 2027",
         modalTitle: "At-a-Glance Schedule"
       },
       hi: {
@@ -2555,14 +2432,14 @@
           {
             id: "tilak",
             date: "बुधवार, 10 फरवरी 2027",
-            time: "",
+            time: "संध्या 6:00 बजे से",
             title: "तिलक एवं लगन समारोह",
             venue: "वर निवास, चौधरी कॉलोनी, नई सराय, बिहारशरीफ",
             mapUrl: MAP_GROOM_HOME,
             image: "images/anime-couture-tilak.png",
             filename: "anime-couture-tilak.png",
             attire: "पारंपरिक कुर्ता-पायजामा / साड़ी",
-            ritualNote: "शुभ तिलक आशीर्वाद, पारिवारिक स्वागत और मांगलिक शगुन के साथ विवाह उत्सव का शुभारंभ।",
+            ritualNote: "संध्या 6:00 बजे से शुभ तिलक आशीर्वाद, पारिवारिक स्वागत और मांगलिक शगुन के साथ विवाह उत्सव का शुभारंभ।",
             blessEmojis: ["🪔", "🌼", "🙏", "✨", "🏵️"],
             icsStart: "20270210T180000",
             icsEnd: "20270210T220000"
@@ -2570,35 +2447,35 @@
           {
             id: "mandap",
             date: "शुक्रवार, 12 फरवरी 2027",
-            time: "",
-            title: "मंडप एवं हल्दी",
+            time: "संध्या 6:00 बजे से",
+            title: "मंडप एवं मटकोर",
             venue: "वर निवास, चौधरी कॉलोनी, नई सराय, बिहारशरीफ",
             mapUrl: MAP_GROOM_HOME,
             image: "images/anime-couture-marwa.png",
             filename: "anime-couture-marwa.png",
-            attire: "पीत वस्त्र (पीला) एवं पारंपरिक परिधान",
-            ritualNote: "पावन मंडप स्थापना, मंगल हल्दी लेपन, लोक गीत और पारिवारिक हर्षोल्लास।",
-            blessEmojis: ["💛", "🌼", "🌻", "✨", "🌿"],
-            icsStart: "20270212T160000",
-            icsEnd: "20270212T210000"
+            attire: "पीत वस्त्र एवं पारंपरिक परिधान",
+            ritualNote: "संध्या 6:00 बजे से पावन मंडप स्थापना, पारंपरिक मटकोर पूजन, लोक गीत और पारिवारिक हर्षोल्लास।",
+            blessEmojis: ["🌿", "🌼", "🪔", "✨", "🏵️"],
+            icsStart: "20270212T180000",
+            icsEnd: "20270212T220000"
           },
           {
             id: "mehendi",
             date: "शनिवार, 13 फरवरी 2027",
             time: "प्रातः 10:00 बजे से",
-            title: "मेहंदी, मटकोर एवं संगीत",
+            title: "मेहंदी, हल्दी, संगीत एवं सगाई",
             venue: "श्री राम फार्महाउस, बिहारशरीफ",
             mapUrl: MAP_FARMHOUSE,
             image: "images/anime-couture-sangeet.png",
             filename: "anime-couture-sangeet.png",
-            attire: "हरा (मेहंदी) / उत्सवी परिधान",
-            ritualNote: "प्रातः 10:00 बजे से मटकोर पूजन, वधू मेहंदी रस्म, सुमधुर संगीत संध्या और पारिवारिक नृत्य उत्सव।",
-            blessEmojis: ["🌿", "🎶", "💃", "💚", "✨"],
+            attire: "पीला / हरा उत्सवी परिधान",
+            ritualNote: "प्रातः 10:00 बजे से मंगल हल्दी लेपन, वधू मेहंदी रस्म, सगाई एवं सुमधुर संगीत-नृत्य संध्या।",
+            blessEmojis: ["💛", "🌿", "💍", "🎶", "💃"],
             icsStart: "20270213T100000",
             icsEnd: "20270213T230000"
           },
           {
-            id: "shadi",
+            id: "shaadi",
             date: "रविवार, 14 फरवरी 2027",
             time: "बारात: रात्रि 8:00 बजे • शुभ विवाह: मध्यरात्रि",
             title: "शाही वरमाला एवं शुभ विवाह",
@@ -2638,12 +2515,12 @@
         venues: [
           {
             title: "🏠 वर निवास (10, 12 एवं 16 फरवरी)",
-            body: "चौधरी कॉलोनी, नई सराय, बिहारशरीफ, नालंदा — तिलक एवं लगन (10 फरवरी), मंडप एवं हल्दी (12 फरवरी), बारात प्रस्थान (14 फरवरी) तथा प्रीतिभोज (16 फरवरी)।",
+            body: "चौधरी कॉलोनी, नई सराय, बिहारशरीफ, नालंदा — तिलक एवं लगन (10 फरवरी), मंडप एवं मटकोर (12 फरवरी), बारात प्रस्थान (14 फरवरी) तथा प्रीतिभोज (16 फरवरी)।",
             mapUrl: MAP_GROOM_HOME
           },
           {
             title: "🏛️ श्री राम फार्महाउस (13 एवं 14 फरवरी)",
-            body: "श्री राम फार्महाउस, बिहारशरीफ — मेहंदी, मटकोर एवं संगीत (13 फरवरी) तथा शाही वरमाला एवं शुभ विवाह (14 फरवरी)।",
+            body: "श्री राम फार्महाउस, बिहारशरीफ — मेहंदी, हल्दी, संगीत एवं सगाई (13 फरवरी) तथा शाही वरमाला एवं शुभ विवाह (14 फरवरी)।",
             mapUrl: MAP_FARMHOUSE
           },
           {
@@ -2656,6 +2533,7 @@
         blessDesc: "सुमित एवं अंजलि के नए जीवन की शुरुआत पर आपकी उपस्थिति और स्नेहपूर्ण आशीर्वाद ही हमारा सबसे बड़ा उपहार है।",
         footerLine1: "<strong>श्रवण प्रसाद</strong> एवं <strong>जितेंद्र कुमार</strong> परिवार की ओर से सादर स्नेह सहित",
         footerLine2: "सुमित एवं अंजलि • 14 फरवरी 2027 • बिहारशरीफ, नालंदा",
+        modalCoupleName: "सुमित एवं अंजलि • 14 फरवरी 2027",
         modalTitle: "कार्यक्रम एक नज़र में"
       }
     };
@@ -3109,13 +2987,14 @@
       document.getElementById("footerLine1").innerHTML = t.footerLine1;
       document.getElementById("footerLine2").textContent = t.footerLine2;
 
-      // Summary Modal
+      // Summary Modal (with Bride & Groom names + slim borders/padding for extra room)
+      document.getElementById("modalCoupleName").textContent = t.modalCoupleName;
       document.getElementById("modalTitle").textContent = t.modalTitle;
       document.getElementById("modalBody").innerHTML = t.events.map(ev => `
-        <div style="padding:12px 14px; border-radius:12px; background:var(--surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div style="padding:8px 11px; border-radius:10px; background:var(--surface); border:0.5px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; line-height:1.4;">
           <div>
             <strong style="color:var(--accent-gold);">${ev.date}</strong> • <strong>${ev.title}</strong>
-            <div style="font-size:0.82rem; color:var(--text-secondary);">${ev.time ? `🕒 ${ev.time} • ` : ""}📍 <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-crimson); font-weight:700;">${ev.venue} ↗</a></div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">${ev.time ? `🕒 ${ev.time} • ` : ""}📍 <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-crimson); font-weight:700;">${ev.venue} ↗</a></div>
           </div>
         </div>
       `).join("");
