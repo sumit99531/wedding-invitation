@@ -39,7 +39,7 @@
         <div><dt>${t.venueLabel}</dt><dd>${event.venue}</dd></div>
         <div><dt>${t.attireLabel}</dt><dd>${event.attire}</dd></div>
       </dl>
-      <a href="${event.mapUrl}" target="_blank" rel="noopener noreferrer">${t.openMapBtn} ↗</a>
+      ${detailed ? `<a href="${event.mapUrl}" target="_blank" rel="noopener noreferrer">${t.openMapBtn} ↗</a>` : ""}
     </article>`;
   }
 
@@ -50,7 +50,7 @@
     const families = ["groom", "bride"].map(person => getInvitationFamily(person, language));
     document.getElementById("invitationContent").innerHTML = `
       <header class="pamphlet-intro">
-        <img class="wedding-canopy" src="images/wedding-canopy.svg" width="1000" height="260" alt="" aria-hidden="true" />
+        <img class="wedding-canopy" src="images/wedding-canopy.svg?v=2" width="1000" height="260" alt="" aria-hidden="true" />
         <p class="invitation-kicker">॥ ॐ श्री गणेशाय नमः ॥</p>
         <p class="invitation-kicker">${labels.invitation}</p>
         <h1>${t.lotusCoupleTitle}</h1>
@@ -74,10 +74,10 @@
           </article>`).join("")}</div>
       </section>
       <section>
-        <h2>${t.venueTitle}</h2>
-        <div class="directions">
-          <a href="${MAP_GROOM_HOME}" target="_blank" rel="noopener noreferrer">${labels.groomHome} — ${t.groomBack.address} ↗</a>
-          <a href="${MAP_FARMHOUSE}" target="_blank" rel="noopener noreferrer">${labels.farmhouse} ↗</a>
+        <h2>${labels.locations}</h2>
+        <div class="venue-locations">
+          <p><strong>${labels.groomHome}</strong> — ${t.groomBack.address.replace(/^📍\s*/, "")}</p>
+          <p><strong>${labels.farmhouse}</strong></p>
         </div>
       </section>
       <footer class="pamphlet-blessing"><p>${t.blessDesc}</p><p>${t.footerLine1}</p></footer>`;
@@ -86,13 +86,13 @@
 
   function renderVideo(t, labels) {
     const player = document.getElementById("invitationVideo");
-    const source = `media/invitation-${language}.mp4?v=2`;
+    const source = `media/invitation-${language}.mp4?v=3`;
     document.getElementById("videoTitle").textContent = `${t.lotusCoupleTitle} — ${labels.video}`;
     document.getElementById("videoHelp").textContent = labels.videoHelp;
     document.getElementById("videoError").textContent = "";
     player.setAttribute("aria-label", labels.video);
     player.pause();
-    player.poster = `images/invitation-film-${language}.webp`;
+    player.poster = `images/invitation-film-${language}.webp?v=3`;
     player.src = source;
     player.load();
     const download = document.getElementById("videoDownload");
