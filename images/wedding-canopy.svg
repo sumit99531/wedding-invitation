@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 260" fill="none">
+  <defs>
+    <linearGradient id="silk" x2="0" y2="1">
+      <stop stop-color="#59152c"/>
+      <stop offset="1" stop-color="#a43c50"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#fff8eb" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flower">
+      <path d="M0-12 5-7 11-7 11 0 14 5 8 10 5 15 0 11-7 14-10 7-14 3-9-3-9-10-3-9Z" fill="#e69a27"/>
+      <circle r="8" fill="#f3b63d"/>
+      <circle r="4" fill="#c96d28"/>
+    </g>
+    <g id="leaf" fill="#66704b">
+      <path d="M0 0Q-16 5-9 24Q4 14 0 0Z"/>
+      <path d="M1 0Q17 5 10 24Q-3 14 1 0Z"/>
+    </g>
+    <g id="side">
+      <path d="M0 0H330Q250 47 155 66Q85 120 0 210Z" fill="url(#silk)"/>
+      <path d="M0 0Q74 104 96 233L46 251Q35 117 0 83Z" fill="#8e2944"/>
+      <path d="M0 4Q64 94 76 239M0 13Q39 95 56 246" stroke="#d4aa61" stroke-width="3"/>
+      <path d="M10 20Q148 102 322 13" stroke="#e5c783" stroke-width="4"/>
+      <path d="M15 27Q146 108 303 28" stroke="#b88b4c" stroke-width="2"/>
+      <path d="M123 39Q117 91 120 132M177 38V97M236 24V69" stroke="#a57b43" stroke-width="2"/>
+      <use xlink:href="#flower" x="120" y="93"/>
+      <use xlink:href="#flower" x="120" y="115"/>
+      <use xlink:href="#flower" x="120" y="137"/>
+      <use xlink:href="#leaf" x="120" y="151"/>
+      <use xlink:href="#flower" x="177" y="75"/>
+      <use xlink:href="#flower" x="177" y="97"/>
+      <use xlink:href="#leaf" x="177" y="112"/>
+      <use xlink:href="#flower" x="236" y="61"/>
+      <use xlink:href="#flower" x="236" y="83"/>
+    </g>
+  </defs>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(1000) scale(-1 1)"/>
+  <path d="M250 6Q500 123 750 6" stroke="#a57b43" stroke-width="3"/>
+  <g>
+    <use xlink:href="#flower" x="281" y="20"/>
+    <use xlink:href="#flower" x="318" y="34"/>
+    <use xlink:href="#flower" x="357" y="46"/>
+    <use xlink:href="#flower" x="398" y="56"/>
+    <use xlink:href="#flower" x="440" y="63"/>
+    <use xlink:href="#flower" x="483" y="66"/>
+    <use xlink:href="#flower" x="526" y="66"/>
+    <use xlink:href="#flower" x="569" y="62"/>
+    <use xlink:href="#flower" x="611" y="54"/>
+    <use xlink:href="#flower" x="652" y="43"/>
+    <use xlink:href="#flower" x="691" y="30"/>
+    <use xlink:href="#flower" x="728" y="15"/>
+  </g>
+  <circle cx="500" cy="155" r="104" fill="url(#halo)"/>
+  <circle cx="500" cy="155" r="82" fill="#fff8eb" stroke="#cda55d"/>
+  <circle cx="500" cy="155" r="76" stroke="#dcc28b" stroke-dasharray="2 7"/>
+  <g transform="translate(500 156) scale(.73)" stroke="#98334a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-23-31C-60-72-95-42-76-9C-64 14-39 17-22-5M23-31C60-72 95-42 76-9C67 8 51 18 34 8"/>
+    <path d="M-24-34C-36-80 36-80 24-34M-25-57-15-85 0-98 15-85 25-57Z" fill="#f4dc9e"/>
+    <path d="M-12-75H12M-19-60H19M-16-30C-31-10-10 6-7 24C-4 49 37 52 42 25C46 6 22 3 21 20"/>
+    <path d="M24-31Q34-15 28-4M-32 19Q-67 31-63 63M37 27Q71 34 65 65M-24 34C-59 92 44 100 35 58M-55 71Q-26 94 0 82Q29 97 58 75"/>
+    <path d="M-15-13H-8M12-13H19M-3-37H3M0-33V-25" stroke-width="5"/>
+    <path d="M-72 49-63 39-55 50M58 48 65 39 73 49" stroke="#b88b4c"/>
+  </g>
+  <path d="M461 238Q478 226 500 244Q522 226 539 238M479 239 500 254 521 239" stroke="#b58a4d" stroke-width="2"/>
+</svg>
