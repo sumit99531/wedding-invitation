@@ -1,16 +1,7 @@
 (() => {
   const view = document.body.dataset.view;
-  const isSlideshow = view === "slideshow";
   const isVideo = view === "video";
   let language = "en";
-  let slides = [];
-  let slideIndex = 0;
-  let playing = false;
-  let slideTimer;
-  let soundOn = false;
-  let audioError = false;
-  let audioContext;
-  let masterGain;
   const languageButton = document.getElementById("viewLanguageBtn");
 
   function parentNames(t) {
@@ -20,26 +11,16 @@
     </div>`;
   }
 
-  function familyCard(t, person) {
-    const family = person === "groom" ? t.groomBack : t.brideBack;
-    return `<article class="family-card" data-person="${person}">
-      <h3>${family.tag}</h3>
-      ${renderFamilyTree(family, person)}
-    </article>`;
-  }
-
-  function eventCard(event, t, detailed = false) {
+  function eventCard(event, t) {
     return `<article class="ceremony-card" data-event-id="${event.id}">
-      ${detailed ? "" : `<img class="ceremony-illustration" src="${event.image}" width="768" height="768" loading="lazy" alt="" />`}
+      <img class="ceremony-illustration" src="${event.image}" width="768" height="768" loading="lazy" alt="" />
       <p class="ceremony-date">${event.date}</p>
       <h3>${event.title}</h3>
-      ${detailed ? `<p>${event.ritualNote}</p>` : ""}
       <dl class="event-details">
         <div><dt>${t.timeLabel}</dt><dd>${event.time}</dd></div>
         <div><dt>${t.venueLabel}</dt><dd>${event.venue}</dd></div>
         <div><dt>${t.attireLabel}</dt><dd>${event.attire}</dd></div>
       </dl>
-      ${detailed ? `<a href="${event.mapUrl}" target="_blank" rel="noopener noreferrer">${t.openMapBtn} ↗</a>` : ""}
     </article>`;
   }
 
@@ -146,135 +127,11 @@
     document.getElementById("videoSchedule").textContent = labels.allEvents;
   }
 
-  function buildSlides(t, labels) {
-    return [
-      {
-        id: "welcome",
-        title: t.lotusCoupleTitle,
-        html: `<div class="slide-layout">
-          <img class="slide-image" src="images/anime-couture-cover.webp" width="768" height="1145" alt="${t.lotusCoupleTitle}" />
-          <div><p class="invitation-kicker">॥ ॐ श्री गणेशाय नमः ॥</p><p>${t.lotusSubMantra}</p><h2>${t.lotusCoupleTitle}</h2>
-            <p><strong>${t.heroDateBanner}</strong></p><p>${t.heroSubtitle}</p>${parentNames(t)}</div>
-        </div>`
-      },
-      {
-        id: "groom",
-        title: t.groomRole,
-        html: `<h2>${t.groomRole}</h2><p class="slide-traits">${t.groomTraits.join(" · ")}</p>${familyCard(t, "groom")}`
-      },
-      {
-        id: "bride",
-        title: t.brideRole,
-        html: `<h2>${t.brideRole}</h2><p class="slide-traits">${t.brideTraits.join(" · ")}</p>${familyCard(t, "bride")}`
-      },
-      ...t.events.map(event => ({
-        id: event.id,
-        title: event.title,
-        html: `<div class="slide-layout">
-          <img class="slide-image" src="${event.image}" width="768" height="768" decoding="async" alt="${event.title}" />
-          <div><h2>${event.date}</h2>${eventCard(event, t, true)}<p class="time-note">${labels.times}</p></div>
-        </div>`
-      })),
-      {
-        id: "venues",
-        title: t.venueTitle,
-        html: `<h2>${t.venueTitle}</h2><p>${t.venueDesc}</p>${t.venues.map(venue => `
-          <section class="venue-summary"><h3>${venue.title}</h3><p>${venue.body}</p>
-            ${venue.mapUrl ? `<a href="${venue.mapUrl}" target="_blank" rel="noopener noreferrer">${t.openMapBtn} ↗</a>` : ""}
-          </section>`).join("")}`
-      },
-      {
-        id: "blessings",
-        title: t.blessTitle,
-        html: `<h2>${t.blessTitle}</h2><p>${t.blessDesc}</p><p>${t.footerLine1}</p><p>${t.footerLine2}</p>
-          <a href="index.html">${labels.full}</a>`
-      }
-    ];
-  }
-
-  function updateControls() {
-    const labels = INVITATION_LABELS[language];
-    const previous = document.getElementById("previousSlideBtn");
-    const next = document.getElementById("nextSlideBtn");
-    const play = document.getElementById("playSlideshowBtn");
-    const sound = document.getElementById("slideshowSoundBtn");
-    previous.textContent = labels.previous;
-    previous.disabled = slideIndex === 0;
-    next.textContent = labels.next;
-    next.disabled = slideIndex === slides.length - 1;
-    play.textContent = playing ? labels.pause : slideIndex === slides.length - 1 ? labels.replay : labels.play;
-    play.setAttribute("aria-pressed", String(playing));
-    sound.textContent = soundOn ? labels.soundOn : labels.soundOff;
-    sound.setAttribute("aria-pressed", String(soundOn));
-    document.getElementById("slideshowError").textContent = audioError ? labels.soundError : "";
-  }
-
-  function pauseSlideshow() {
-    playing = false;
-    clearTimeout(slideTimer);
-    updateControls();
-  }
-
-  function queueNextSlide() {
-    clearTimeout(slideTimer);
-    if (!playing) return;
-    const words = document.getElementById("slideshowStage").textContent.trim().split(/\s+/).length;
-    slideTimer = setTimeout(() => showSlide(slideIndex + 1, true), Math.max(10000, Math.ceil(words / 3) * 1000));
-  }
-
-  function showSlide(index, chime = false) {
-    slideIndex = index;
-    const slide = slides[slideIndex];
-    const labels = INVITATION_LABELS[language];
-    document.getElementById("slideshowStage").innerHTML = `<section class="slide" data-slide-id="${slide.id}" aria-label="${slide.title}">${slide.html}</section>`;
-    document.getElementById("slideStatus").textContent = `${labels.slide} ${slideIndex + 1} ${labels.of} ${slides.length} — ${slide.title}`;
-    const progress = document.getElementById("slideshowProgress");
-    progress.value = slideIndex + 1;
-    progress.max = slides.length;
-    if (slideIndex === slides.length - 1) playing = false;
-    updateControls();
-    queueNextSlide();
-    if (chime) void playChime();
-  }
-
-  async function playChime() {
-    if (!soundOn) return;
-    try {
-      const AudioContextType = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextType) throw new Error("Web Audio is not supported.");
-      if (!audioContext || audioContext.state === "closed") {
-        audioContext = new AudioContextType();
-        masterGain = audioContext.createGain();
-        masterGain.connect(audioContext.destination);
-      }
-      if (audioContext.state === "suspended") await audioContext.resume();
-      if (!soundOn) return;
-      const now = audioContext.currentTime;
-      masterGain.gain.setValueAtTime(1, now);
-      [660, 990, 1320].forEach((frequency, index) => {
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        oscillator.frequency.setValueAtTime(frequency, now);
-        gain.gain.setValueAtTime(0.055 / (index + 1), now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-        oscillator.connect(gain);
-        gain.connect(masterGain);
-        oscillator.start(now);
-        oscillator.stop(now + 1.45);
-      });
-    } catch (error) {
-      console.warn("Slideshow sound could not be enabled.", error);
-      soundOn = false;
-      audioError = true;
-      updateControls();
-    }
-  }
-
   function render() {
     const t = CONTENT[language];
     const labels = INVITATION_LABELS[language];
     document.documentElement.lang = language;
-    document.title = `${t.lotusCoupleTitle} — ${isSlideshow ? labels.slideshow : isVideo ? labels.video : view === "all-events" ? labels.allEventsDate : view === "two-day" ? labels.twoDayDate : labels.weddingDayDate}`;
+    document.title = `${t.lotusCoupleTitle} — ${isVideo ? labels.video : view === "all-events" ? labels.allEventsDate : view === "two-day" ? labels.twoDayDate : labels.weddingDayDate}`;
     languageButton.textContent = language === "en" ? "हिन्दी" : "English";
     languageButton.lang = language === "en" ? "hi" : "en";
     document.getElementById("homeLink").textContent = labels.full;
@@ -283,16 +140,6 @@
     links.setAttribute("aria-label", labels.versions);
     if (isVideo) {
       renderVideo(t, labels);
-    } else if (isSlideshow) {
-      slides = buildSlides(t, labels);
-      document.getElementById("slideshowTitle").textContent = t.lotusCoupleTitle;
-      document.getElementById("slideshowHelp").textContent = labels.slideshowHelp;
-      document.getElementById("soundHelp").textContent = labels.soundHelp;
-      document.getElementById("slideshowControls").setAttribute("aria-label", labels.controls);
-      document.getElementById("slideshowStage").setAttribute("aria-label", t.lotusCoupleTitle);
-      document.getElementById("slideshowStage").setAttribute("aria-roledescription", labels.slideshow);
-      document.getElementById("slideshowProgress").setAttribute("aria-label", labels.progress);
-      showSlide(slideIndex);
     } else {
       renderPamphlet(t, labels);
     }
@@ -303,41 +150,7 @@
     render();
   });
 
-  if (isSlideshow) {
-    document.getElementById("previousSlideBtn").addEventListener("click", () => showSlide(slideIndex - 1, true));
-    document.getElementById("nextSlideBtn").addEventListener("click", () => showSlide(slideIndex + 1, true));
-    document.getElementById("playSlideshowBtn").addEventListener("click", () => {
-      if (playing) {
-        pauseSlideshow();
-      } else {
-        playing = true;
-        showSlide(slideIndex === slides.length - 1 ? 0 : slideIndex, true);
-      }
-    });
-    document.getElementById("slideshowSoundBtn").addEventListener("click", () => {
-      soundOn = !soundOn;
-      audioError = false;
-      if (!soundOn && audioContext && masterGain) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.03);
-      updateControls();
-      if (soundOn) void playChime();
-    });
-    document.getElementById("slideshowControls").addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft" && slideIndex > 0) {
-        event.preventDefault();
-        showSlide(slideIndex - 1, true);
-      } else if (event.key === "ArrowRight" && slideIndex < slides.length - 1) {
-        event.preventDefault();
-        showSlide(slideIndex + 1, true);
-      }
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pauseSlideshow();
-    });
-    window.addEventListener("pagehide", () => {
-      pauseSlideshow();
-      if (audioContext) void audioContext.close().catch(error => console.warn("Slideshow audio cleanup failed.", error));
-    });
-  } else if (isVideo) {
+  if (isVideo) {
     document.getElementById("invitationVideo").addEventListener("error", event => {
       console.error("Invitation video could not be loaded.", event.target.error);
       document.getElementById("videoError").textContent = INVITATION_LABELS[language].videoError;

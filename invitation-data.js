@@ -432,7 +432,6 @@ const INVITATION_LABELS = {
     full: "Full invitation",
     twoDay: "13–14 February",
     weddingDay: "Wedding day",
-    slideshow: "Slideshow",
     allEvents: "All-events pamphlet",
     allEventsDate: "10–16 February 2027",
     video: "Invitation film",
@@ -458,28 +457,13 @@ const INVITATION_LABELS = {
     downloadImage: "Download PNG",
     preparingImage: "Preparing PNG...",
     imageReady: "PNG ready. Check your downloads.",
-    imageError: "Could not create the image. Please try again or use Print / save PDF.",
-    play: "Play",
-    replay: "Play again",
-    pause: "Pause",
-    previous: "Previous",
-    next: "Next",
-    soundOn: "Sound: on",
-    soundOff: "Sound: off",
-    soundHelp: "Optional bell chimes play only when you turn sound on.",
-    slideshowHelp: "Press Play for a guided slideshow of the whole invitation, or browse at your own pace. Pause any time to read.",
-    slide: "Slide",
-    of: "of",
-    progress: "Slideshow progress",
-    controls: "Slideshow controls",
-    soundError: "Sound could not be enabled. You can continue watching without sound."
+    imageError: "Could not create the image. Please try again or use Print / save PDF."
   },
   hi: {
     versions: "निमंत्रण के स्वरूप",
     full: "पूरा निमंत्रण",
     twoDay: "13–14 फरवरी",
     weddingDay: "विवाह दिवस",
-    slideshow: "स्लाइडशो",
     allEvents: "सभी कार्यक्रमों का निमंत्रण",
     allEventsDate: "10–16 फरवरी 2027",
     video: "निमंत्रण चलचित्र",
@@ -505,21 +489,7 @@ const INVITATION_LABELS = {
     downloadImage: "PNG डाउनलोड करें",
     preparingImage: "PNG तैयार हो रही है...",
     imageReady: "PNG तैयार है। अपने डाउनलोड देखें।",
-    imageError: "इमेज नहीं बन सकी। फिर कोशिश करें या प्रिंट / PDF विकल्प का उपयोग करें।",
-    play: "चलाएं",
-    replay: "फिर चलाएं",
-    pause: "रोकें",
-    previous: "पिछला",
-    next: "अगला",
-    soundOn: "ध्वनि: चालू",
-    soundOff: "ध्वनि: बंद",
-    soundHelp: "वैकल्पिक घंटी की ध्वनि केवल आपके चालू करने पर बजेगी।",
-    slideshowHelp: "पूरा निमंत्रण स्लाइडशो के रूप में देखने के लिए चलाएं दबाएं, या अपनी गति से देखें। पढ़ने के लिए कभी भी रोकें।",
-    slide: "स्लाइड",
-    of: "/",
-    progress: "स्लाइडशो की प्रगति",
-    controls: "स्लाइडशो के नियंत्रण",
-    soundError: "ध्वनि चालू नहीं हो सकी। आप बिना ध्वनि के स्लाइडशो देख सकते हैं।"
+    imageError: "इमेज नहीं बन सकी। फिर कोशिश करें या प्रिंट / PDF विकल्प का उपयोग करें।"
   }
 };
 
@@ -551,7 +521,6 @@ function renderInvitationLinks(language, currentPage) {
     ["two-day.html", labels.twoDay],
     ["wedding-day.html", labels.weddingDay],
     ["all-events.html", labels.allEvents],
-    ["slideshow.html", labels.slideshow],
     ["video.html", labels.video]
   ];
   return pages.map(([href, label]) => `<a class="version-link mini-link" href="${href}"${href === currentPage ? ' aria-current="page"' : ""}>${label}</a>`).join("");
