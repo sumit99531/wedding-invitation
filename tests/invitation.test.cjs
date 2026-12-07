@@ -13,6 +13,38 @@ const { CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree } = 
   `${source}\n({ CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree })`
 );
 
+function loadView(view, logger = console) {
+  const html = fs.readFileSync(path.join(root, `${view}.html`), "utf8");
+  const elements = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), ([, id]) => [id, {
+    handlers: {},
+    addEventListener(event, listener) { this.handlers[event] = listener; },
+    setAttribute() {},
+    pause() {},
+    load() {}
+  }]));
+  const document = { body: { dataset: { view } }, documentElement: {}, getElementById: id => elements.get(id) || null };
+  vm.runInNewContext(
+    fs.readFileSync(path.join(root, "invitation-data.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "invitation-views.js"), "utf8"),
+    { document, console: logger }
+  );
+  return { elements, document };
+}
+
+test("pamphlets show locations as non-clickable text in both languages", () => {
+  for (const view of ["two-day", "wedding-day", "all-events"]) {
+    const { elements } = loadView(view);
+    for (const language of ["en", "hi"]) {
+      if (language === "hi") elements.get("viewLanguageBtn").handlers.click();
+      const html = elements.get("invitationContent").innerHTML;
+      assert.doesNotMatch(html, /<a\b|maps\.app|Google Maps|मैप्स|↗/);
+      assert.ok(html.includes(CONTENT[language].groomBack.address.replace(/^📍\s*/, "")));
+      for (const event of getInvitationEvents(view, language)) {
+        assert.ok(html.includes(event.venue), `${view}: ${event.id} venue`);
+      }
+    }
+  }
+});
+
 test("pamphlets include only their requested celebrations in both languages", () => {
   for (const language of ["en", "hi"]) {
     assert.deepEqual(Array.from(getInvitationEvents("two-day", language), event => event.id), ["mehendi", "shaadi"]);
@@ -63,27 +95,15 @@ test("one-minute film opens with both families then exactly five event dates", (
 });
 
 test("video page initializes without print controls, switches language and reports media failures", () => {
-  const html = fs.readFileSync(path.join(root, "video.html"), "utf8");
-  const elements = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), ([, id]) => [id, {
-    handlers: {},
-    addEventListener(event, listener) { this.handlers[event] = listener; },
-    setAttribute() {},
-    pause() {},
-    load() {}
-  }]));
-  const document = { body: { dataset: { view: "video" } }, documentElement: {}, getElementById: id => elements.get(id) || null };
   const errors = [];
-  vm.runInNewContext(
-    fs.readFileSync(path.join(root, "invitation-data.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "invitation-views.js"), "utf8"),
-    { document, console: { error: (...args) => errors.push(args) } }
-  );
+  const { elements, document } = loadView("video", { error: (...args) => errors.push(args) });
   const player = elements.get("invitationVideo");
-  assert.equal(player.src, "media/invitation-en.mp4?v=2");
-  assert.equal(player.poster, "images/invitation-film-en.webp");
+  assert.equal(player.src, "media/invitation-en.mp4?v=3");
+  assert.equal(player.poster, "images/invitation-film-en.webp?v=3");
   elements.get("viewLanguageBtn").handlers.click();
   assert.equal(document.documentElement.lang, "hi");
-  assert.equal(player.src, "media/invitation-hi.mp4?v=2");
-  assert.equal(player.poster, "images/invitation-film-hi.webp");
+  assert.equal(player.src, "media/invitation-hi.mp4?v=3");
+  assert.equal(player.poster, "images/invitation-film-hi.webp?v=3");
   assert.equal(elements.get("videoDownload").href, player.src);
   player.handlers.error({ target: { error: new Error("Media unavailable") } });
   assert.equal(errors.length, 1);

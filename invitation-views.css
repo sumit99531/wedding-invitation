@@ -85,8 +85,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .family-card .tree-node.is-parent { background: #f7ead8; }
 .family-card .tree-node.is-star { background: var(--maroon); color: white; border-color: var(--maroon); }
 .family-card .family-addr-pill { background: #f7ead8; }
-.directions { display: grid; gap: 8px; font-size: 0.87rem; }
-.directions a { padding: 6px 0; }
+.venue-locations { display: grid; gap: 8px; font-size: 0.87rem; }
+.venue-locations p { margin: 0; padding: 6px 0; }
 .pamphlet-blessing { text-align: center; border-top: 1px solid var(--border); margin-top: 24px; padding-top: 16px; font-size: 0.88rem; }
 .pamphlet h2 { text-align: center; }
 .pamphlet h2::after { content: ""; display: block; width: 72px; height: 7px; margin: 10px auto 0; background: linear-gradient(135deg, transparent 40%, #b68b4e 40% 60%, transparent 60%) 0 0 / 12px 7px; }
@@ -101,7 +101,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .family-dedication h3 { color: var(--maroon); font-size: 1rem; margin-bottom: 4px; }
 .family-full-name { font-weight: 700; margin-top: 0; }
 .dedication-label { display: block; color: var(--gold); font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
-.pamphlet .directions { text-align: center; }
+.pamphlet .venue-locations { text-align: center; }
 body[data-view="all-events"] .event-grid { grid-template-columns: 1fr; gap: 16px; }
 body[data-view="all-events"] .ceremony-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 20px; }
 body[data-view="all-events"] .ceremony-card { border-radius: 12px; }
@@ -208,7 +208,7 @@ body[data-view="all-events"] .ceremony-card > .ceremony-illustration { grid-colu
   body[data-view="all-events"] .event-details { margin: 2px 0; }
   body[data-view="all-events"] .event-details > div { margin: 2px 0; }
   body[data-view="all-events"] .family-section { break-before: page; }
-  .directions { font-size: 10pt; gap: 2px; }
+  .venue-locations { font-size: 10pt; gap: 2px; }
   .pamphlet-blessing { margin-top: 12px; padding-top: 8px; font-size: 10pt; }
   .pamphlet-blessing p { margin: 4px 0; }
   a { color: var(--ink); }
