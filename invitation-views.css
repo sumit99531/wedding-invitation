@@ -98,6 +98,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .pamphlet .event-details > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
 .pamphlet .event-details dd { margin: 0; }
 .single-event .ceremony-card { width: 100%; max-width: 650px; margin: auto; }
+.pamphlet .event-grid:not(.single-event) > .ceremony-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; }
 .family-dedications { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: center; }
 .family-dedication { min-width: 0; font-size: 0.8rem; padding: 18px 10px 12px; border: 1px solid var(--border); border-radius: 48px 48px 4px 4px; background: linear-gradient(#f7ead4, #fffcf6); }
 .family-dedication h3 { color: var(--maroon); font-size: 1rem; margin-bottom: 4px; }
@@ -162,10 +163,12 @@ button:disabled { opacity: 0.45; cursor: default; }
   .view-toolbar button { font-size: 0.75rem; padding: 8px 10px; }
   .parents-names { gap: 12px; }
   .family-dedications { grid-template-columns: 1fr; gap: 12px; }
+  .pamphlet .event-grid:not(.single-event) > .ceremony-card:last-child:nth-child(odd) { width: 100%; }
 }
 .pamphlet.pamphlet-export { position: fixed; left: -10000px; top: 0; width: 860px; max-width: none; margin: 0; padding: 32px; box-shadow: none; }
 .pamphlet-export h1 { font-size: 3rem; }
 .pamphlet-export .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pamphlet-export .event-grid:not(.single-event) > .ceremony-card:last-child:nth-child(odd) { width: calc(50% - 10px); }
 .pamphlet-export .single-event { grid-template-columns: 1fr; }
 .pamphlet-export .family-dedications { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .pamphlet-export .parents-names { gap: 12px 40px; }
@@ -187,6 +190,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   .pamphlet h2 { font-size: 13pt; margin: 10px 0 6px; }
   .pamphlet .time-note { margin: 4px 0; }
   .pamphlet .event-grid, .family-dedications { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pamphlet .event-grid:not(.single-event) > .ceremony-card:last-child:nth-child(odd) { width: calc(50% - 6px); }
   .pamphlet .single-event { grid-template-columns: 1fr; }
   .ceremony-card, .family-card { padding: 10px 8px; }
   .pamphlet .ceremony-card { padding: 10px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
