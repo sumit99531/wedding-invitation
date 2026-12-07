@@ -61,7 +61,7 @@
       <section>
         <h2>${t.eventsTitle}</h2>
         <p class="time-note">${labels.times}</p>
-        <div class="event-grid ${twoDay ? "" : "single-event"}">${events.map(event => eventCard(event, t)).join("")}</div>
+        <div class="event-grid ${events.length === 1 ? "single-event" : ""}">${events.map(event => eventCard(event, t)).join("")}</div>
       </section>
       <section class="family-section">
         <h2>${labels.families}</h2>
@@ -82,6 +82,51 @@
       </section>
       <footer class="pamphlet-blessing"><p>${t.blessDesc}</p><p>${t.footerLine1}</p></footer>`;
     document.getElementById("viewPrintBtn").textContent = labels.print;
+    document.getElementById("viewImageBtn").textContent = labels.downloadImage;
+    document.getElementById("imageDownloadStatus").textContent = "";
+  }
+
+  async function downloadPamphletImage() {
+    const labels = INVITATION_LABELS[language];
+    const button = document.getElementById("viewImageBtn");
+    const printButton = document.getElementById("viewPrintBtn");
+    const status = document.getElementById("imageDownloadStatus");
+    let copy;
+    button.disabled = printButton.disabled = languageButton.disabled = true;
+    status.textContent = labels.preparingImage;
+    try {
+      await document.fonts.ready;
+      copy = document.getElementById("invitationContent").cloneNode(true);
+      copy.removeAttribute("id");
+      copy.classList.add("pamphlet-export");
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      const images = Array.from(copy.querySelectorAll("img"));
+      images.forEach(image => { image.loading = "eager"; });
+      document.body.appendChild(copy);
+      await Promise.all(images.map(image => image.decode()));
+      const blob = await htmlToImage.toBlob(copy, {
+        pixelRatio: 2,
+        backgroundColor: "#fffcf6",
+        style: { position: "static", left: "auto", top: "auto" }
+      });
+      if (!blob) throw new Error("The image renderer returned an empty PNG.");
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Sumit-Anjali-${view}-${language}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      status.textContent = labels.imageReady;
+    } catch (error) {
+      console.error("Pamphlet image could not be created.", error);
+      status.textContent = labels.imageError;
+    } finally {
+      if (copy) copy.remove();
+      button.disabled = printButton.disabled = languageButton.disabled = false;
+    }
   }
 
   function renderVideo(t, labels) {
@@ -299,6 +344,7 @@
     });
   } else {
     document.getElementById("viewPrintBtn").addEventListener("click", () => window.print());
+    document.getElementById("viewImageBtn").addEventListener("click", downloadPamphletImage);
   }
   render();
 })();

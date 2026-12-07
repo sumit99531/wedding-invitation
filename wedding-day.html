@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sumit &amp; Anjali — Wedding Day • 14 February 2027</title>
-  <meta name="description" content="A printable wedding-day invitation for Sumit and Anjali: 14 February 2027, Biharsharif. Family blessings, dress code, times and directions." />
+  <meta name="description" content="A wedding-day invitation for Sumit and Anjali: 14 February 2027, Biharsharif. Download a PNG image or print/save PDF with families, attire, times and locations." />
   <link rel="canonical" href="https://sumit99531.github.io/wedding-invitation/wedding-day.html" />
   <meta property="og:title" content="Sumit &amp; Anjali — Wedding Day • 14 February 2027" />
   <meta property="og:description" content="Join our wedding celebrations in Biharsharif on 14 February 2027." />
@@ -13,9 +13,10 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin="anonymous" />
   <link rel="stylesheet" href="invitation-views.css" />
   <script src="invitation-data.js" defer></script>
+  <script src="vendor/html-to-image.js" defer></script>
   <script src="invitation-views.js" defer></script>
 </head>
 <body data-view="wedding-day">
@@ -23,9 +24,11 @@
     <a href="index.html" id="homeLink">Full invitation</a>
     <div>
       <button type="button" id="viewPrintBtn">Print / save PDF</button>
+      <button type="button" id="viewImageBtn" aria-describedby="imageDownloadStatus">Download PNG</button>
       <button type="button" id="viewLanguageBtn" lang="hi">हिन्दी</button>
     </div>
   </header>
+  <p class="download-status" id="imageDownloadStatus" role="status"></p>
   <main class="pamphlet" id="invitationContent"></main>
   <footer class="view-footer"><nav id="viewLinks" aria-label="Invitation versions"></nav></footer>
   <noscript><p class="no-script">Wedding: 14 February 2027, Biharsharif. Baraat departs from Groom's House at 8 PM for Sri Ram Farmhouse; pheras at midnight, 15 February (night of 14–15 February). Enable JavaScript for bilingual details. <a href="index.html">Full invitation and directions</a>.</p></noscript>

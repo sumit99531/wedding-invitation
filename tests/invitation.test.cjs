@@ -13,7 +13,7 @@ const { CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree } = 
   `${source}\n({ CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree })`
 );
 
-function loadView(view, logger = console) {
+function loadView(view, logger = console, globals = {}) {
   const html = fs.readFileSync(path.join(root, `${view}.html`), "utf8");
   const elements = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), ([, id]) => [id, {
     handlers: {},
@@ -25,7 +25,7 @@ function loadView(view, logger = console) {
   const document = { body: { dataset: { view } }, documentElement: {}, getElementById: id => elements.get(id) || null };
   vm.runInNewContext(
     fs.readFileSync(path.join(root, "invitation-data.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "invitation-views.js"), "utf8"),
-    { document, console: logger }
+    { document, console: logger, ...globals }
   );
   return { elements, document };
 }
@@ -56,6 +56,57 @@ test("pamphlets include only their requested celebrations in both languages", ()
     assert.ok(wedding.attire.length > 0);
   }
   assert.throws(() => getInvitationEvents("unknown", "en"), /Unknown invitation view/);
+});
+
+test("PNG downloads use the selected pamphlet and language, clean up, and report rendering failures", async () => {
+  for (const view of ["two-day", "wedding-day", "all-events"]) {
+    for (const language of ["en", "hi"]) {
+      for (const fail of [false, true]) {
+        const errors = [], downloads = [], timers = [], revoked = [];
+        let removed = false;
+        const image = { decode: async () => {} };
+        const copy = {
+          removeAttribute() {}, classList: { add() {} }, setAttribute() {},
+          querySelectorAll: () => [image], remove() { removed = true; }
+        };
+        const { elements, document } = loadView(view, { error: (...args) => errors.push(args) }, {
+          htmlToImage: { toBlob: async node => {
+            assert.equal(node, copy);
+            assert.equal(image.loading, "eager");
+            for (const id of ["viewImageBtn", "viewPrintBtn", "viewLanguageBtn"]) assert.equal(elements.get(id).disabled, true);
+            if (fail) throw new Error("Canvas unavailable");
+            return { type: "image/png" };
+          } },
+          URL: { createObjectURL: () => "blob:png", revokeObjectURL: url => revoked.push(url) },
+          setTimeout: callback => timers.push(callback)
+        });
+        document.fonts = { ready: Promise.resolve() };
+        document.body.appendChild = () => {};
+        document.createElement = () => ({
+          click() { downloads.push({ href: this.href, filename: this.download }); },
+          remove() {}
+        });
+        elements.get("invitationContent").cloneNode = () => copy;
+        if (language === "hi") elements.get("viewLanguageBtn").handlers.click();
+        await elements.get("viewImageBtn").handlers.click();
+        assert.equal(removed, true);
+        for (const id of ["viewImageBtn", "viewPrintBtn", "viewLanguageBtn"]) assert.equal(elements.get(id).disabled, false);
+        const status = elements.get("imageDownloadStatus").textContent;
+        if (fail) {
+          assert.equal(errors.length, 1);
+          assert.equal(downloads.length, 0);
+          assert.match(status, /PDF/);
+        } else {
+          assert.equal(errors.length, 0);
+          assert.deepEqual(downloads, [{ href: "blob:png", filename: `Sumit-Anjali-${view}-${language}.png` }]);
+          assert.match(status, /PNG/);
+          assert.equal(revoked.length, 0);
+          timers[0]();
+          assert.deepEqual(revoked, ["blob:png"]);
+        }
+      }
+    }
+  }
 });
 
 test("family dedications preserve parents, all grandparents and both siblings without tree terminology", () => {
