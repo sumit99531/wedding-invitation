@@ -9,8 +9,8 @@ const root = path.join(__dirname, "..");
 const source = ["invitation-data.js", "family-tree.js"]
   .map(file => fs.readFileSync(path.join(root, file), "utf8"))
   .join("\n");
-const { CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree } = vm.runInNewContext(
-  `${source}\n({ CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree })`
+const { CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree, renderInvitationLinks } = vm.runInNewContext(
+  `${source}\n({ CONTENT, getInvitationEvents, getInvitationFamily, renderFamilyTree, renderInvitationLinks })`
 );
 
 function loadView(view, logger = console, globals = {}) {
@@ -29,6 +29,20 @@ function loadView(view, logger = console, globals = {}) {
   );
   return { elements, document };
 }
+
+test("format navigation removes the slideshow while preserving all remaining destinations", () => {
+  const pages = ["index.html", "two-day.html", "wedding-day.html", "all-events.html", "video.html"];
+  assert.equal(fs.existsSync(path.join(root, "slideshow.html")), false);
+  for (const language of ["en", "hi"]) {
+    for (const page of pages) {
+      const links = renderInvitationLinks(language, page);
+      assert.deepEqual(Array.from(links.matchAll(/href="([^"]+)"/g), match => match[1]), pages);
+      assert.equal((links.match(/aria-current="page"/g) || []).length, 1);
+      assert.ok(links.includes(`href="${page}" aria-current="page"`));
+      assert.doesNotMatch(links, /slideshow|undefined/i);
+    }
+  }
+});
 
 test("pamphlets show locations as non-clickable text in both languages", () => {
   for (const view of ["two-day", "wedding-day", "all-events"]) {
