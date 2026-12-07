@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sumit &amp; Anjali — 13–14 February 2027</title>
-  <meta name="description" content="A printable two-day wedding invitation: 13–14 February 2027, Biharsharif. Schedule, family blessings, dress codes and directions." />
+  <meta name="description" content="A two-day wedding invitation: 13–14 February 2027, Biharsharif. Download a PNG image or print/save PDF with the schedule, families, attire and locations." />
   <link rel="canonical" href="https://sumit99531.github.io/wedding-invitation/two-day.html" />
   <meta property="og:title" content="Sumit &amp; Anjali — 13–14 February 2027" />
   <meta property="og:description" content="Two days of wedding celebrations in Biharsharif. You and your family are warmly invited." />
@@ -13,9 +13,10 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin="anonymous" />
   <link rel="stylesheet" href="invitation-views.css" />
   <script src="invitation-data.js" defer></script>
+  <script src="vendor/html-to-image.js" defer></script>
   <script src="invitation-views.js" defer></script>
 </head>
 <body data-view="two-day">
@@ -23,9 +24,11 @@
     <a href="index.html" id="homeLink">Full invitation</a>
     <div>
       <button type="button" id="viewPrintBtn">Print / save PDF</button>
+      <button type="button" id="viewImageBtn" aria-describedby="imageDownloadStatus">Download PNG</button>
       <button type="button" id="viewLanguageBtn" lang="hi">हिन्दी</button>
     </div>
   </header>
+  <p class="download-status" id="imageDownloadStatus" role="status"></p>
   <main class="pamphlet" id="invitationContent"></main>
   <footer class="view-footer"><nav id="viewLinks" aria-label="Invitation versions"></nav></footer>
   <noscript><p class="no-script">13 February: Mehendi, Haldi, Sangeet &amp; Engagement, 10 AM, Sri Ram Farmhouse. 14 February: Baraat, 8 PM from Groom's House to Sri Ram Farmhouse; pheras at midnight, 15 February (night of 14–15 February). Enable JavaScript for bilingual details. <a href="index.html">Full invitation and directions</a>.</p></noscript>
