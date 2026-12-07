@@ -30,6 +30,7 @@
 
   function eventCard(event, t, detailed = false) {
     return `<article class="ceremony-card" data-event-id="${event.id}">
+      ${detailed ? "" : `<img class="ceremony-illustration" src="${event.image}" width="768" height="768" loading="lazy" alt="" />`}
       <p class="ceremony-date">${event.date}</p>
       <h3>${event.title}</h3>
       ${detailed ? `<p>${event.ritualNote}</p>` : ""}
@@ -49,6 +50,7 @@
     const families = ["groom", "bride"].map(person => getInvitationFamily(person, language));
     document.getElementById("invitationContent").innerHTML = `
       <header class="pamphlet-intro">
+        <img class="wedding-canopy" src="images/wedding-canopy.svg" width="1000" height="260" alt="" aria-hidden="true" />
         <p class="invitation-kicker">॥ ॐ श्री गणेशाय नमः ॥</p>
         <p class="invitation-kicker">${labels.invitation}</p>
         <h1>${t.lotusCoupleTitle}</h1>
@@ -84,12 +86,13 @@
 
   function renderVideo(t, labels) {
     const player = document.getElementById("invitationVideo");
-    const source = `media/invitation-${language}.mp4`;
+    const source = `media/invitation-${language}.mp4?v=2`;
     document.getElementById("videoTitle").textContent = `${t.lotusCoupleTitle} — ${labels.video}`;
     document.getElementById("videoHelp").textContent = labels.videoHelp;
     document.getElementById("videoError").textContent = "";
     player.setAttribute("aria-label", labels.video);
     player.pause();
+    player.poster = `images/invitation-film-${language}.webp`;
     player.src = source;
     player.load();
     const download = document.getElementById("videoDownload");

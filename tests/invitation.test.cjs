@@ -42,15 +42,21 @@ test("family dedications preserve parents, all grandparents and both siblings wi
   assert.throws(() => getInvitationFamily("unknown", "en"), /Unknown family/);
 });
 
-test("video chapters include every celebration with exact times, venues and attire", () => {
+test("one-minute film opens with both families then exactly five event dates", () => {
   for (const language of ["en", "hi"]) {
     const slides = buildVideoSlides(language);
-    assert.equal(slides.length, 10);
+    assert.deepEqual(slides.map(slide => slide.id), ["families", "tilak", "mandap", "mehendi", "shaadi", "reception"]);
+    assert.equal(slides.reduce((total, slide) => total + slide.seconds, 0), 60);
+    for (const [index, person] of ["groom", "bride"].entries()) {
+      const family = getInvitationFamily(person, language);
+      assert.equal(slides[0].families[index].name, family.name);
+      assert.ok(slides[0].families[index].parents.includes(family.parents));
+    }
     for (const event of CONTENT[language].events) {
       const slide = slides.find(slide => slide.id === event.id);
       assert.equal(slide.image, event.image);
       assert.deepEqual(slide.blocks.map(block => block.text), [event.time, event.venue, event.attire]);
-      assert.ok(slide.seconds >= 12);
+      assert.ok(slide.seconds >= 8);
     }
     assert.doesNotMatch(JSON.stringify(slides), /<strong>|undefined/);
   }
@@ -72,10 +78,12 @@ test("video page initializes without print controls, switches language and repor
     { document, console: { error: (...args) => errors.push(args) } }
   );
   const player = elements.get("invitationVideo");
-  assert.equal(player.src, "media/invitation-en.mp4");
+  assert.equal(player.src, "media/invitation-en.mp4?v=2");
+  assert.equal(player.poster, "images/invitation-film-en.webp");
   elements.get("viewLanguageBtn").handlers.click();
   assert.equal(document.documentElement.lang, "hi");
-  assert.equal(player.src, "media/invitation-hi.mp4");
+  assert.equal(player.src, "media/invitation-hi.mp4?v=2");
+  assert.equal(player.poster, "images/invitation-film-hi.webp");
   assert.equal(elements.get("videoDownload").href, player.src);
   player.handlers.error({ target: { error: new Error("Media unavailable") } });
   assert.equal(errors.length, 1);
